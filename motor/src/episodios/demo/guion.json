@@ -1,0 +1,24 @@
+{
+  "titulo": "Demo del motor",
+  "premisa": "Prueba corta del formato «Tú que eres inteligente»",
+  "sistema": "PLANTA DEPURADORA",
+  "duracion": 21,
+  "escenas": [
+    { "id": "s01", "titulo": "GANCHO", "decorado": "barrio de casitas", "imagen": "Una casita con su operario; la cámara se aleja y aparece un barrio entero.",
+      "lineas": [
+        { "id": "s01a", "quien": "nar", "tipo": "gancho", "txt": "Una persona tira *ciento cincuenta litros* de agua sucia al día.", "chapa": "150 L al día" },
+        { "id": "s01b", "quien": "nar", "tipo": "gancho", "txt": "¿Te imaginas una ciudad entera?", "chapa": "1.000.000 personas" }
+      ] },
+    { "id": "s02", "titulo": "PASO 1", "decorado": "canal de entrada", "imagen": "Por el canal bajan toallitas, una botella y un zapato; cae una reja de barrotes y los atrapa.",
+      "lineas": [
+        { "id": "s02a", "quien": "nar", "tipo": "pero", "txt": "Pero con el agua llegan toallitas… y hasta zapatos.", "icono": "alerta" },
+        { "id": "s02b", "quien": "nar", "tipo": "inteligente", "txt": "Tú que eres inteligente le pones una reja que atrapa todo." },
+        { "id": "s02c", "quien": "nar", "tipo": "nombre", "txt": "Esa es la reja de desbaste.", "rotulo": "Reja de desbaste" }
+      ] },
+    { "id": "s03", "titulo": "LOGRO", "decorado": "planta completa", "imagen": "Plano general de la planta: tanque en corte con bacterias, biodigestor verde y tubos; el operario saluda.",
+      "lineas": [
+        { "id": "s03a", "quien": "nar", "tipo": "logro", "txt": "¡Felicidades! Construiste tu primera depuradora." },
+        { "id": "s03b", "quien": "nar", "tipo": "cta", "txt": "Mándaselo a quien tira toallitas al inodoro." }
+      ] }
+  ]
+}

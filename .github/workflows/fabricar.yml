@@ -1,0 +1,29 @@
+name: Fabricar video
+run-name: "Fabricar ${{ inputs.episodio }}"
+on:
+  workflow_dispatch:
+    inputs:
+      episodio:
+        description: "Id del episodio (la página lo sube en la rama ep-<id>)"
+        required: true
+jobs:
+  fabricar:
+    name: Fabricar video
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci --no-fund --no-audit
+      - name: Renderizar
+        env:
+          EPISODIO: ${{ inputs.episodio }}
+        run: node scripts/fabricar.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: video
+          path: out/video.mp4
+          retention-days: 7
