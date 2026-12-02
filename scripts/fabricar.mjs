@@ -28,7 +28,14 @@ const correr = (cmd, args) => {
   const r = spawnSync(cmd, args, { cwd: RAIZ, stdio: "inherit", shell: process.platform === "win32" });
   return r.status ?? 1;
 };
+// el ffmpeg de Remotion no trae «alimiter»: primero el ffmpeg de la máquina, luego el de Remotion con volumen simple
+const tieneFfmpeg = spawnSync("ffmpeg", ["-version"]).status === 0;
 const ffmpeg = (args) => correr("npx", ["remotion", "ffmpeg", "-y", "-v", "error", ...args]);
+const ffmpegVolumen = (antes, despues) => {
+  if (tieneFfmpeg && correr("ffmpeg", ["-y", "-v", "error", ...antes, "-af", VOLUMEN, ...despues]) === 0) return 0;
+  if (ffmpeg([...antes, "-af", "loudnorm=I=-14:TP=-2,aresample=48000", ...despues]) === 0) return 0;
+  return ffmpeg([...antes, ...despues]);
+};
 const VOLUMEN = "aresample=192000,loudnorm=I=-14:TP=-2,alimiter=limit=0.6:attack=1:release=60,volume=-3dB,aresample=48000";
 const progreso = (nombre) => { let ult = -1; return ({ progress }) => { const p = Math.floor(progress * 100); if (p >= ult + 10) { ult = p; console.log(`${nombre} ${p}%`); } }; };
 
@@ -78,8 +85,8 @@ if (MODO === "revisar") {
   if (!partes.length || !fs.existsSync(path.join(OUT, "audio.aac"))) throw new Error("Faltan partes del video o el audio");
   fs.writeFileSync(path.join(OUT, "lista.txt"), partes.map((f) => `file '${f}'`).join("\n") + "\n");
   console.log(`Uniendo ${partes.length} partes + audio`);
-  if (ffmpeg(["-f", "concat", "-safe", "0", "-i", path.join(OUT, "lista.txt"), "-i", path.join(OUT, "audio.aac"),
-    "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-af", VOLUMEN, "-c:a", "aac", "-b:a", "192k", "-shortest", path.join(OUT, "video.mp4")]) !== 0) {
+  if (ffmpegVolumen(["-f", "concat", "-safe", "0", "-i", path.join(OUT, "lista.txt"), "-i", path.join(OUT, "audio.aac")],
+    ["-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", path.join(OUT, "video.mp4")]) !== 0) {
     throw new Error("No pude unir las partes");
   }
   if (process.env.FOTO === "1") { const { serveUrl, comp } = await preparar(); await foto(serveUrl, comp); }
@@ -92,7 +99,7 @@ if (MODO === "revisar") {
   let ult = -1;
   await video(bruto, (p) => { const pct = Math.floor(p * 100); if (pct >= ult + 5) { ult = pct; console.log(`Renderizando ${pct}%`); } }, serveUrl);
   await foto(serveUrl, comp);
-  if (ffmpeg(["-i", bruto, "-c:v", "copy", "-af", VOLUMEN, "-c:a", "aac", "-b:a", "192k", path.join(OUT, "video.mp4")]) !== 0) fs.copyFileSync(bruto, path.join(OUT, "video.mp4"));
+  if (ffmpegVolumen(["-i", bruto], ["-c:v", "copy", "-c:a", "aac", "-b:a", "192k", path.join(OUT, "video.mp4")]) !== 0) fs.copyFileSync(bruto, path.join(OUT, "video.mp4"));
   fs.rmSync(bruto, { force: true });
   console.log(`Listo: ${path.join(OUT, "video.mp4")}`);
 }
