@@ -15,6 +15,7 @@ defaults:
     working-directory: idiomas
 env:
   EPISODIO: ${{ inputs.episodio }}
+  NODE_OPTIONS: --max-old-space-size=6144
 jobs:
   # 1. revisa el código una vez y decide en cuántas partes se reparte el video (~60 s por máquina)
   revisar:
