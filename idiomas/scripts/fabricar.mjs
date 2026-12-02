@@ -52,8 +52,8 @@ if (MODO === "revisar") {
   if (correr("npx", ["tsc", "-p", "motor/tsconfig.json"]) !== 0) throw new Error("El código de las escenas tiene errores");
   const t = JSON.parse(fs.readFileSync(path.join(dir, "tiempos.json"), "utf8"));
   const seg = (t.total || 0) / (t.fps || 30);
-  // ~90 s de video por máquina, entre 1 y 12 máquinas
-  const n = Math.min(12, Math.max(1, Math.ceil(seg / 90)));
+  // ~60 s de video por máquina, entre 1 y 12 máquinas
+  const n = Math.min(12, Math.max(1, Math.ceil(seg / 60)));
   const partes = ["audio", ...Array.from({ length: n }, (_, i) => String(i))];
   console.log(`Video de ${(seg / 60).toFixed(1)} min → ${n} partes en paralelo`);
   if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `partes=${JSON.stringify(partes)}\nn=${n}\n`);

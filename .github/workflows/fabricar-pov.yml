@@ -16,7 +16,7 @@ defaults:
 env:
   EPISODIO: ${{ inputs.episodio }}
 jobs:
-  # 1. revisa el código una vez y decide en cuántas partes se reparte el video (~90 s por máquina)
+  # 1. revisa el código una vez y decide en cuántas partes se reparte el video (~60 s por máquina)
   revisar:
     name: Revisar código
     runs-on: ubuntu-latest
