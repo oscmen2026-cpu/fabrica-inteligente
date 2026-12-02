@@ -1,0 +1,965 @@
+{
+ "titulo": "POV: Hiciste el Mejor Restaurante de la Ciudad en tu Patio… y Luego Engañaste a la Moda de París",
+ "premisa": "Inspirado en una historia real: un reportero compra jeans baratos en un tianguis, inventa que es un diseñador italiano y llega hasta las fiestas más exclusivas de París. Al final descubre que el nombre de la etiqueta ya tenía dueño.",
+ "duracion": 840,
+ "ganchos": [
+  "El mejor restaurante de toda la ciudad no tenía cocina, no tenía cocinero… y no existía. Era el cuartito de lámina de tu patio.",
+  "¿Cuánto pagarías por unos jeans de ciento cincuenta pesos? En París, una compradora de Milán les vio cara de mil euros.",
+  "Comieron comida congelada de veinticinco pesos con los ojos vendados… y pidieron volver a reservar."
+ ],
+ "personajes": [
+  {
+   "id": "tu",
+   "nombre": "Tú",
+   "sexo": "m",
+   "look": "Reportero de 28 años, flaco, sudadera naranja; en París, saco negro, bufanda roja, lentes oscuros y los jeans del tianguis"
+  },
+  {
+   "id": "memo",
+   "nombre": "Memo",
+   "sexo": "m",
+   "look": "Fotógrafo, gordito, gorra al revés, camisa verde, cámara colgada"
+  },
+  {
+   "id": "rocio",
+   "nombre": "La licenciada Rocío",
+   "sexo": "f",
+   "look": "Jefa de la redacción, lentes, chongo, blusa morada"
+  },
+  {
+   "id": "klaus",
+   "nombre": "Klaus",
+   "sexo": "m",
+   "look": "Modelo alemán altísimo, pelo rubio, camisa blanca abierta"
+  },
+  {
+   "id": "franca",
+   "nombre": "La señora Franca",
+   "sexo": "f",
+   "look": "Compradora de Milán, pelo canoso corto, abrigo rojo, collar enorme"
+  },
+  {
+   "id": "bianca",
+   "nombre": "Bianca",
+   "sexo": "f",
+   "look": "Modelo e influencer, pelo rosa, vestido amarillo, celular siempre en la mano"
+  },
+  {
+   "id": "abel",
+   "nombre": "Don Abel",
+   "sexo": "m",
+   "look": "Señor de 70 años, bigote blanco, chaleco de mezclilla, metro de costurero en el cuello"
+  },
+  {
+   "id": "x2",
+   "nombre": "Invitada",
+   "sexo": "f",
+   "look": "Señora elegante con los ojos vendados"
+  }
+ ],
+ "escenas": [
+  {
+   "id": "s01",
+   "titulo": "GANCHO",
+   "set": "patio de noche con el cuartito",
+   "imagen": "De noche, el cuartito de lámina de tu patio con foquitos; afuera, gente con los ojos vendados espera su mesa.",
+   "lineas": [
+    {
+     "id": "s01a",
+     "quien": "nar",
+     "txt": "El mejor restaurante de toda la ciudad no tenía cocina. No tenía cocinero. Y no existía."
+    },
+    {
+     "id": "s01b",
+     "quien": "nar",
+     "txt": "Era el cuartito de lámina de tu patio, donde guardabas una bici sin llanta y tres cubetas."
+    },
+    {
+     "id": "s01c",
+     "quien": "nar",
+     "txt": "Y aun así, cientos de personas suplicaban por una mesa. Te llamaban hasta ciento dieciséis veces en un día."
+    },
+    {
+     "id": "s01d",
+     "quien": "tu",
+     "txt": "Lo siento mucho, señora. Estamos llenos… por las próximas seis semanas."
+    },
+    {
+     "id": "s01e",
+     "quien": "nar",
+     "txt": "Esta historia está inspirada en algo que pasó de verdad. Y el restaurante fue solo el principio: después, con unos jeans de ciento cincuenta pesos, engañaste a la moda de París."
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "titulo": "LAS RESEÑAS DE 200 PESOS",
+   "set": "tu cuarto",
+   "imagen": "Tú en tu cuarto escribiendo en la laptop; junto, una pila de menús de restaurantes que nunca has visitado.",
+   "lineas": [
+    {
+     "id": "s02a",
+     "quien": "nar",
+     "txt": "Todo empezó con un trabajito que te daba un poquito de vergüenza."
+    },
+    {
+     "id": "s02b",
+     "quien": "nar",
+     "txt": "Unos restaurantes te pagaban doscientos pesos por cada reseña de cinco estrellas en internet. Sin probar la comida. Sin pisar el lugar."
+    },
+    {
+     "id": "s02c",
+     "quien": "nar",
+     "txt": "Escribiste de tacos que nunca comiste y de pozoles que nunca viste. Y funcionaban: esos restaurantes se llenaban."
+    },
+    {
+     "id": "s02d",
+     "quien": "tu",
+     "txt": "Si yo puedo hacer famoso un restaurante sin probarlo… ¿podría hacer famoso uno que ni siquiera existe?"
+    },
+    {
+     "id": "s02e",
+     "quien": "nar",
+     "txt": "Esa pregunta no te dejó dormir en tres noches."
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "titulo": "LA CASITA DEL PATIO",
+   "set": "patio de día con el cuartito",
+   "imagen": "Tú y Memo frente al cuartito de lámina del patio, lleno de cachivaches; tú le pones un letrero elegante.",
+   "lineas": [
+    {
+     "id": "s03a",
+     "quien": "nar",
+     "txt": "Tu restaurante iba a estar en el cuartito de lámina del patio. Le pusiste un nombre elegante: La Casita del Patio."
+    },
+    {
+     "id": "s03b",
+     "quien": "nar",
+     "txt": "Compraste un chip de celular de cien pesos, hiciste una página web en una tarde y escribiste la regla más importante: solo con reservación. Nunca la dirección exacta."
+    },
+    {
+     "id": "s03c",
+     "quien": "memo",
+     "txt": "¿Y la comida? Tú no sabes ni hervir agua sin quemarla."
+    },
+    {
+     "id": "s03d",
+     "quien": "tu",
+     "txt": "No hay comida, Memo. Hay fotos."
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "titulo": "LOS PLATILLOS FALSOS",
+   "set": "tu cuarto",
+   "imagen": "Una mesa con platos bonitos; Memo toma fotos de comida falsa: crema de afeitar, una esponja, un huevo sobre tu pie.",
+   "lineas": [
+    {
+     "id": "s04a",
+     "quien": "nar",
+     "txt": "Memo toma las fotos del menú. El postre es crema de afeitar con una fresa encima. El filete es una esponja pintada con salsa."
+    },
+    {
+     "id": "s04b",
+     "quien": "nar",
+     "txt": "Y el platillo estrella es un huevo estrellado… puesto sobre tu pie. Con buena luz, se ve delicioso."
+    },
+    {
+     "id": "s04c",
+     "quien": "memo",
+     "txt": "Esto no se come, ¿verdad? Porque se me antojó y me da miedo."
+    },
+    {
+     "id": "s04d",
+     "quien": "nar",
+     "txt": "A cada platillo le pones nombre de emoción: Amor, Nostalgia, Comodidad. Así nadie puede preguntar qué trae."
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "titulo": "EL LUGAR 18 MIL",
+   "set": "celular",
+   "imagen": "En la página de reseñas aparece tu restaurante en el último lugar; luego sube y sube.",
+   "lineas": [
+    {
+     "id": "s05a",
+     "quien": "nar",
+     "txt": "La página de reseñas más famosa del mundo aprueba tu restaurante. Apareces en el lugar dieciocho mil ciento cuarenta y nueve de la ciudad. El último de todos."
+    },
+    {
+     "id": "s05b",
+     "quien": "nar",
+     "txt": "Les pides a tus amigos y a tus primas que escriban reseñas, cada una desde un celular distinto. Tu tía escribe que lloró de lo rico. Sí lloró, pero de risa."
+    },
+    {
+     "id": "s05c",
+     "quien": "nar",
+     "txt": "En unas semanas pasas al lugar diez mil. Luego al mil cuatrocientos. Luego al ciento cincuenta y seis."
+    },
+    {
+     "id": "s05d",
+     "quien": "memo",
+     "txt": "Güey, ya vamos ganándole a lugares que sí tienen estufa."
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "titulo": "EL TELÉFONO",
+   "set": "tu cuarto",
+   "imagen": "El celular vibra sin parar sobre la mesa; tú contestas llamada tras llamada; llegan cajas de muestras gratis.",
+   "lineas": [
+    {
+     "id": "s06a",
+     "quien": "nar",
+     "txt": "El celular de cien pesos no para de sonar. Gente que quiere festejar su cumpleaños dentro de cuatro meses. Gente que quiere trabajar de mesero."
+    },
+    {
+     "id": "s06b",
+     "quien": "nar",
+     "txt": "Hasta te mandan cajas de muestras gratis de vino y de quesos a la dirección del mapa, que es la banqueta de tu casa."
+    },
+    {
+     "id": "s06c",
+     "quien": "tu",
+     "txt": "Lo siento, no tenemos mesa. Estamos llenos. Sí, también el martes."
+    },
+    {
+     "id": "s06d",
+     "quien": "memo",
+     "txt": "Entre más les dices que no, más lo quieren. Es como la abuelita con el último tamal."
+    },
+    {
+     "id": "s06e",
+     "quien": "nar",
+     "txt": "Y seis meses después, un miércoles en la mañana… La Casita del Patio es el restaurante número uno de toda la ciudad. De dieciocho mil."
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "titulo": "LA ÚNICA NOCHE",
+   "set": "patio de noche con el cuartito",
+   "imagen": "Noche en el patio: mesas con velas, gente con los ojos vendados; tú sirves comida en platos elegantes; una gallina se escapa.",
+   "lineas": [
+    {
+     "id": "s07a",
+     "quien": "nar",
+     "txt": "Decides abrir una sola noche. Compras charolas de comida congelada del súper: veinticinco pesos cada una. Las calientas en el microondas y las sirves en platos elegantes."
+    },
+    {
+     "id": "s07b",
+     "quien": "nar",
+     "txt": "A los invitados los recibes con los ojos vendados, como parte de la experiencia. Así no ven las cubetas."
+    },
+    {
+     "id": "s07c",
+     "quien": "nar",
+     "txt": "Para darle toque de campo, Memo trae unas gallinas del vecino. A la mitad de la cena una se escapa y cruza corriendo entre las mesas."
+    },
+    {
+     "id": "s07d",
+     "quien": "x2",
+     "txt": "Esta lasaña tiene un sabor muy… honesto. ¿Cuándo podemos volver?"
+    },
+    {
+     "id": "s07e",
+     "quien": "nar",
+     "txt": "Una pareja se va enojada. Pero la mayoría pide volver a reservar. Comieron comida de veinticinco pesos… y se fueron felices."
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "titulo": "LA PRIMERA LECCIÓN",
+   "set": "redacción del periódico",
+   "imagen": "En la redacción, cuentas la verdad del restaurante; tus compañeros no lo pueden creer.",
+   "lineas": [
+    {
+     "id": "s08a",
+     "quien": "nar",
+     "txt": "Esa misma semana cuentas toda la verdad. La página de reseñas borra tu restaurante, pero la historia ya le dio la vuelta al mundo."
+    },
+    {
+     "id": "s08b",
+     "quien": "tu",
+     "txt": "La gente no se come la comida. Se come la historia que le cuentan de la comida."
+    },
+    {
+     "id": "s08c",
+     "quien": "nar",
+     "txt": "Y entonces se te ocurrió algo todavía más loco. Si eso pasaba con un restaurante… ¿pasaría con la ropa más cara del mundo?"
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "titulo": "LA REDACCIÓN",
+   "set": "redacción del periódico",
+   "imagen": "Oficina llena de papeles y computadoras; la jefa te avienta una revista de moda sobre el escritorio.",
+   "lineas": [
+    {
+     "id": "s09a",
+     "quien": "nar",
+     "txt": "Después del restaurante, tu jefa te manda llamar. Eres reportero en un periódico chiquito de la Ciudad de México. Ganas catorce mil pesos al mes y tu escritorio tiene una pata más corta que las otras."
+    },
+    {
+     "id": "s09b",
+     "quien": "rocio",
+     "txt": "Aquí dice que unos jeans cuestan veinte mil pesos. ¡Veinte mil! ¿Qué tienen, oro por dentro?"
+    },
+    {
+     "id": "s09c",
+     "quien": "tu",
+     "txt": "Licenciada, yo creo que la mitad de la moda es puro cuento. Que lo que se paga es el nombre."
+    },
+    {
+     "id": "s09d",
+     "quien": "rocio",
+     "txt": "Pues demuéstralo. Tienes veinticinco mil pesos y una semana. Y me traes notas, no excusas."
+    },
+    {
+     "id": "s09e",
+     "quien": "nar",
+     "txt": "Sales de la oficina con un sobre de dinero, una idea muy loca y cero conocimientos de moda."
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "titulo": "LAS CUENTAS DEL LUJO",
+   "set": "redacción del periódico",
+   "imagen": "Tú frente a un pizarrón haces las cuentas de cuánto cuesta hacer unos jeans; Memo come una torta.",
+   "lineas": [
+    {
+     "id": "s10a",
+     "quien": "nar",
+     "txt": "Antes de salir, haces algo que casi nadie hace: las cuentas de verdad. ¿Cuánto cuesta fabricar unos jeans buenos?"
+    },
+    {
+     "id": "s10b",
+     "quien": "nar",
+     "txt": "La mezclilla, unos ciento veinte pesos. El hilo, los botones y los remaches, cuarenta. La costura, unos sesenta. Más o menos doscientos veinte pesos un pantalón bien hecho."
+    },
+    {
+     "id": "s10c",
+     "quien": "nar",
+     "txt": "Y en la tienda elegante lo venden en veinte mil. O sea, noventa veces más. ¿Dónde están los otros diecinueve mil setecientos ochenta pesos?"
+    },
+    {
+     "id": "s10d",
+     "quien": "memo",
+     "txt": "En la bolsita de papel con listón. Esa sí ha de estar carísima."
+    },
+    {
+     "id": "s10e",
+     "quien": "nar",
+     "txt": "Casi. Están en la publicidad, en la tienda con piso de mármol, en las modelos… y sobre todo, en el nombre. El nombre es lo que más cuesta. Y lo único que no se ve."
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "titulo": "EL TIANGUIS",
+   "set": "tianguis",
+   "imagen": "Recorres los puestos con Memo; encuentras unos jeans con una etiqueta bordada de nombre italiano.",
+   "lineas": [
+    {
+     "id": "s11a",
+     "quien": "nar",
+     "txt": "El sábado vas al tianguis con Memo, tu amigo fotógrafo. Entre calcetines de tres por cien y fundas de celular, encuentras un puesto de pantalones."
+    },
+    {
+     "id": "s11b",
+     "quien": "nar",
+     "txt": "Tienen una etiqueta bordada con un nombre que suena carísimo: Giorgio Vellutini. Ciento cincuenta pesos cada uno."
+    },
+    {
+     "id": "s11c",
+     "quien": "memo",
+     "txt": "¿Giorgio Vellutini? Suena a señor que tiene un yate y tres perros con suéter."
+    },
+    {
+     "id": "s11d",
+     "quien": "tu",
+     "txt": "Pues ya no. Desde hoy, Giorgio Vellutini soy yo."
+    },
+    {
+     "id": "s11e",
+     "quien": "nar",
+     "txt": "Compras seis pares. Novecientos pesos. Te sobran veinticuatro mil cien para conquistar la moda mundial."
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "titulo": "EL PERSONAJE",
+   "set": "tu cuarto",
+   "imagen": "Tu cuarto de noche; Memo te toma fotos mientras practicas poses; en la laptop, una página web.",
+   "lineas": [
+    {
+     "id": "s12a",
+     "quien": "nar",
+     "txt": "Esa noche armas al diseñador. Compras el dominio de internet y en diez minutos haces una página con fotos borrosas y frases elegantes que no significan nada."
+    },
+    {
+     "id": "s12b",
+     "quien": "nar",
+     "txt": "Mandas hacer cien tarjetas de presentación: doscientos pesos. Letras doradas. Cero teléfono real."
+    },
+    {
+     "id": "s12c",
+     "quien": "tu",
+     "txt": "Buonasera. Io sono Giorgio. Mi pantalone es… ¿cómo se dice? Molto… molto pantalón."
+    },
+    {
+     "id": "s12d",
+     "quien": "memo",
+     "txt": "Hablas italiano como mesero de pizzería en Iztapalapa. Mejor habla poquito y mira por la ventana como si estuvieras triste."
+    },
+    {
+     "id": "s12e",
+     "quien": "nar",
+     "txt": "Y ese fue el gran secreto del plan: hablar poco, mirar lejos y nunca, nunca sonreír."
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "titulo": "EL VIAJE",
+   "set": "avión y hotel",
+   "imagen": "Tú y Memo en un avión apretados; luego un cuartito de hotel diminuto en París.",
+   "lineas": [
+    {
+     "id": "s13a",
+     "quien": "nar",
+     "txt": "El boleto a París cuesta catorce mil pesos ida y vuelta, en la fila de atrás, junto al baño."
+    },
+    {
+     "id": "s13b",
+     "quien": "nar",
+     "txt": "El hotel más barato que encuentran cuesta mil cien pesos la noche. El cuarto es tan chiquito que para abrir la maleta Memo tiene que salirse al pasillo."
+    },
+    {
+     "id": "s13c",
+     "quien": "memo",
+     "txt": "Oye, Giorgio. ¿Y si nos cachan? ¿Nos meten a la cárcel francesa?"
+    },
+    {
+     "id": "s13d",
+     "quien": "tu",
+     "txt": "Nadie se cae por usar pantalón barato, Memo. Lo peor que pueden hacer es no dejarnos entrar."
+    },
+    {
+     "id": "s13e",
+     "quien": "nar",
+     "txt": "Te equivocabas. Lo peor que podía pasar… es que sí te dejaran entrar."
+    }
+   ]
+  },
+  {
+   "id": "s14",
+   "titulo": "LA SEMANA DE LA MODA",
+   "set": "avión y hotel",
+   "imagen": "En el avión, Memo te lee en el celular cómo funciona la Semana de la Moda; tú tomas notas.",
+   "lineas": [
+    {
+     "id": "s14a",
+     "quien": "nar",
+     "txt": "En el avión, Memo te explica a qué van. La Semana de la Moda de París pasa dos veces al año. Las marcas presentan la ropa de la siguiente temporada."
+    },
+    {
+     "id": "s14b",
+     "quien": "nar",
+     "txt": "No se venden boletos. Solo entras con invitación: compradores, revistas, artistas, influencers. Unas tres mil personas que deciden qué se va a poner medio mundo."
+    },
+    {
+     "id": "s14c",
+     "quien": "memo",
+     "txt": "Y aquí dice que la mayoría de la ropa de los desfiles ni siquiera se vende. Es puro espectáculo, para que la gente hable de la marca."
+    },
+    {
+     "id": "s14d",
+     "quien": "tu",
+     "txt": "Entonces no venden ropa. Venden que hablen de ellos. Eso yo sí lo puedo hacer… con seis pantalones."
+    }
+   ]
+  },
+  {
+   "id": "s15",
+   "titulo": "DÍA 1: LA ENTRADA",
+   "set": "calle de París",
+   "imagen": "Calle de París con edificios elegantes; sigues a gente bien vestida; un señor vestido de vaquero te señala el camino.",
+   "lineas": [
+    {
+     "id": "s15a",
+     "quien": "nar",
+     "txt": "Día uno. No tienes idea de dónde es el desfile. Así que haces lo más lógico: sigues a la gente que va mejor vestida que tú."
+    },
+    {
+     "id": "s15b",
+     "quien": "nar",
+     "txt": "Un señor disfrazado de vaquero, con botas de piel de no sé qué, te señala un palacio enorme con columnas."
+    },
+    {
+     "id": "s15c",
+     "quien": "nar",
+     "txt": "En la puerta, una señorita te pide tu acreditación. Tú no tienes. Le das tu tarjeta con letras doradas, sin decir nada, mirando lejos."
+    },
+    {
+     "id": "s15d",
+     "quien": "nar",
+     "txt": "Ella la lee. Te mira de arriba abajo. Y te pone un pase en el cuello."
+    },
+    {
+     "id": "s15e",
+     "quien": "memo",
+     "txt": "No manches. ¿Así nomás? ¡Yo para entrar al gimnasio necesito huella digital!"
+    }
+   ]
+  },
+  {
+   "id": "s16",
+   "titulo": "EL MODELO",
+   "set": "fiesta elegante",
+   "imagen": "Fiesta con luces y meseros; un modelo altísimo se prueba tus jeans y posa.",
+   "lineas": [
+    {
+     "id": "s16a",
+     "quien": "nar",
+     "txt": "Esa noche hay una fiesta. Un modelo alemán de dos metros ve tus jeans y se acerca como si hubiera visto un unicornio."
+    },
+    {
+     "id": "s16b",
+     "quien": "klaus",
+     "txt": "Estos pantalones son… populares. No, populistas. Son una declaración. ¿Tú los diseñaste?"
+    },
+    {
+     "id": "s16c",
+     "quien": "tu",
+     "txt": "Sì. Es una… crítica. Al sistema. Del pantalón."
+    },
+    {
+     "id": "s16d",
+     "quien": "nar",
+     "txt": "Klaus se los prueba ahí mismo, detrás de una cortina, y sale modelando entre los meseros. La gente aplaude. Tú no sabes por qué, pero aplaudes también."
+    },
+    {
+     "id": "s16e",
+     "quien": "nar",
+     "txt": "Y entonces, entre la gente, aparece la persona que lo iba a complicar todo."
+    }
+   ]
+  },
+  {
+   "id": "s17",
+   "titulo": "LA COMPRADORA DE MILÁN",
+   "set": "fiesta elegante",
+   "imagen": "Una señora de abrigo rojo revisa la costura de tus jeans con una lupa; tú sudas.",
+   "lineas": [
+    {
+     "id": "s17a",
+     "quien": "nar",
+     "txt": "Es la señora Franca, compradora de tiendas en Milán. Decide qué ropa se vende en medio país. Saca unos lentes y revisa tus jeans centímetro por centímetro."
+    },
+    {
+     "id": "s17b",
+     "quien": "franca",
+     "txt": "Mmm. La costura milanesa es distinta. Pero el botón… el botón tiene carácter. Y estas iniciales… interesante."
+    },
+    {
+     "id": "s17c",
+     "quien": "nar",
+     "txt": "Tú sudas tanto que se te empañan los lentes oscuros. Memo finge que toma fotos del techo para no reírse."
+    },
+    {
+     "id": "s17d",
+     "quien": "franca",
+     "txt": "Déjeme su tarjeta, señor Vellutini. Hablaremos."
+    },
+    {
+     "id": "s17e",
+     "quien": "nar",
+     "txt": "Guardas su tarjeta como si fuera un billete de lotería. Y apenas era el primer día."
+    }
+   ]
+  },
+  {
+   "id": "s18",
+   "titulo": "DÍA 2: PRIMERA FILA",
+   "set": "pasarela",
+   "imagen": "Una pasarela con fotógrafos; te metes detrás de una señora famosa y dejas tarjetas en la primera fila.",
+   "lineas": [
+    {
+     "id": "s18a",
+     "quien": "nar",
+     "txt": "Día dos. En la mañana mandas correos a agencias de moda firmando como Giorgio. Tres te contestan antes del desayuno."
+    },
+    {
+     "id": "s18b",
+     "quien": "nar",
+     "txt": "En la tarde quieres entrar al desfile de una diseñadora famosísima. No tienes invitación. Pero ves a una señora rodeada de fotógrafos… y te pegas a ella como chicle."
+    },
+    {
+     "id": "s18c",
+     "quien": "nar",
+     "txt": "Los de seguridad creen que vienes con ella. Ella cree que vienes con seguridad. Y tú terminas sentado en primera fila."
+    },
+    {
+     "id": "s18d",
+     "quien": "nar",
+     "txt": "Antes de que se apaguen las luces, dejas una tarjeta dorada en cada asiento. Doce tarjetas. Doce personas importantes que mañana van a buscar a Giorgio."
+    }
+   ]
+  },
+  {
+   "id": "s19",
+   "titulo": "EL BRINCOLÍN",
+   "set": "fiesta con brincolín",
+   "imagen": "Una fiesta de lujo en un jardín con un brincolín gigante; gente elegante brinca; una conductora famosa brinca contigo.",
+   "lineas": [
+    {
+     "id": "s19a",
+     "quien": "nar",
+     "txt": "Un señor que conociste en el desfile te reenvía una invitación a la fiesta más exclusiva de la semana."
+    },
+    {
+     "id": "s19b",
+     "quien": "nar",
+     "txt": "Llegas y en medio del jardín hay… un brincolín. Gigante. Gente con ropa de cien mil pesos brincando como niños en fiesta infantil."
+    },
+    {
+     "id": "s19c",
+     "quien": "memo",
+     "txt": "Güey, es como la fiesta de mi sobrino, pero con champaña."
+    },
+    {
+     "id": "s19d",
+     "quien": "nar",
+     "txt": "Te subes. Brincas junto a una conductora famosa de la tele inglesa. Te presentas. Ella repite tu nombre en voz alta, frente a todos: ¡Giorgio Vellutini!"
+    },
+    {
+     "id": "s19e",
+     "quien": "nar",
+     "txt": "Y en ese momento, Giorgio dejó de ser un invento. Ya existía."
+    }
+   ]
+  },
+  {
+   "id": "s20",
+   "titulo": "LA INFLUENCER",
+   "set": "fiesta con brincolín",
+   "imagen": "Una influencer de pelo rosa se toma fotos con tus jeans; tu celular explota de notificaciones.",
+   "lineas": [
+    {
+     "id": "s20a",
+     "quien": "nar",
+     "txt": "Bianca, una modelo con dos millones seiscientos mil seguidores, te pide unos jeans para una foto."
+    },
+    {
+     "id": "s20b",
+     "quien": "bianca",
+     "txt": "Me encantan. Tienen algo… auténtico. Como de la calle, pero de una calle cara."
+    },
+    {
+     "id": "s20c",
+     "quien": "nar",
+     "txt": "Sube la foto. En una hora tiene cuarenta mil me gusta. Y trescientas personas preguntan dónde se compran los jeans de Giorgio."
+    },
+    {
+     "id": "s20d",
+     "quien": "tu",
+     "txt": "Pues… en el tianguis de los sábados, entre los calcetines y las quesadillas. Pero eso no se lo puedo decir."
+    }
+   ]
+  },
+  {
+   "id": "s21",
+   "titulo": "DÍA 3: LAS CUENTAS",
+   "set": "cuarto de hotel",
+   "imagen": "El cuarto diminuto del hotel; Memo hace cuentas en una libreta; sobre la cama hay invitaciones.",
+   "lineas": [
+    {
+     "id": "s21a",
+     "quien": "nar",
+     "txt": "Día tres. Sobre la cama del hotel hay cinco invitaciones nuevas. Ya no las buscas tú: te buscan a ti."
+    },
+    {
+     "id": "s21b",
+     "quien": "memo",
+     "txt": "Llevamos veintitrés mil ochocientos pesos gastados. Nos quedan mil doscientos. O sea, hoy cenamos pan. Del barato."
+    },
+    {
+     "id": "s21c",
+     "quien": "nar",
+     "txt": "Seis pantalones de ciento cincuenta pesos te abrieron más puertas que un título universitario. Y eso empieza a darte un poquito de miedo."
+    },
+    {
+     "id": "s21d",
+     "quien": "nar",
+     "txt": "Porque lo que venía ese día ya no era un juego."
+    }
+   ]
+  },
+  {
+   "id": "s22",
+   "titulo": "EL VESTIDO",
+   "set": "boutique elegante",
+   "imagen": "Una tienda carísima con espejos dorados; te pruebas un vestido de gala mientras la vendedora te aplaude.",
+   "lineas": [
+    {
+     "id": "s22a",
+     "quien": "nar",
+     "txt": "Te invitan a una presentación privada en una tienda donde no hay precios en las etiquetas. Si preguntas cuánto cuesta, ya no te alcanza."
+    },
+    {
+     "id": "s22b",
+     "quien": "nar",
+     "txt": "Para seguir en el papel, dices que buscas un vestido para una entrega de premios. La vendedora te pone uno de cuatro mil euros. Ochenta mil pesos."
+    },
+    {
+     "id": "s22c",
+     "quien": "nar",
+     "txt": "Te miras al espejo: barba de tres días, bufanda roja, vestido de gala y jeans del tianguis abajo."
+    },
+    {
+     "id": "s22d",
+     "quien": "nar",
+     "txt": "La vendedora junta las manos, emocionada, como si estuviera viendo el futuro de la moda."
+    },
+    {
+     "id": "s22e",
+     "quien": "memo",
+     "txt": "Te ves… sorprendentemente bien. Esto ya se salió de control."
+    }
+   ]
+  },
+  {
+   "id": "s23",
+   "titulo": "LA OFERTA",
+   "set": "cuarto de hotel",
+   "imagen": "En el hotel, suena tu celular; es la señora Franca; Memo hace cuentas con los ojos muy abiertos.",
+   "lineas": [
+    {
+     "id": "s23a",
+     "quien": "nar",
+     "txt": "Esa noche suena tu celular. Es la señora Franca, la compradora de Milán."
+    },
+    {
+     "id": "s23b",
+     "quien": "franca",
+     "txt": "Señor Vellutini, quiero doscientos pares para nuestras tiendas. ¿Le parece bien doscientos ochenta euros cada uno?"
+    },
+    {
+     "id": "s23c",
+     "quien": "nar",
+     "txt": "Memo saca la calculadora del celular. Doscientos pares por doscientos ochenta euros… más de un millón de pesos. Por pantalones que cuestan ciento cincuenta."
+    },
+    {
+     "id": "s23d",
+     "quien": "memo",
+     "txt": "Güey… ¿y si no decimos nada? Compramos doscientos en el tianguis, les cosemos la etiqueta y nos hacemos ricos."
+    },
+    {
+     "id": "s23e",
+     "quien": "nar",
+     "txt": "Te quedas callado un rato largo. Es el momento más difícil del viaje. Y tomas una decisión."
+    }
+   ]
+  },
+  {
+   "id": "s24",
+   "titulo": "LA VERDAD",
+   "set": "redacción del periódico",
+   "imagen": "De vuelta en la redacción, tecleas tu nota; luego todos miran pantallas con tu historia viral.",
+   "lineas": [
+    {
+     "id": "s24a",
+     "quien": "tu",
+     "txt": "Señora Franca, le tengo que decir la verdad: Giorgio no existe. Los jeans son de un tianguis de la Ciudad de México."
+    },
+    {
+     "id": "s24b",
+     "quien": "nar",
+     "txt": "Del otro lado del teléfono hay un silencio de diez segundos. Luego, una carcajada. Y luego cuelga."
+    },
+    {
+     "id": "s24c",
+     "quien": "nar",
+     "txt": "Regresas a México y escribes la nota completa. La licenciada Rocío la lee de pie, sin pestañear."
+    },
+    {
+     "id": "s24d",
+     "quien": "rocio",
+     "txt": "Gastaste veinticinco mil pesos… y esto lo van a leer millones. Es la mejor inversión que ha hecho este periódico."
+    },
+    {
+     "id": "s24e",
+     "quien": "nar",
+     "txt": "En tres días, la nota llega a cinco millones de lecturas. Unos se enojan. La mayoría se ríe. Y todos revisan la etiqueta de su ropa."
+    }
+   ]
+  },
+  {
+   "id": "s25",
+   "titulo": "¿POR QUÉ FUNCIONÓ?",
+   "set": "redacción del periódico",
+   "imagen": "En la redacción, explicas en un pizarrón por qué todos te creyeron; los compañeros escuchan.",
+   "lineas": [
+    {
+     "id": "s25a",
+     "quien": "nar",
+     "txt": "En la junta del periódico, todos te preguntan lo mismo: ¿cómo es posible que nadie se diera cuenta?"
+    },
+    {
+     "id": "s25b",
+     "quien": "tu",
+     "txt": "Por tres cosas. Uno: el nombre italiano. Si suena caro, el cerebro cree que es bueno."
+    },
+    {
+     "id": "s25c",
+     "quien": "tu",
+     "txt": "Dos: nadie quería ser el que dijera que no le gustaba. Si el de al lado aplaude, tú aplaudes. Hasta yo aplaudí y no sabía por qué."
+    },
+    {
+     "id": "s25d",
+     "quien": "tu",
+     "txt": "Y tres: yo nunca dije el precio. Cuando algo no tiene precio, la gente se imagina que es carísimo."
+    },
+    {
+     "id": "s25e",
+     "quien": "nar",
+     "txt": "Y eso, en tus manos, se convirtió en algo mucho más peligroso que unos jeans: una lección que aprendió medio mundo."
+    }
+   ]
+  },
+  {
+   "id": "s26",
+   "titulo": "EL NOMBRE",
+   "set": "redacción de noche",
+   "imagen": "Noche en la redacción; tú solo frente a la computadora; encuentras un registro viejo.",
+   "lineas": [
+    {
+     "id": "s26a",
+     "quien": "nar",
+     "txt": "Pero te quedó una duda. Una noche, ya solo en la redacción, buscas el nombre de Giorgio Vellutini en internet."
+    },
+    {
+     "id": "s26b",
+     "quien": "nar",
+     "txt": "Y encuentras algo que te pone la piel de gallina: el nombre sí existía. Estuvo registrado desde mil novecientos noventa y seis."
+    },
+    {
+     "id": "s26c",
+     "quien": "nar",
+     "txt": "No era de un diseñador italiano. Era de una bodeguita de mezclilla en la Lagunilla, a veinte minutos de tu casa."
+    },
+    {
+     "id": "s26d",
+     "quien": "tu",
+     "txt": "O sea que me hice pasar por alguien… que sí existe. Ay, no. Le debo una disculpa a alguien."
+    }
+   ]
+  },
+  {
+   "id": "s27",
+   "titulo": "DON ABEL",
+   "set": "bodega de mezclilla",
+   "imagen": "Una bodega llena de rollos de mezclilla y máquinas de coser; un señor de bigote blanco te recibe.",
+   "lineas": [
+    {
+     "id": "s27a",
+     "quien": "nar",
+     "txt": "Vas a la dirección. Entre rollos de mezclilla y máquinas de coser, te recibe un señor de bigote blanco con un metro colgado del cuello."
+    },
+    {
+     "id": "s27b",
+     "quien": "abel",
+     "txt": "¿Giorgio Vellutini? Soy yo, mijo. Bueno, me llamo Abel. Llegué de Oaxaca en mil novecientos ochenta y dos, con una maleta y una máquina de coser."
+    },
+    {
+     "id": "s27c",
+     "quien": "abel",
+     "txt": "En los noventas inventé el nombre. Con nombre italiano, el mismo pantalón se vendía al doble. En mis mejores años sacábamos treinta y cinco mil piezas a la semana."
+    },
+    {
+     "id": "s27d",
+     "quien": "nar",
+     "txt": "Le cuentas todo: París, el modelo, la señora de Milán, el brincolín. Don Abel se ríe tanto que se tiene que sentar en un rollo de tela."
+    }
+   ]
+  },
+  {
+   "id": "s28",
+   "titulo": "LA LECCIÓN",
+   "set": "bodega de mezclilla",
+   "imagen": "Don Abel te enseña la costura de un pantalón; tú le das tus tarjetas doradas.",
+   "lineas": [
+    {
+     "id": "s28a",
+     "quien": "abel",
+     "txt": "Treinta años te tardaste en descubrir lo que yo supe en una semana: el pantalón es el mismo, mijo. Lo que cambia es quién lo vende… y dónde."
+    },
+    {
+     "id": "s28b",
+     "quien": "nar",
+     "txt": "Te enseña la costura doble, el remache, la mezclilla de catorce onzas. Hecho en un barrio de la Ciudad de México, por gente que nunca ha ido a París."
+    },
+    {
+     "id": "s28c",
+     "quien": "nar",
+     "txt": "Tú le regalas las tarjetas doradas que te sobraron. Ochenta y ocho tarjetas con su nombre. Él las guarda en la caja registradora como si fueran un trofeo."
+    }
+   ]
+  },
+  {
+   "id": "s29",
+   "titulo": "EL FINAL",
+   "set": "tianguis",
+   "imagen": "Meses después, el puesto del tianguis tiene fila; Don Abel vende la edición París; tú y Memo ayudan.",
+   "lineas": [
+    {
+     "id": "s29a",
+     "quien": "nar",
+     "txt": "Meses después, regresas al tianguis. El puesto de pantalones tiene una fila que da vuelta a la esquina."
+    },
+    {
+     "id": "s29b",
+     "quien": "nar",
+     "txt": "Don Abel puso un letrero nuevo: Edición París. El mismo pantalón, ahora a trescientos cincuenta pesos. Y se acaban antes de las once."
+    },
+    {
+     "id": "s29c",
+     "quien": "abel",
+     "txt": "¿Qué? Si en París lo querían a doscientos ochenta euros, aquí a trescientos cincuenta pesos es una ganga, mijo."
+    },
+    {
+     "id": "s29d",
+     "quien": "nar",
+     "txt": "Y tú aprendiste la lección más cara del mundo, pagada con ciento cincuenta pesos: el lujo casi nunca está en la tela. Está en lo que la gente cree."
+    },
+    {
+     "id": "s29e",
+     "quien": "nar",
+     "txt": "Y tú, ¿pagarías veinte mil pesos por unos jeans? Escríbelo en los comentarios, revisa la etiqueta de tu pantalón… y suscríbete para la próxima historia."
+    }
+   ]
+  }
+ ],
+ "youtube": {
+  "titulo": "POV: Hiciste el Mejor Restaurante de la Ciudad en tu Patio… y Luego Engañaste a la Moda de París",
+  "descripcion": "Un cuartito de lámina en tu patio se vuelve el restaurante número uno de la ciudad sin servir un solo plato. Luego compras seis pantalones de 150 pesos en un tianguis, inventas que eres un diseñador italiano y llegas hasta la primera fila de París. Inspirado en una historia real.",
+  "hashtags": [
+   "#pov",
+   "#historias",
+   "#moda",
+   "#lujo",
+   "#paris"
+  ]
+ }
+}

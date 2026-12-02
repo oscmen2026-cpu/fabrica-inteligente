@@ -1,0 +1,120 @@
+{
+ "escenas": {
+  "s01": {
+   "archivo": "s01.wav",
+   "dur": 35.162
+  },
+  "s02": {
+   "archivo": "s02.wav",
+   "dur": 31.732
+  },
+  "s03": {
+   "archivo": "s03.wav",
+   "dur": 24.872
+  },
+  "s04": {
+   "archivo": "s04.wav",
+   "dur": 24.412
+  },
+  "s05": {
+   "archivo": "s05.wav",
+   "dur": 32.282
+  },
+  "s06": {
+   "archivo": "s06.wav",
+   "dur": 35.062
+  },
+  "s07": {
+   "archivo": "s07.wav",
+   "dur": 36.152
+  },
+  "s08": {
+   "archivo": "s08.wav",
+   "dur": 21.612
+  },
+  "s09": {
+   "archivo": "s09.wav",
+   "dur": 40.371
+  },
+  "s10": {
+   "archivo": "s10.wav",
+   "dur": 50.731
+  },
+  "s11": {
+   "archivo": "s11.wav",
+   "dur": 32.731
+  },
+  "s12": {
+   "archivo": "s12.wav",
+   "dur": 39.491
+  },
+  "s13": {
+   "archivo": "s13.wav",
+   "dur": 33.411
+  },
+  "s14": {
+   "archivo": "s14.wav",
+   "dur": 36.171
+  },
+  "s15": {
+   "archivo": "s15.wav",
+   "dur": 34.211
+  },
+  "s16": {
+   "archivo": "s16.wav",
+   "dur": 40.651
+  },
+  "s17": {
+   "archivo": "s17.wav",
+   "dur": 41.691
+  },
+  "s18": {
+   "archivo": "s18.wav",
+   "dur": 36.291
+  },
+  "s19": {
+   "archivo": "s19.wav",
+   "dur": 33.152
+  },
+  "s20": {
+   "archivo": "s20.wav",
+   "dur": 31.462
+  },
+  "s21": {
+   "archivo": "s21.wav",
+   "dur": 26.512
+  },
+  "s22": {
+   "archivo": "s22.wav",
+   "dur": 39.88
+  },
+  "s23": {
+   "archivo": "s23.wav",
+   "dur": 43.76
+  },
+  "s24": {
+   "archivo": "s24.wav",
+   "dur": 41.64
+  },
+  "s25": {
+   "archivo": "s25.wav",
+   "dur": 39.72
+  },
+  "s26": {
+   "archivo": "s26.wav",
+   "dur": 34.64
+  },
+  "s27": {
+   "archivo": "s27.wav",
+   "dur": 42.2
+  },
+  "s28": {
+   "archivo": "s28.wav",
+   "dur": 31.8
+  },
+  "s29": {
+   "archivo": "s29.wav",
+   "dur": 45.52
+  }
+ }
+}
