@@ -1,0 +1,60 @@
+// Ep. 05 (mecánico): reparto con el estilo «flaco» que pidió Oscar (referencia: canal Sin Relevo) y colores más vivos.
+import React from "react";
+import { AbsoluteFill } from "remotion";
+import { Cabezon, Look, TINTA } from "../Yt04/Cabezon";
+
+const P = "#F2E4CC";
+export const TU: Look = { flaco: true, piel: P, pelo: "corto", colPelo: "#2B1E16", camisa: "#2F5E9E", pantalon: "#2E3440", bigote: "#2B1E16" };
+export const TU_MEC: Look = { flaco: true, piel: P, pelo: "gorra", colGorra: "#D9412E", camisa: "#2F5E9E", pantalon: "#2E3440", bigote: "#2B1E16", guantes: "#1E1E1E", mochila: "#6B4A2E" };
+export const TU_OFI: Look = { flaco: true, piel: P, pelo: "corto", colPelo: "#2B1E16", camisa: "#E9E4D8", corbata: "#4A5568", pantalon: "#2E3440", bigote: "#2B1E16", gafete: true };
+export const VERO: Look = { flaco: true, piel: "#EED8BC", pelo: "cola", colPelo: "#3A2418", camisa: "#E0703A", pantalon: "#2E3440" };
+export const ORTEGA: Look = { flaco: true, piel: "#F0DCC4", pelo: "raya", colPelo: "#1E1A18", camisa: "#3A4660", corbata: "#C0392B", pantalon: "#23293A", lentes: true, panza: 1.2, alto: 1.03 };
+export const LALO: Look = { flaco: true, piel: "#E8CFAE", pelo: "corto", colPelo: "#5A3A22", camisa: "#3FA06A", pantalon: "#2E3440", gafete: true, alto: 0.97 };
+export const DONA: Look = { flaco: true, piel: "#F2DCC8", pelo: "chongo", colPelo: "#BDB8AE", camisa: "#8E5AB0", falda: "#4A3A5A", pantalon: "#2E3440", lentes: true, alto: 0.9 };
+export const SOFI: Look = { flaco: true, piel: "#F4E2CC", pelo: "cola", colPelo: "#2B1E16", camisa: "#F2C230", pantalon: "#E0703A", alto: 0.62 };
+export const PAPA: Look = { flaco: true, piel: "#EAD2B6", pelo: "canoso", camisa: "#6B7A4A", pantalon: "#2E3440", bigote: "#D9D4CA", alto: 0.96 };
+
+
+/** Tuerca, el perro de la familia: mueve la cola, jadea y puede caminar (paso). Pies en (x, y). */
+export const Tuerca: React.FC<{ x: number; y: number; t: number; s?: number; flip?: boolean; paso?: number | null; feliz?: boolean; sentado?: boolean }> = ({ x, y, t, s = 1, flip, paso = null, feliz = true, sentado }) => {
+  const f = paso === null ? 0 : paso * Math.PI * 2;
+  const pata = (dx: number, k: number) => {
+    const a = paso === null ? 0 : Math.sin(f + k) * 18;
+    return <g key={dx} transform={`translate(${dx} -42) rotate(${a})`}><rect x={-8} y={0} width={16} height={sentado && dx < 0 ? 22 : 44} rx={7} fill="#C98A4A" stroke={TINTA} strokeWidth={4} /></g>;
+  };
+  return (
+    <g transform={`translate(${x} ${y - (paso === null ? 0 : Math.abs(Math.sin(f)) * 5)}) scale(${flip ? -s : s} ${s})`}>
+      <ellipse cx={0} cy={2} rx={70} ry={10} fill="rgba(40,30,20,0.18)" />
+      <g transform={`rotate(${Math.sin(t * (feliz ? 16 : 4)) * (feliz ? 28 : 8)} -58 -70)`}><path d="M -58 -70 q -34 -18 -40 -52" stroke={TINTA} strokeWidth={14} fill="none" strokeLinecap="round" /><path d="M -58 -70 q -34 -18 -40 -52" stroke="#C98A4A" strokeWidth={7} fill="none" strokeLinecap="round" /></g>
+      {pata(-40, 0)}{pata(-22, Math.PI)}
+      <g transform={sentado ? "rotate(-20 40 -60)" : undefined}><ellipse cx={0} cy={-64} rx={66} ry={32} fill="#C98A4A" stroke={TINTA} strokeWidth={5} /><ellipse cx={-6} cy={-52} rx={34} ry={14} fill="#F2E4CC" /></g>
+      {pata(30, Math.PI)}{pata(48, 0)}
+      <g transform={`translate(66 -96) rotate(${Math.sin(t * 2) * 5})`}>
+        <path d="M -26 -18 Q -44 10 -30 26 Q -18 6 -14 -10 Z" fill="#7A4E2A" stroke={TINTA} strokeWidth={4} />
+        <circle cx={0} cy={0} r={32} fill="#C98A4A" stroke={TINTA} strokeWidth={5} />
+        <ellipse cx={26} cy={10} rx={18} ry={13} fill="#F2E4CC" stroke={TINTA} strokeWidth={4} />
+        <ellipse cx={40} cy={4} rx={7} ry={6} fill={TINTA} />
+        <circle cx={6} cy={-8} r={5} fill={TINTA} />
+        <rect x={-30} y={20} width={44} height={9} rx={4} fill="#D9412E" stroke={TINTA} strokeWidth={3} />
+        {feliz && <path d={`M 24 22 q 4 ${14 + Math.sin(t * 9) * 4} 10 0`} fill="#E07A8A" stroke={TINTA} strokeWidth={3} />}
+      </g>
+    </g>
+  );
+};
+
+const N: [string, Look][] = [["TÚ (oficina)", TU_OFI], ["TÚ (mecánico)", TU_MEC], ["VERO", VERO], ["SOFI", SOFI], ["LIC. ORTEGA", ORTEGA], ["LALO", LALO], ["LA SEÑORA", DONA], ["TU PAPÁ", PAPA]];
+export const HojaElenco05: React.FC = () => (
+  <AbsoluteFill style={{ background: "linear-gradient(#5C7FA8, #E9C99A)" }}>
+    <svg viewBox="0 0 1920 1080" width={1920} height={1080}>
+      <rect x={0} y={860} width={1920} height={220} fill="#6E6A62" />
+      {N.map(([nom, lk], i) => (
+        <g key={nom}>
+          <Cabezon t={1 + i * 0.37} x={120 + i * 220} y={900} s={0.95} look={lk} emo={(["neutral", "orgullo", "feliz", "feliz", "enojado", "feliz", "feliz", "pensando"] as const)[i]} yaw={0.25} bD={i === 1 ? { h: 140, c: 20 } : undefined} />
+          <text x={120 + i * 220} y={990} textAnchor="middle" fontFamily="Segoe UI Black, Arial" fontSize={26} fill="#FFFFFF" stroke={TINTA} strokeWidth={5} paintOrder="stroke">{nom}</text>
+        </g>
+      ))}
+      <Tuerca x={1830} y={900} t={2} s={1.05} flip />
+      <text x={1840} y={990} textAnchor="middle" fontFamily="Segoe UI Black, Arial" fontSize={26} fill="#FFFFFF" stroke={TINTA} strokeWidth={5} paintOrder="stroke">TUERCA</text>
+    </svg>
+  </AbsoluteFill>
+);

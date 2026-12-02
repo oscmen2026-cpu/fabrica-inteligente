@@ -1,0 +1,282 @@
+// Ep. 05 (YouTube «La Vuelta de Tu Vida»): POV mecánico a domicilio.
+// Motor: cada escena declara su set y sus actores; la cámara corta sola cada ~2.6 s alternando
+// plano general / medio del que habla / primer plano / medio del otro (lección del ep. 04: ritmo).
+import React from "react";
+import { AbsoluteFill, Audio, Img, staticFile, useCurrentFrame } from "remotion";
+import { Cabezon, CabezonProps, Look, TINTA, rr, mx, habla, Brazo } from "../Yt04/Cabezon";
+import { Cocina, Mesa } from "../Yt04/Sets04a";
+import { Sala, Celular, Libreta, Hielera } from "../Yt04/Sets04b";
+import { Carro, CallCenter, Cubiculo, Estacionamiento, Colonia, Carretera, Taller, Llamada, Servilleta, PuertaPintada, MensajePapa } from "./Sets05";
+import { TU, TU_MEC, TU_OFI, VERO, ORTEGA, LALO, DONA, SOFI, PAPA, Tuerca } from "./Elenco05";
+import TJ from "./tiempos.json";
+
+type Ln = { id: string; q: string; s: number; e: number; txt: string };
+const LS = TJ.lineas as Ln[];
+const L: Record<string, Ln> = Object.fromEntries(LS.map((l) => [l.id, l]));
+export const YT05_TOTAL = Math.ceil(TJ.total * 30);
+const S = (id: string) => L[id].s;
+const bc = (t: number, q: string) => LS.reduce((a, l) => (l.q === q && t > l.s - 0.1 && t < l.e + 0.1 ? a + habla(t, l.s, l.e) : a), 0);
+const quienHabla = (t: number) => LS.find((l) => t >= l.s - 0.2 && t <= l.e + 0.2)?.q ?? "nar";
+
+const NINO: Look = { ...TU, pelo: "corto", camisa: "#F2C230", bigote: undefined, alto: 0.6 };
+const PRIMO: Look = { ...LALO, camisa: "#E0703A", gafete: false, pelo: "gorra", colGorra: "#2F5E9E" };
+const TAXI: Look = { flaco: true, piel: "#E8CFAE", pelo: "gorra", colGorra: "#F2C230", camisa: "#4A5568", pantalon: "#2E3440", bigote: "#2B1E16" };
+const EXTRA = (i: number): Look => ({ flaco: true, piel: ["#F2E4CC", "#E8CFAE", "#EED8BC"][i % 3], pelo: (["corto", "cola", "raya", "chongo", "corto"] as const)[i % 5], colPelo: ["#2B1E16", "#5A3A22", "#1E1A18"][i % 3], camisa: ["#9AB0CC", "#E9A0B0", "#9AD0A8", "#F2C98A", "#B9A0D8"][i % 5], pantalon: "#2E3440", diadema: true });
+
+// gestos
+const G = {
+  habla: (t: number, sp = 1) => ({ bD: { h: 32 + 14 * Math.sin(t * 2.7 * sp), c: 70 + 28 * Math.sin(t * 3.9 * sp) } as Brazo }),
+  cruz: { bD: { h: 14, c: -108 }, bI: { h: -14, c: 108 }, frenteI: true },
+  cintura: { bD: { h: 42, c: -104 }, bI: { h: -42, c: 104 } },
+  senala: (t: number) => ({ bD: { h: 96 + Math.sin(t * 6) * 4, c: -4 } }),
+  arriba: (t: number) => ({ bD: { h: 150 + 8 * Math.sin(t * 9), c: 15 }, bI: { h: -150 - 8 * Math.sin(t * 9), c: -15 }, frenteI: true }),
+  saludo: (t: number) => ({ bD: { h: 160 + 14 * Math.sin(t * 10), c: -18 } }),
+  cargar: { bD: { h: 30, c: 66 }, bI: { h: 22, c: 74 }, frenteI: true },
+  pecho: { bD: { h: 18, c: 120 } },
+  oreja: { bD: { h: 150, c: 52 } },
+  boca: { bD: { h: 40, c: 128 } },
+  trabaja: (t: number) => ({ bD: { h: 70 + 16 * Math.sin(t * 11), c: 40 + 20 * Math.cos(t * 11) }, bI: { h: 55 + 12 * Math.sin(t * 9 + 1), c: 50 }, frenteI: true, inclina: 14 }),
+  rasca: (t: number) => ({ bI: { h: -150, c: -39 + Math.sin(t * 14) * 10 }, frenteI: true }),
+  teclea: (t: number) => ({ bD: { h: 40 + 4 * Math.sin(t * 20), c: 60 }, bI: { h: 30 + 4 * Math.sin(t * 22), c: 70 }, frenteI: true }),
+};
+const camina = (t: number, t0: number, t1: number, x0: number, x1: number) => {
+  const k = rr(t, t0, t1), andando = t > t0 && t < t1, sw = Math.sin(t * 1.7 * Math.PI * 2) * 22;
+  return { x: mx(x0, x1, k), paso: andando ? t * 1.7 : null, flip: x1 < x0, ...(andando ? { bD: { h: sw, c: 10 }, bI: { h: -sw, c: 10 } } : {}) };
+};
+
+// objetos
+const Tel: React.FC = () => <g transform="rotate(-8)"><rect x={-18} y={-62} width={36} height={64} rx={8} fill="#2E2E2E" stroke={TINTA} strokeWidth={4} /><rect x={-13} y={-55} width={26} height={48} fill="#9AD0F4" /></g>;
+const Llave: React.FC = () => <g transform="rotate(-30)"><path d="M 0 0 L 0 -110 M -40 -70 L 40 -70" stroke={TINTA} strokeWidth={14} strokeLinecap="round" /><path d="M 0 0 L 0 -110 M -40 -70 L 40 -70" stroke="#B9BEC6" strokeWidth={7} strokeLinecap="round" /></g>;
+const Taza: React.FC = () => <g><path d="M -22 -50 L 22 -50 L 18 0 L -18 0 Z" fill="#F4EFE4" stroke={TINTA} strokeWidth={4} /><path d="M 22 -40 q 16 6 0 24" stroke={TINTA} strokeWidth={5} fill="none" /></g>;
+const Concha: React.FC = () => <g><path d="M -34 0 Q -34 -46 0 -46 Q 34 -46 34 0 Z" fill="#F2C98A" stroke={TINTA} strokeWidth={4} /><path d="M -20 -10 L 0 -40 L 20 -10 M -28 -24 L 28 -24" stroke="#E9A070" strokeWidth={4} fill="none" /></g>;
+const Caja: React.FC = () => <g><rect x={-60} y={0} width={120} height={70} rx={8} fill="#D9412E" stroke={TINTA} strokeWidth={5} /><rect x={-26} y={-16} width={52} height={20} rx={6} fill="none" stroke={TINTA} strokeWidth={6} /></g>;
+const Paraguas: React.FC<{ t: number }> = ({ t }) => <g transform={`rotate(${Math.sin(t * 3) * 6})`}><path d="M 0 0 L 0 -180" stroke={TINTA} strokeWidth={8} /><path d="M -140 -170 Q 0 -300 140 -170 Q 100 -190 70 -165 Q 35 -195 0 -168 Q -35 -195 -70 -165 Q -100 -190 -140 -170 Z" fill="#2E3A5A" stroke={TINTA} strokeWidth={6} /><path d="M 40 -260 L 80 -200" stroke="#16203A" strokeWidth={10} /></g>;
+const Lampara: React.FC<{ t: number }> = ({ t }) => <g transform="rotate(-70)"><rect x={-12} y={-70} width={24} height={70} rx={6} fill="#2E2E2E" stroke={TINTA} strokeWidth={4} /><path d={`M -12 -70 L ${-120 + Math.sin(t * 3) * 10} -400 L ${120 + Math.sin(t * 3) * 10} -400 L 12 -70 Z`} fill="#FFF3B0" opacity={0.35} /></g>;
+
+const Hoja: React.FC = () => <g transform="rotate(-10)"><rect x={-28} y={-80} width={56} height={74} fill="#FFFFFF" stroke={TINTA} strokeWidth={4} />{[0, 1, 2].map((i) => <line key={i} x1={-18} y1={-64 + i * 16} x2={18} y2={-64 + i * 16} stroke="#9A9A9A" strokeWidth={3} />)}</g>;
+
+// ---------------- escenas ----------------
+type Actor = Partial<CabezonProps> & { q: string; look: Look; x: number };
+type Esc = { a: string; o?: number; full?: (t: number, k: number) => React.ReactNode; set?: (t: number) => React.ReactNode; act?: (t: number, k: number) => Actor[]; frente?: (t: number, k: number) => React.ReactNode; fijo?: [number, number, number]; general?: number };
+
+const E: Esc[] = [
+  // GANCHO
+  { a: "g1", o: -0.4, set: (t) => <Carretera t={t} />, act: (t) => [{ q: "ortega", look: ORTEGA, x: 1050, emo: "preocupado", sudor: 1, ...G.oreja, manoD: <Tel />, bI: { h: -30, c: -20 }, manoI: <Paraguas t={t} />, yaw: -0.2, ladeo: Math.sin(t * 4) * 3 }], frente: (t) => <Carro x={1500} y={960} col="#9AA0A8" cofre={1} humo={1} t={t} flip /> },
+  { a: "g3", set: (t) => <Carretera t={t} />, act: () => [], frente: (t, k) => <Carro x={mx(-400, 900, rr(k, 0, 5))} y={960} col="#2F5E9E" t={t} mov luces />, fijo: [900, 560, 1] },
+  // 1 OFICINA
+  { a: "a1", set: (t) => <g><CallCenter t={t} />{[0, 1, 2, 3, 4].map((i) => <Cubiculo key={i} x={200 + i * 380} y={930} t={t} i={i} />)}</g>,
+    act: (t) => [0, 1, 2, 3, 4].map((i) => ({ q: i === 1 ? "tu" : i === 2 ? "lalo" : "x" + i, look: i === 1 ? { ...TU_OFI, diadema: true } : i === 2 ? { ...LALO, diadema: true } : EXTRA(i), x: 160 + i * 380, y: 900, sentado: true, ...G.teclea(t + i), yaw: 0.45, mira: [3, -1] as [number, number], emo: i === 1 ? "preocupado" as const : "neutral" as const, sombra: false })), general: 0 },
+  { a: "a3b", set: (t) => <g><CallCenter t={t} />{[0, 1, 2, 3, 4].map((i) => <Cubiculo key={i} x={200 + i * 380} y={930} t={t} i={i} />)}</g>,
+    act: (t) => { const w = camina(t, S("a3b") + 0.5, S("a3b") + 7, 1900, 700); return [
+      { q: "tu", look: { ...TU_OFI, diadema: true }, x: 540, y: 900, sentado: true, ...G.teclea(t), yaw: 0.5, emo: "preocupado", sudor: 0.6 },
+      { q: "lalo", look: { ...LALO, diadema: true }, x: 920, y: 900, sentado: true, ...G.teclea(t + 1), yaw: 0.5, emo: "neutral" },
+      { q: "jefe", look: { ...ORTEGA, lentes: false, corbata: "#2F5E9E", camisa: "#B9C6CC", pelo: "calvo" }, y: 930, ...w, emo: "enojado", yaw: 0.2, bD: w.paso !== null ? w.bD : { h: 96, c: -4 } }]; } },
+  { a: "a3", o: 4, full: (t, k) => <Libreta k={k} manga="#E9E4D8" filas={[["Quincena", "9,000"], ["Llegué 2 min tarde", "- 350"], ["Otra vez tarde", "- 350"]]} total="8,300" /> },
+  { a: "a4", set: (t) => <Estacionamiento t={t} />, act: (t, k) => [
+      { q: "tu", look: TU_OFI, ...camina(t, S("a4") + 1, S("a4") + 4, 300, 820), y: 940, emo: "pensando", yaw: 0.4 },
+      { q: "lalo", look: LALO, x: 1600, y: 940, emo: "preocupado", yaw: -0.4, flip: true, ...G.rasca(t) }],
+    frente: (t) => <Carro x={1150} y={960} col="#E0703A" cofre={1} t={t} /> },
+  { a: "a7", set: (t) => <Estacionamiento t={t} />, act: (t, k) => [
+      { q: "tu", look: { ...TU_OFI, guantes: "#1E1E1E" }, x: 1080, y: 940, ...G.trabaja(t), emo: "orgullo", yaw: 0.6, mira: [3, 3], sudor: 0.4 },
+      { q: "lalo", look: LALO, x: 700, y: 940, emo: k > 5 ? "feliz" : "sorpresa", yaw: 0.5, ...(k > 5 ? G.saludo(t) : {}) }],
+    frente: (t) => <Carro x={1500} y={960} col="#E0703A" cofre={1} t={t} flip /> },
+  { a: "a8", set: (t) => <Taller t={t} />, act: (t) => [
+      { q: "papa", look: { ...PAPA, colPelo: "#3A2418", pelo: "corto", bigote: "#3A2418", guantes: "#1E1E1E" }, x: 900, y: 940, ...G.trabaja(t), emo: "feliz", yaw: 0.4 },
+      { q: "nino", look: NINO, x: 640, y: 940, emo: "feliz", yaw: 0.5, bD: { h: 80, c: 10 }, manoD: <Llave /> }],
+    frente: (t, k) => <rect x={-1000} y={-1000} width={4000} height={4000} fill="#E0A85A" opacity={0.25} style={{ mixBlendMode: "multiply" }} /> },
+  // 2 LA BURLA
+  { a: "b1", set: (t) => <Estacionamiento t={t} />, act: (t) => [
+      { q: "tu", look: { ...TU_OFI, guantes: "#1E1E1E" }, x: 1080, y: 940, ...G.trabaja(t), emo: "orgullo", yaw: 0.6, mira: [3, 3] },
+      { q: "ortega", look: ORTEGA, ...camina(t, S("b1") + 0.5, S("b1") + 4, -200, 600), y: 940, emo: "orgullo", yaw: 0.5 }],
+    frente: (t) => <Carro x={1500} y={960} col="#4FA35A" cofre={1} t={t} flip /> },
+  { a: "b2", set: (t) => <Estacionamiento t={t} />, act: (t) => [
+      { q: "ortega", look: ORTEGA, x: 640, y: 940, emo: "orgullo", yaw: 0.5, ...G.senala(t), boca: bc(t, "ortega") + 0.15 },
+      { q: "tu", look: { ...TU_OFI, guantes: "#1E1E1E" }, x: 1250, y: 940, emo: "triste", yaw: -0.5, flip: true, rubor: 0.6 },
+      { q: "x1", look: EXTRA(1), x: 300, y: 940, emo: "feliz", yaw: 0.5, boca: 0.3 + 0.2 * Math.sin(t * 10) },
+      { q: "x2", look: EXTRA(3), x: 140, y: 940, emo: "feliz", yaw: 0.5, boca: 0.3 + 0.2 * Math.sin(t * 9) }],
+    frente: (t) => <Carro x={1500} y={960} col="#4FA35A" cofre={1} t={t} flip /> },
+  { a: "b3", set: (t) => <Estacionamiento t={t} />, act: (t, k) => k < 4 ? [
+      { q: "tu", look: TU_OFI, x: 1100, y: 940, emo: "feliz", boca: 0.25 + 0.15 * Math.sin(t * 8), yaw: -0.3, rubor: 0.7 },
+      { q: "x1", look: EXTRA(1), x: 500, y: 940, emo: "feliz", yaw: 0.5, boca: 0.4 + 0.2 * Math.sin(t * 10), ...G.arriba(t) },
+      { q: "ortega", look: ORTEGA, x: 760, y: 940, emo: "feliz", yaw: 0.5, boca: 0.4 + 0.2 * Math.sin(t * 8) }] : [] ,
+    general: 0 },
+  { a: "b3", o: 4, set: (t) => <Sala t={t} noche />, act: (t) => [{ q: "tu", look: TU, x: 700, y: 820, sentado: true, emo: "triste", yaw: 0.1, mira: [0, -3], bI: { h: -150, c: -60 }, frenteI: true }], frente: (t) => <Tuerca x={1000} y={900} t={t} feliz={false} sentado /> },
+  { a: "b4", set: (t) => <Sala t={t} noche />, act: (t) => [{ q: "tu", look: TU, x: 700, y: 820, sentado: true, emo: "pensando", yaw: 0.1, mira: [0, 4], ...G.pecho, manoD: <Tel /> }] },
+  { a: "b4", o: 5, full: (t, k) => <Libreta k={k} manga="#2F5E9E" filas={[["Banda de Lalo", "200"], ["Frenos de la de RH", "300"], ["Batería del de sistemas", "250"], ["Aceite del jefe de piso", "350"]]} total="¡Casi un sueldo!" /> },
+  { a: "b4", o: 11, set: (t) => <Sala t={t} noche />, act: (t) => [{ q: "tu", look: TU, x: 700, y: 820, sentado: true, emo: "sorpresa", yaw: 0.1, mira: [0, -2], ...G.pecho, manoD: <Tel /> }], fijo: [700, 400, 2.6] },
+  { a: "b5", set: (t) => <Sala t={t} noche />, act: (t) => [{ q: "tu", look: TU, x: 700, y: 820, sentado: true, emo: "orgullo", yaw: 0, mira: [0, 0] }], fijo: [700, 380, 3] },
+  // 3 LA DECISIÓN
+  { a: "c1", set: (t) => <g><Cocina t={t} /><rect x={-600} y={-400} width={3200} height={1400} fill="#14203A" opacity={0.18} /></g>,
+    act: (t) => [
+      { q: "tu", look: TU, x: 600, y: 860, sentado: true, emo: "preocupado", yaw: 0.5, ...G.habla(t), boca: bc(t, "tu") + (t < S("c2") ? 0.3 * Math.abs(Math.sin(t * 9)) : 0) },
+      { q: "vero", look: VERO, x: 1000, y: 860, sentado: true, flip: true, emo: t > S("c4") ? "triste" : "pensando", yaw: 0.4, ...(t > S("c4") ? { bD: { h: 80, c: 10 } } : G.habla(t)) },
+      ...(t > S("c4b") ? [{ q: "sofi", look: SOFI, x: 1500, y: 930, emo: "sorpresa" as const, yaw: -0.5, flip: true, mira: [-3, 0] as [number, number] }] : [])],
+    frente: () => <Mesa /> },
+  { a: "c5", o: -0.2, full: (t, k) => <Servilleta k={k} /> },
+  { a: "c5", o: 5, set: (t) => <Cocina t={t} />, act: (t) => [{ q: "tu", look: TU, x: 700, y: 860, sentado: true, emo: "orgullo", yaw: 0.2, mira: [0, 4], bD: { h: 40, c: 70 + 8 * Math.sin(t * 12) } }, { q: "vero", look: VERO, x: 1000, y: 860, sentado: true, flip: true, emo: "feliz", yaw: 0.3 }], frente: () => <Mesa /> },
+  { a: "c6", set: (t) => <Colonia t={t} hora="tarde" />, act: (t) => [{ q: "tu", look: TU_MEC, ...camina(t, S("c6"), S("c6") + 3, 300, 900), y: 940, ...G.cargar, manoD: <Caja />, emo: "orgullo", yaw: 0.4 }], frente: (t, k) => <g><Carro x={1350} y={960} col="#2F5E9E" t={t} /><Tuerca x={mx(100, 700, rr(k, 0, 3))} y={950} t={t} paso={k < 3 ? t * 2 : null} /></g> },
+  { a: "c7", set: (t) => <Colonia t={t} hora="tarde" />, act: (t, k) => [
+      { q: "tu", look: TU_MEC, x: 760, y: 940, emo: k > 3 ? "triste" : "pensando", yaw: 0.4, bD: { h: 70, c: 20 }, ...(k > 4 ? { manoD: <Llave /> } : {}) },
+      { q: "papa", look: PAPA, x: 1060, y: 940, flip: true, emo: "triste", yaw: 0.3, bD: { h: k < 4 ? 70 : 20, c: 10 }, ...(k < 4 ? { manoD: <Llave /> } : {}) }] },
+  // 4 EL PRIMER CLIENTE
+  { a: "d1", set: (t) => <g><CallCenter t={t} />{[0, 1, 2].map((i) => <Cubiculo key={i} x={300 + i * 520} y={930} t={t} i={i} />)}</g>, act: (t) => [
+      { q: "tu", look: TU_OFI, x: 760, y: 940, ...G.cargar, manoD: <Hielera x={-30} y={60} s={0.4} col="#B8C2D0" />, emo: "feliz", yaw: 0.4 },
+      { q: "lalo", look: LALO, x: 1060, y: 940, flip: true, emo: "feliz", yaw: 0.4, bD: { h: 80, c: 10 }, manoD: <path d="M -30 -40 C -30 -90 30 -90 30 -40" stroke={TINTA} strokeWidth={8} fill="none" /> }] },
+  { a: "d2", set: (t) => <Colonia t={t} />, act: (t) => [{ q: "tu", look: TU_MEC, x: 760, y: 900, sentado: true, emo: "pensando", yaw: 0.1, mira: [0, 4], ...G.pecho, manoD: <Tel /> }], frente: (t) => <Tuerca x={1050} y={940} t={t} sentado /> },
+  { a: "d2", o: 3, full: (t, k) => <Celular k={k} titulo="Vecinos de la colonia" aparece={0.6} manga="#2F5E9E" msgs={[{ txt: "MECÁNICO A DOMICILIO\nVoy a tu casa. Baterías,\nfrenos, aceite.", mio: true }, { txt: "…" }]} /> },
+  { a: "d2b", set: (t) => <Colonia t={t} hora="tarde" />, act: (t, k) => [{ q: "tu", look: TU_MEC, x: 760, y: 900, sentado: true, emo: k > 6 ? "triste" : "pensando", yaw: 0.1, mira: [0, 4], ...G.pecho, manoD: <Tel />, ladeo: k > 6 ? 8 : 0 }], frente: (t, k) => <Tuerca x={1050} y={940} t={t} sentado feliz={k < 6} /> },
+  { a: "d3", full: (t, k) => <Llamada k={k} quien="Número desconocido" manga="#2F5E9E" /> },
+  { a: "d4", set: (t) => <Colonia t={t} hora="manana" />, act: (t) => [{ q: "dona", look: DONA, x: 900, y: 940, emo: "preocupado", yaw: 0.3, ...G.oreja, manoD: <Tel /> }, { q: "nieto", look: { ...NINO, camisa: "#9AD0A8", alto: 0.55 }, x: 640, y: 940, emo: "triste", yaw: 0.4, bD: { h: 20, c: 0 } }], frente: (t) => <Carro x={1450} y={960} col="#F2C230" t={t} flip /> },
+  { a: "d5", set: (t) => <Colonia t={t} hora="manana" />, act: (t, k) => [{ q: "tu", look: TU_MEC, x: 980, y: 940, ...G.trabaja(t), emo: k > 7 ? "feliz" : "pensando", yaw: 0.6, mira: [3, 3] }, { q: "dona", look: DONA, x: 600, y: 940, emo: k > 7 ? "sorpresa" : "preocupado", yaw: 0.4 }], frente: (t, k) => <Carro x={1400} y={960} col="#F2C230" cofre={k < 8 ? 1 : 0.2} t={t} mov={k > 8} flip /> },
+  { a: "d6", set: (t) => <Colonia t={t} hora="manana" />, act: (t, k) => [
+      { q: "dona", look: DONA, x: 760, y: 940, emo: "feliz", yaw: 0.4, ...(t > S("d8") ? { bD: { h: 75, c: 10 }, manoD: <Taza /> } : G.habla(t)) },
+      { q: "tu", look: TU_MEC, x: 1060, y: 940, flip: true, emo: t > S("d8") ? "feliz" : "orgullo", yaw: 0.4, ...(t > S("d8") + 3 ? { ...G.boca, manoD: <Concha /> } : {}) }],
+    frente: (t) => <Tuerca x={1320} y={940} t={t} /> },
+  // 5 LO DIFÍCIL
+  { a: "e1", set: (t) => <Colonia t={t} hora="tarde" />, act: (t, k) => [{ q: "tu", look: TU_MEC, x: 980, y: 940, ...(k < 6 ? G.trabaja(t) : { bI: { h: -150, c: -60 }, frenteI: true }), emo: k < 6 ? "enojado" : "triste", yaw: 0.6, sudor: 1 }], frente: (t) => <Carro x={1400} y={960} col="#8E5AB0" cofre={1} t={t} flip /> },
+  { a: "e2", set: (t) => <Colonia t={t} hora="tarde" />, act: (t, k) => [{ q: "tu", look: TU_MEC, x: 760, y: 940, emo: "enojado", yaw: 0.5, ...(k < 3 ? { bD: { h: 30 + 40 * Math.max(0, Math.sin(t * 8)), c: 0 } } : G.cintura), sudor: 0.8 }], frente: (t, k) => <g><g transform="rotate(-3 1100 960)"><Carro x={1100} y={960} col="#2F5E9E" t={t} /></g><Carro x={mx(1500, 2600, rr(k, 3, 6))} y={960} col="#F2C230" s={0.8} t={t} mov={k > 3} /></g> },
+  { a: "e3", set: (t) => <g><Cocina t={t} /><rect x={-600} y={-400} width={3200} height={1400} fill="#14203A" opacity={0.3} /></g>, act: (t) => [
+      { q: "tu", look: TU, x: 600, y: 860, sentado: true, emo: "triste", yaw: 0.4, bI: { h: -150, c: -60 }, frenteI: true },
+      { q: "vero", look: VERO, x: 1000, y: 860, sentado: true, flip: true, emo: "triste", yaw: 0.3, bD: { h: 30, c: 90 }, manoD: <Hoja /> }], frente: () => <Mesa /> },
+  { a: "e5", o: 2.2, full: (t, k) => <Llamada k={k} quien="La señora de las conchas" manga="#7F98AE" noche /> },
+  { a: "e6", set: (t) => <Colonia t={t} hora="manana" />, act: (t) => [{ q: "dona", look: DONA, x: 900, y: 940, emo: "feliz", yaw: 0.3, ...G.oreja, manoD: <Tel /> }, { q: "x5", look: { ...DONA, camisa: "#E07A5A", colPelo: "#5A3A22", lentes: false, alto: 0.95 }, x: 620, y: 940, emo: "feliz", yaw: 0.4 }, { q: "x6", look: { ...DONA, camisa: "#3FA06A", colPelo: "#2B1E16", alto: 0.97 }, x: 1180, y: 940, flip: true, emo: "feliz", yaw: 0.4 }] },
+  { a: "e7", set: (t) => <Colonia t={t} />, act: (t, k) => [{ q: "tu", look: TU_MEC, ...camina(t, S("e7"), S("e7") + 3, -200, 2100), y: 940, emo: "feliz", yaw: 0.4, ...G.oreja, manoD: <Tel /> }], frente: (t, k) => <Tuerca x={mx(-400, 1900, rr(k, 0.3, 3.3))} y={950} t={t} paso={t * 2.2} /> },
+  { a: "e8", set: (t) => <Carretera t={t} />, act: () => [], frente: (t) => <Carro x={1100} y={960} col="#9AA0A8" cofre={1} humo={1} t={t} flip />, fijo: [1000, 600, 1.15] },
+  // 6 LOS NÚMEROS
+  { a: "f1", set: (t) => <Colonia t={t} />, act: (t, k) => [{ q: "tu", look: TU_MEC, x: 980, y: 940, ...G.trabaja(t), emo: "feliz", yaw: 0.6, mira: [3, 3] }], frente: (t, k) => <Carro x={1400} y={960} col={["#D9412E", "#4FA35A", "#F2C230", "#8E5AB0"][Math.floor(k / 2.5) % 4]} cofre={1} t={t} flip /> },
+  { a: "f1b", set: (t) => <Colonia t={t} />, act: (t, k) => [
+      { q: "tu", look: TU_MEC, x: 760, y: 940, emo: "feliz", yaw: 0.5, ...G.habla(t) },
+      k < 6 ? { q: "x7", look: DONA, x: 1060, y: 940, flip: true, emo: "feliz", yaw: 0.4, bD: { h: 80, c: 10 }, manoD: <rect x={-30} y={-20} width={60} height={30} fill="#9AD0A8" stroke={TINTA} strokeWidth={3} /> }
+        : { q: "x8", look: TAXI, x: 1060, y: 940, flip: true, emo: "enojado", yaw: 0.4, ...G.habla(t, 1.6) }],
+    frente: (t, k) => k >= 6 ? <Carro x={1500} y={960} col="#F2C230" s={0.9} t={t} flip /> : null },
+  { a: "f2", full: (t, k) => <Libreta k={k} manga="#2F5E9E" filas={[["Servicios al día", "5 o 6"], ["Mano de obra", "x $500"], ["Días a la semana", "6"]]} total="+ de $60,000" /> },
+  { a: "f3", set: (t) => <Colonia t={t} />, act: (t) => [{ q: "tu", look: TU_MEC, x: 980, y: 940, ...G.trabaja(t), emo: "orgullo", yaw: 0.6 }, { q: "primo", look: PRIMO, x: 660, y: 940, emo: "feliz", yaw: 0.5, ...G.cargar, manoD: <Caja /> }], frente: (t) => <Carro x={1400} y={960} col="#4FA35A" cofre={1} t={t} flip /> },
+  { a: "f4", set: (t) => <Colonia t={t} />, act: (t) => [
+      { q: "sofi", look: SOFI, x: 900, y: 940, emo: "feliz", yaw: 0.3, ...G.arriba(t), salto: Math.abs(Math.sin(t * 6)) * 18 },
+      { q: "x9", look: { ...SOFI, camisa: "#9AB8E8", pelo: "corto", colPelo: "#5A3A22" }, x: 640, y: 940, emo: "sorpresa", yaw: 0.4 },
+      { q: "x10", look: { ...SOFI, camisa: "#E89AB0", pelo: "chongo" }, x: 1160, y: 940, flip: true, emo: "feliz", yaw: 0.4 }] },
+  // 7 LA LLAMADA
+  { a: "h1", set: (t) => <Sala t={t} noche />, act: (t, k) => [{ q: "tu", look: TU, x: 700, y: 820, sentado: true, emo: k > 4 ? "sorpresa" : "neutral", yaw: 0.2, ...(k > 4 ? { ...G.oreja, manoD: <Tel /> } : {}) }, { q: "vero", look: VERO, x: 950, y: 820, sentado: true, flip: true, emo: "pensando", yaw: 0.3 }], frente: (t) => <Tuerca x={1250} y={900} t={t} feliz={false} /> },
+  { a: "h1", o: 5, full: (t, k) => <Llamada k={k} quien="Número desconocido" noche /> },
+  { a: "h2", set: (t) => <Carretera t={t} />, act: (t) => [{ q: "ortega", look: ORTEGA, x: 1050, emo: "preocupado", sudor: 1, ...G.oreja, manoD: <Tel />, bI: { h: -30, c: -20 }, manoI: <Paraguas t={t} />, yaw: -0.2 }], frente: (t) => <Carro x={1500} y={960} col="#9AA0A8" cofre={1} humo={1} t={t} flip /> },
+  { a: "h3", set: (t) => <Sala t={t} noche />, act: (t) => [{ q: "tu", look: TU, x: 700, y: 820, sentado: true, emo: "pensando", yaw: 0.2, mira: [3, -2], ...(t < S("h5") ? G.oreja : G.habla(t)), manoD: t < S("h5") ? <Tel /> : undefined }, { q: "vero", look: VERO, x: 950, y: 820, sentado: true, flip: true, emo: "preocupado", yaw: 0.3 }], frente: (t) => <Tuerca x={1250} y={900} t={t} feliz={false} sentado /> },
+  { a: "h6", set: (t) => <Carretera t={t} />, act: (t, k) => [
+      { q: "ortega", look: ORTEGA, x: 1100, y: 930, emo: "preocupado", sudor: 1, bI: { h: -30, c: -20 }, manoI: <Paraguas t={t} />, yaw: -0.3, flip: true, ladeo: Math.sin(t * 9) * 2 },
+      { q: "tu", look: { ...TU_MEC, capucha: k < 5 ? "#2E3A5A" : undefined }, ...camina(t, S("h6") + 1, S("h6") + 4, -100, 720), y: 940, emo: "orgullo", yaw: 0.4, ...(k > 5 ? { bD: { h: 150, c: 40 } } : {}) }],
+    frente: (t) => <g><Carro x={1600} y={960} col="#9AA0A8" cofre={1} humo={1} t={t} flip /><Carro x={-250} y={960} s={0.9} col="#2F5E9E" luces t={t} /></g> },
+  { a: "h7", set: (t) => <Carretera t={t} />, act: (t) => [
+      { q: "ortega", look: ORTEGA, x: 1100, y: 930, flip: true, emo: t < S("h10") ? "sorpresa" : "triste", rubor: t > S("h10") ? 0.7 : 0, bI: { h: -30, c: -20 }, manoI: <Paraguas t={t} />, yaw: 0.3, ...(t > S("h12") ? G.habla(t) : {}) },
+      { q: "tu", look: TU_MEC, x: 720, y: 940, emo: t > S("h11") ? "feliz" : "orgullo", yaw: 0.4, ...(t < S("h8") + 1 ? {} : t < S("h10") ? { bD: { h: 96, c: -4 } } : G.habla(t)) }],
+    frente: (t) => <Carro x={1600} y={960} col="#9AA0A8" cofre={1} humo={t < S("h9") + 6 ? 1 : 0} t={t} flip /> },
+  { a: "h9", set: (t) => <Carretera t={t} />, act: (t, k) => [
+      { q: "tu", look: { ...TU_MEC, guantes: "#1E1E1E" }, x: 1080, y: 940, ...G.trabaja(t), emo: "pensando", yaw: 0.6, mira: [3, 3] },
+      { q: "ortega", look: ORTEGA, x: 760, y: 930, emo: "preocupado", yaw: 0.5, bD: { h: 70, c: 10 }, manoD: <Lampara t={t} />, bI: { h: -30, c: -20 }, manoI: <Paraguas t={t} /> }],
+    frente: (t, k) => <Carro x={1500} y={960} col="#9AA0A8" cofre={1} humo={k < 6 ? 0.6 : 0} t={t} flip /> },
+  { a: "h10", set: (t) => <Carretera t={t} lluvia={0.6} />, act: (t) => [
+      { q: "ortega", look: ORTEGA, x: 1060, y: 930, flip: true, emo: "triste", rubor: 0.6, yaw: 0.3, ...(t > S("h12") ? G.habla(t) : { bD: { h: 70, c: 10 } }), bI: { h: -30, c: -20 }, manoI: <Paraguas t={t} /> },
+      { q: "tu", look: TU_MEC, x: 760, y: 940, emo: "feliz", yaw: 0.4, ...(t > S("h13") ? G.saludo(t) : G.habla(t)) }],
+    frente: (t) => <Carro x={1550} y={960} col="#9AA0A8" t={t} flip luces /> },
+  // 8 FINAL
+  { a: "k1", set: (t) => <Taller t={t} celulares />, act: () => [], frente: (t, k) => <Carro x={mx(-400, 2300, rr(k, 0, 7))} y={1010} s={0.9} col="#2F5E9E" t={t} mov luces />, fijo: [960, 560, 1] },
+  { a: "k2", full: (t, k) => <PuertaPintada k={k} /> },
+  { a: "k2", o: 5, set: (t) => <Colonia t={t} />, act: (t) => [{ q: "tu", look: TU_MEC, x: 760, y: 940, emo: "orgullo", yaw: 0.6, bD: { h: 80 + 20 * Math.sin(t * 5), c: 30 } }], frente: (t) => <g><Carro x={1250} y={960} col="#D9412E" letrero t={t} /><Tuerca x={500} y={950} t={t} /></g> },
+  { a: "k3", set: (t) => <Colonia t={t} hora="tarde" />, act: (t, k) => [{ q: "papa", look: PAPA, x: 860, y: 940, emo: k > 3 ? "feliz" : "pensando", yaw: 0.2, ...(k > 3 ? G.pecho : {}), manoD: k > 3 ? <Tel /> : undefined }] },
+  { a: "k3", o: 4.5, full: (t, k) => <MensajePapa k={k} /> },
+  { a: "k4", set: (t) => <Colonia t={t} hora="tarde" />, act: (t) => [
+      { q: "tu", look: TU_MEC, x: 760, y: 940, emo: "feliz", yaw: 0.3, ...G.arriba(t) },
+      { q: "vero", look: VERO, x: 560, y: 940, emo: "feliz", yaw: 0.4 },
+      { q: "sofi", look: SOFI, x: 420, y: 940, emo: "feliz", yaw: 0.4, salto: Math.abs(Math.sin(t * 5)) * 14 }],
+    frente: (t) => <g><Carro x={1250} y={960} col="#D9412E" letrero t={t} /><Tuerca x={980} y={950} t={t} /></g>, general: 0 },
+];
+
+const EL = E.map((e) => ({ ...e, ini: S(e.a) + (e.o ?? 0) - 0.15 })).sort((a, b) => a.ini - b.ini);
+
+/** Cámara automática: corta cada ~2.6 s alternando encuadres sobre los personajes. */
+const camara = (e: (typeof EL)[number], t: number, k: number, dur: number, actores: Actor[]): [number, number, number] => {
+  if (e.fijo) return [e.fijo[0], e.fijo[1], e.fijo[2] * (1 + 0.03 * k)];
+  const n = Math.max(1, Math.round(dur / 2.6));
+  const j = Math.min(n - 1, Math.floor((k / dur) * n));
+  const kk = k - (j * dur) / n;
+  const focos = actores.filter((a) => !a.q.startsWith("x") || actores.length <= 2).map((a) => {
+    const s = a.s ?? 1, A = a.look.alto ?? 1;
+    const yPies = a.y ?? 930;
+    const cabeza = yPies - (a.sentado ? 330 : 430 * A) * s;
+    return { q: a.q, x: a.x, y: cabeza };
+  });
+  if (!focos.length) return [960, 540, 1.02 + 0.02 * k];
+  const habla = quienHabla(t);
+  const iH = Math.max(0, focos.findIndex((f) => f.q === habla));
+  const tipo = (j + (e.general ?? 0) * 0) % 4;
+  const cx = focos.reduce((a, f) => a + f.x, 0) / focos.length;
+  const cy = focos.reduce((a, f) => a + f.y, 0) / focos.length;
+  const push = 1 + 0.035 * kk;
+  if (j === 0 && n > 1 || tipo === 0) return [cx, Math.min(560, cy + 120), 1.08 * push];
+  const f = tipo === 3 && focos.length > 1 ? focos[(iH + 1) % focos.length] : focos[iH];
+  if (tipo === 2) return [f.x, f.y + 30, 2.6 * push];
+  return [f.x, f.y + 90, 1.8 * push];
+};
+
+export const Yt05Video: React.FC = () => {
+  const fr = useCurrentFrame();
+  const t = fr / 30;
+  let i = 0;
+  while (i + 1 < EL.length && EL[i + 1].ini <= t) i++;
+  const e = EL[i];
+  const k = Math.max(0, t - e.ini);
+  const dur = (EL[i + 1]?.ini ?? TJ.total) - e.ini;
+  let cont: React.ReactNode;
+  if (e.full) cont = e.full(t, k);
+  else {
+    const act = (e.act?.(t, k) ?? []).map((a) => ({ ...a, boca: a.boca ?? bc(t, a.q) }));
+    const [x, y, z] = camara(e, t, k, dur, act);
+    cont = (
+      <g transform={`translate(960 540) scale(${z}) translate(${-x} ${-y})`}>
+        {e.set?.(t)}
+        {act.map(({ q, ...a }) => <Cabezon key={q} t={t} y={930} {...a} />)}
+        {e.frente?.(t, k)}
+      </g>
+    );
+  }
+  const negro = rr(t, TJ.total - 1.4, TJ.total - 0.2);
+  return (
+    <AbsoluteFill style={{ background: "#16203A" }}>
+      <Audio src={staticFile("yt05/mezcla.wav")} />
+      <svg viewBox="0 0 1920 1080" width={1920} height={1080} style={{ filter: "saturate(1.22) brightness(1.05) contrast(1.04)" }}>{cont}</svg>
+      <Img src={staticFile("fabrica/papel.jpg")} style={{ position: "absolute", left: 0, top: -420, width: 1920, height: 1920, mixBlendMode: "multiply", opacity: 0.16 }} />
+      <AbsoluteFill style={{ boxShadow: "inset 0 0 160px rgba(20,20,30,0.28)" }} />
+      <AbsoluteFill style={{ background: "#000", opacity: Math.max(negro, 1 - rr(t, 0, 0.4)) }} />
+    </AbsoluteFill>
+  );
+};
+
+/** Hoja de revisión: 30 cuadros (uno por plano/subplano) */
+export const HojaYt05: React.FC<{ desde: number }> = ({ desde }) => {
+  const muestras: number[] = [];
+  EL.forEach((e, i) => {
+    const dur = (EL[i + 1]?.ini ?? TJ.total) - e.ini;
+    const n = e.full || e.fijo ? 1 : Math.max(1, Math.round(dur / 2.6));
+    for (let j = 0; j < n; j++) muestras.push(e.ini + (j + 0.5) * (dur / n));
+  });
+  const sel = muestras.slice(desde, desde + 30);
+  return (
+    <AbsoluteFill style={{ background: "#222" }}>
+      {sel.map((tt, j) => {
+        let i = 0;
+        while (i + 1 < EL.length && EL[i + 1].ini <= tt) i++;
+        const e = EL[i], k = tt - e.ini, dur = (EL[i + 1]?.ini ?? TJ.total) - e.ini;
+        let cont: React.ReactNode;
+        if (e.full) cont = e.full(tt, k);
+        else {
+          const act = (e.act?.(tt, k) ?? []).map((a) => ({ ...a, boca: a.boca ?? bc(tt, a.q) }));
+          const [x, y, z] = camara(e, tt, k, dur, act);
+          cont = <g transform={`translate(960 540) scale(${z}) translate(${-x} ${-y})`}>{e.set?.(tt)}{act.map(({ q, ...a }) => <Cabezon key={q} t={tt} y={930} {...a} />)}{e.frente?.(tt, k)}</g>;
+        }
+        return (
+          <svg key={j} viewBox="0 0 1920 1080" width={640} height={360} style={{ position: "absolute", left: (j % 3) * 640, top: Math.floor(j / 3) * 360, filter: "saturate(1.22) brightness(1.05)" }}>
+            {cont}<rect x={0} y={0} width={420} height={80} fill="#000" opacity={0.6} /><text x={20} y={58} fontSize={48} fill="#fff" fontFamily="Arial">{`${desde + j} ${e.a} ${Math.round(tt)}s`}</text>
+          </svg>
+        );
+      })}
+    </AbsoluteFill>
+  );
+};

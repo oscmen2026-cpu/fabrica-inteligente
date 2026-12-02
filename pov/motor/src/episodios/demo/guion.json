@@ -1,0 +1,18 @@
+{
+  "titulo": "POV: Demo del motor",
+  "premisa": "Prueba mínima del formato POV",
+  "duracion": 14,
+  "personajes": [
+    { "id": "tu", "nombre": "Tú", "sexo": "m", "look": "camisa azul, gorra roja, bigote" },
+    { "id": "jefe", "nombre": "El jefe", "sexo": "m", "look": "camisa gris, corbata roja, lentes, panza" }
+  ],
+  "escenas": [
+    { "id": "s01", "titulo": "GANCHO", "set": "colonia de tarde", "imagen": "Tú frente a tu taller nuevo; el jefe llega caminando.",
+      "lineas": [
+        { "id": "s01a", "quien": "nar", "txt": "Ese señor que viene caminando es el mismo que se burló de ti." },
+        { "id": "s01b", "quien": "jefe", "txt": "¿Tú eres el del taller?" }
+      ] },
+    { "id": "s02", "titulo": "EL MENSAJE", "set": "celular", "imagen": "Pantalla del celular con un mensaje.",
+      "lineas": [ { "id": "s02a", "quien": "nar", "txt": "Y todo empezó con un mensaje." } ] }
+  ]
+}
