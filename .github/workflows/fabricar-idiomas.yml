@@ -6,6 +6,10 @@ on:
       episodio:
         description: "Id del episodio (la página lo sube en la rama ep-<id>)"
         required: true
+# si se vuelve a mandar el MISMO episodio (misma rama ep-<id>), se cancela el render viejo
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   fabricar:
     name: Fabricar video
@@ -21,7 +25,16 @@ jobs:
           node-version: 20
           cache: npm
           cache-dependency-path: idiomas/package-lock.json
-      - run: npm ci --no-fund --no-audit
+      # node_modules completo (con el navegador de Remotion) queda guardado: si no cambió el package-lock, no se reinstala
+      - name: Recuperar paquetes guardados
+        id: paquetes
+        uses: actions/cache@v4
+        with:
+          path: idiomas/node_modules
+          key: ${{ runner.os }}-node20-idiomas-${{ hashFiles('idiomas/package-lock.json') }}
+      - name: Instalar paquetes
+        if: steps.paquetes.outputs.cache-hit != 'true'
+        run: npm ci --no-fund --no-audit
       - name: Renderizar
         env:
           EPISODIO: ${{ inputs.episodio }}
