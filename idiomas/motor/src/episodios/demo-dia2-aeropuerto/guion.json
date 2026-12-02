@@ -1,0 +1,82 @@
+{
+ "titulo": "¡Ganó el aeropuerto!",
+ "premisa": "Toño tiene que llegar a su puerta y pasar migración hablando inglés.",
+ "idioma": "inglés",
+ "personaje": "Toño",
+ "dia": 2,
+ "diasRestantes": 28,
+ "nivelInicial": 8,
+ "nivelFinal": 15,
+ "ganador": { "label": "AEROPUERTO", "icono": "aeropuerto", "color": "azul" },
+ "perdedor": { "label": "ENTREVISTA", "icono": "entrevista", "color": "morado" },
+ "opciones": [
+  { "label": "ENTREVISTA", "icono": "entrevista", "color": "morado" },
+  { "label": "TAXI", "icono": "taxi", "color": "amarillo" }
+ ],
+ "frases": [
+  { "en": "Excuse me, where is…?", "es": "Disculpe, ¿dónde está…?" },
+  { "en": "Window, please!", "es": "¡Ventana, por favor!" },
+  { "en": "Business!", "es": "¡Negocios!" }
+ ],
+ "escenas": [
+  { "id": "s01", "titulo": "GANCHO", "decorado": "terminal del aeropuerto", "imagen": "Toño asustado en primer plano en la terminal; sale la tarjeta AEROPUERTO con el sello ¡GANÓ!", "lineas": [
+   { "id": "s01a", "tipo": "gancho", "txt": "¡Día *2*!" },
+   { "id": "s01b", "tipo": "gancho", "txt": "¡Ganó el *aeropuerto*!" },
+   { "id": "s01c", "tipo": "narra", "txt": "Le quedan *28 días*." },
+   { "id": "s01d", "tipo": "narra", "txt": "Hoy vuela a su *entrevista*." }
+  ] },
+  { "id": "s02", "titulo": "PERDIDO", "decorado": "terminal del aeropuerto", "imagen": "La cámara se aleja: la terminal es enorme, carteles de puertas 1-4 y 6-9; falta la 5.", "lineas": [
+   { "id": "s02a", "tipo": "narra", "txt": "El aeropuerto es *enorme*." },
+   { "id": "s02b", "tipo": "narra", "txt": "Y todo está en *inglés*." },
+   { "id": "s02c", "tipo": "narra", "txt": "No encuentra su *puerta*." }
+  ] },
+  { "id": "s03", "titulo": "EXCUSE ME", "decorado": "mostrador de información", "imagen": "Toño frente al guardia de INFO; bocadillos EXCUSE ME, WHERE IS GATE 5?; el guardia señala.", "lineas": [
+   { "id": "s03a", "tipo": "inteligente", "txt": "Tú que eres inteligente… sabes el *truco*." },
+   { "id": "s03b", "tipo": "narra", "txt": "Primero, siempre «Excuse me»." },
+   { "id": "s03c", "tipo": "ingles", "txt": "«Excuse me, where is gate 5?»" },
+   { "id": "s03d", "tipo": "traduce", "txt": "¿Dónde está la *puerta 5*?" },
+   { "id": "s03e", "tipo": "narra", "txt": "El guardia señala el *camino*." },
+   { "id": "s03f", "tipo": "narra", "txt": "¡*Funciona*!" }
+  ] },
+  { "id": "s04", "titulo": "CHECK-IN", "decorado": "mostrador de check-in", "imagen": "La agente pregunta WINDOW OR AISLE?; tarjetas ventana y pasillo; AISLE con la S tachada.", "lineas": [
+   { "id": "s04a", "tipo": "narra", "txt": "En el mostrador le preguntan…" },
+   { "id": "s04b", "tipo": "ingles", "txt": "«Window or aisle?»" },
+   { "id": "s04c", "tipo": "traduce", "txt": "«Window»: ventana." },
+   { "id": "s04d", "tipo": "traduce", "txt": "«Aisle»: pasillo." },
+   { "id": "s04e", "tipo": "pronuncia", "txt": "Se dice «ail»." },
+   { "id": "s04f", "tipo": "pronuncia", "txt": "La *S* no suena." },
+   { "id": "s04g", "tipo": "ingles", "txt": "Toño dice… «Window, please!»" },
+   { "id": "s04h", "tipo": "narra", "txt": "Quiere ver *Nueva York* desde arriba." }
+  ] },
+  { "id": "s05", "titulo": "MIGRACIÓN", "decorado": "cabina de migración", "imagen": "Agente serio tras el cristal; Toño suda, respira y dice BUSINESS!; sello APPROVED.", "lineas": [
+   { "id": "s05a", "tipo": "narra", "txt": "Y llega *migración*." },
+   { "id": "s05b", "tipo": "narra", "txt": "El agente lo mira *serio*." },
+   { "id": "s05c", "tipo": "ingles", "txt": "«What's the purpose of your visit?»" },
+   { "id": "s05d", "tipo": "traduce", "txt": "¿Cuál es el *motivo* de su visita?" },
+   { "id": "s05e", "tipo": "ingles", "txt": "Toño respira y dice… «Business!»" },
+   { "id": "s05f", "tipo": "traduce", "txt": "*Negocios*." }
+  ] },
+  { "id": "s06", "titulo": "REPASO", "decorado": "cabina de migración", "imagen": "Lista de las 3 frases con ✓ y la barra sube a 18 %.", "lineas": [
+   { "id": "s06a", "tipo": "repaso", "txt": "*Tres* frases. Un aeropuerto *conquistado*." },
+   { "id": "s06b", "tipo": "sube", "txt": "Inglés: *18%*.", "nivel": 18 }
+  ] },
+  { "id": "s07", "titulo": "GIRO", "decorado": "pasillo y puerta de embarque", "imagen": "LAST CALL parpadea; Toño corre con la maleta y la puerta se le cierra en la cara; el avión se va.", "lineas": [
+   { "id": "s07a", "tipo": "giro", "txt": "Pero…", "grande": true },
+   { "id": "s07b", "tipo": "ingles", "txt": "«Last call for flight 22!»" },
+   { "id": "s07c", "tipo": "narra", "txt": "¡Es su *vuelo*!" },
+   { "id": "s07d", "tipo": "narra", "txt": "Toño *corre*, corre…" },
+   { "id": "s07e", "tipo": "narra", "txt": "Y la puerta se cierra en su *cara*." },
+   { "id": "s07f", "tipo": "narra", "txt": "Por practicar tanto… perdió el *avión*." },
+   { "id": "s07g", "tipo": "baja", "txt": "Menos *3%*.", "nivel": 15 }
+  ] },
+  { "id": "s08", "titulo": "VOTACIÓN", "decorado": "puerta de embarque", "imagen": "Toño mira arriba pensando; tarjetas ENTREVISTA vs TAXI.", "lineas": [
+   { "id": "s08a", "tipo": "votacion", "txt": "¿Mañana llega a la *entrevista*…" },
+   { "id": "s08b", "tipo": "votacion", "txt": "…o pide un *taxi* en inglés?" },
+   { "id": "s08c", "tipo": "cta", "txt": "Comenta *entrevista* o *taxi*." },
+   { "id": "s08d", "tipo": "cta", "txt": "Sígueme para el *día 3*." }
+  ] },
+  { "id": "s09", "titulo": "BUCLE", "decorado": "rebobinado al inicio", "imagen": "Todo se rebobina hasta el primer plano del inicio.", "lineas": [
+   { "id": "s09a", "tipo": "bucle", "txt": "Y pensar que todo esto pasó… porque ayer en los *comentarios*…" }
+  ] }
+ ]
+}
