@@ -28,7 +28,8 @@ export const Video: React.FC = () => {
   const f = useCurrentFrame();
   const t = f / FPS;
   const musica = ep.MUSICA ?? [{ desde: 0, hasta: TOTAL_S, animo: "alegre" as const }];
-  const negro = Math.max(rr(t, TOTAL_S - 1.4, TOTAL_S - 0.2), 1 - rr(t, 0, 0.4));
+  // sin fundido de entrada: el primer cuadro ya es el gancho (y la miniatura automática)
+  const negro = rr(t, TOTAL_S - 1.4, TOTAL_S - 0.2);
   return (
     <AbsoluteFill style={{ background: "#16203A" }}>
       <svg viewBox={`0 0 ${W} ${H}`} width={W} height={H} style={{ filter: "saturate(1.45) brightness(1.08) contrast(1.06)" }}>

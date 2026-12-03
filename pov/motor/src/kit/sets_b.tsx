@@ -390,55 +390,101 @@ const ManoGrande: React.FC<{ x: number; y: number; a?: number; manga?: string; s
 export const FondoDetalle: React.FC<{ col?: string; mesa?: string }> = ({ col = "#B9C9B6", mesa = "#9A7650" }) => (
   <g><rect x={0} y={0} width={1920} height={1080} fill={col} /><Manchas seed={5} col="#5A6A5A" w={1920} h={1080} /><rect x={0} y={700} width={1920} height={380} fill={mesa} />{Array.from({ length: 6 }, (_, i) => <path key={i} d={`M 0 ${740 + i * 55} Q 960 ${730 + i * 57} 1920 ${745 + i * 55}`} stroke="#00000022" strokeWidth={4} fill="none" />)}</g>
 );
-/** Celular en la mano con un chat (sin logos) */
-export const Celular: React.FC<{ k: number; titulo: string; msgs: { txt: string; mio?: boolean }[]; manga?: string; aparece?: number }> = ({ k, titulo, msgs, manga = "#E8C24A", aparece = 0.6 }) => (
-  <g>
-    <FondoDetalle col="#C9C4B4" />
-    <g transform={`translate(960 ${560 + Math.sin(k * 1.3) * 6}) rotate(-4)`}>
-      <ManoGrande x={60} y={330} manga={manga} />
-      <rect x={-250} y={-470} width={500} height={900} rx={50} fill="#2A2A2A" stroke={TINTA} strokeWidth={8} />
-      <rect x={-225} y={-430} width={450} height={820} rx={20} fill="#ECE5DA" />
-      <rect x={-225} y={-430} width={450} height={110} rx={20} fill="#3E7A5E" />
-      <circle cx={-170} cy={-375} r={30} fill="#D9C58A" stroke="#2A2A2A" strokeWidth={3} />
-      <text x={-125} y={-362} fontFamily={F} fontSize={30} fill="#F4F1EA">{titulo}</text>
-      {msgs.map((m, i) => {
-        const vis = cl((k - i * aparece) / 0.3);
-        if (vis <= 0) return null;
-        const lines = m.txt.split("\n");
-        const h = 30 + lines.length * 40;
-        const y0 = -290 + msgs.slice(0, i).reduce((a, mm) => a + 30 + mm.txt.split("\n").length * 40 + 24, 0);
-        return (
-          <g key={i} opacity={vis} transform={`translate(0 ${(1 - vis) * 20})`}>
-            <rect x={m.mio ? -60 : -205} y={y0} width={265} height={h} rx={18} fill={m.mio ? "#CDEBC0" : "#FFFFFF"} stroke="#B9B2A4" strokeWidth={2} />
-            {lines.map((l, j) => <text key={j} x={m.mio ? -42 : -188} y={y0 + 46 + j * 40} fontFamily="Segoe UI, Arial" fontWeight={700} fontSize={30} fill="#2A2A2A">{l}</text>)}
+/** parte un texto en renglones de máximo n letras (respeta los saltos de línea que ya traiga) */
+export const partir = (txt: string, n: number): string[] =>
+  txt.split("\n").flatMap((p) => {
+    const out: string[] = [];
+    let l = "";
+    for (const w of p.split(" ")) {
+      if (!l) l = w;
+      else if ((l + " " + w).length <= n) l += " " + w;
+      else { out.push(l); l = w; }
+      while (l.length > n) { out.push(l.slice(0, n)); l = l.slice(n); }
+    }
+    out.push(l);
+    return out;
+  });
+/** Celular en la mano con un chat (sin logos). El texto se acomoda solo en renglones dentro del globo;
+ *  si son muchos mensajes, el chat sube como en un celular de verdad (los viejos se van por arriba). */
+export const Celular: React.FC<{ k: number; titulo: string; msgs: { txt: string; mio?: boolean }[]; manga?: string; aparece?: number }> = ({ k, titulo, msgs, manga = "#E8C24A", aparece = 0.6 }) => {
+  const N = 20, LH = 40, ARR = -300, ABA = 250; // letras por renglón, alto de renglón, zona visible del chat
+  const globos = msgs.map((m) => {
+    const lines = partir(m.txt, N);
+    const w = Math.min(400, Math.max(110, Math.max(...lines.map((l) => l.length)) * 17.5 + 40));
+    return { ...m, lines, w, h: 28 + lines.length * LH };
+  });
+  let y = ARR;
+  const pos = globos.map((g) => { const y0 = y; y += g.h + 22; return y0; });
+  const vis = globos.map((_, i) => Math.max(0, Math.min(1, (k - i * aparece) / 0.3)));
+  // el último globo visible debe quedar arriba de ABA: si no cabe, todo el chat sube
+  const ult = vis.reduce((a, v, i) => (v > 0 ? i : a), -1);
+  const sube = ult < 0 ? 0 : Math.max(0, pos[ult] + globos[ult].h - ABA) * Math.min(1, vis[ult] * 1.5);
+  const tit = titulo.length > 14 ? Math.max(20, Math.round(30 * 14 / titulo.length)) : 30;
+  return (
+    <g>
+      <FondoDetalle col="#C9C4B4" />
+      <defs><clipPath id="cel-chat"><rect x={-225} y={-318} width={450} height={ABA + 330} /></clipPath></defs>
+      <g transform={`translate(960 ${560 + Math.sin(k * 1.3) * 6}) rotate(-4)`}>
+        <ManoGrande x={60} y={330} manga={manga} />
+        <rect x={-250} y={-470} width={500} height={900} rx={50} fill="#2A2A2A" stroke={TINTA} strokeWidth={8} />
+        <rect x={-225} y={-430} width={450} height={820} rx={20} fill="#ECE5DA" />
+        <g clipPath="url(#cel-chat)">
+          <g transform={`translate(0 ${-sube})`}>
+            {globos.map((g, i) => {
+              if (vis[i] <= 0) return null;
+              const x = g.mio ? 205 - g.w : -205;
+              return (
+                <g key={i} opacity={vis[i]} transform={`translate(0 ${(1 - vis[i]) * 20})`}>
+                  <rect x={x} y={pos[i]} width={g.w} height={g.h} rx={18} fill={g.mio ? "#CDEBC0" : "#FFFFFF"} stroke="#B9B2A4" strokeWidth={2} />
+                  {g.lines.map((l, j) => <text key={j} x={x + 18} y={pos[i] + 44 + j * LH} fontFamily="Segoe UI, Arial" fontWeight={700} fontSize={30} fill="#2A2A2A">{l}</text>)}
+                </g>
+              );
+            })}
           </g>
-        );
-      })}
-      <ManoGrande x={-120} y={360} a={18} manga={manga} s={0.75} />
-    </g>
-  </g>
-);
-/** Libreta de cuentas */
-export const Libreta: React.FC<{ k: number; filas: [string, string][]; total?: string; manga?: string }> = ({ k, filas, total, manga = "#7F98AE" }) => (
-  <g>
-    <FondoDetalle col="#BFB49C" mesa="#8C6A48" />
-    <g transform="translate(960 560) rotate(-3)">
-      <rect x={-420} y={-400} width={840} height={760} fill="#F4F1E4" stroke={TINTA} strokeWidth={7} />
-      {Array.from({ length: 14 }, (_, i) => <line key={i} x1={-400} y1={-300 + i * 50} x2={400} y2={-300 + i * 50} stroke="#9DB2C6" strokeWidth={3} />)}
-      <line x1={-330} y1={-400} x2={-330} y2={360} stroke="#D98A80" strokeWidth={4} />
-      {Array.from({ length: 8 }, (_, i) => <circle key={i} cx={-380} cy={-340 + i * 95} r={12} fill="#BFB49C" stroke={TINTA} strokeWidth={3} />)}
-      {filas.map(([a, b], i) => {
-        const vis = cl((k - 0.3 - i * 0.5) / 0.4);
-        return <g key={i} opacity={vis}><text x={-300} y={-262 + i * 100} fontFamily="Segoe Print, Comic Sans MS, Arial" fontSize={44} fill="#2A3A5A">{a}</text><text x={360} y={-262 + i * 100} textAnchor="end" fontFamily="Segoe Print, Comic Sans MS, Arial" fontSize={44} fill={b.startsWith("-") ? "#B8433A" : "#2A3A5A"}>{b}</text></g>;
-      })}
-      {total && <g opacity={cl((k - 0.4 - filas.length * 0.5) / 0.4)}><line x1={-300} y1={-262 + filas.length * 100 - 50} x2={370} y2={-262 + filas.length * 100 - 50} stroke="#2A3A5A" strokeWidth={5} /><text x={360} y={-262 + filas.length * 100 + 10} textAnchor="end" fontFamily="Segoe Print, Comic Sans MS, Arial" fontSize={54} fill="#2A3A5A">{total}</text></g>}
-      <g transform={`translate(${200 + Math.sin(k * 7) * 20} ${-150 + Math.min(k, 4) * 60})`}>
-        <path d="M 0 0 L 90 -160" stroke={TINTA} strokeWidth={18} strokeLinecap="round" /><path d="M 0 0 L 90 -160" stroke="#E8C24A" strokeWidth={10} strokeLinecap="round" />
-        <ManoGrande x={130} y={-130} a={-150} manga={manga} s={0.8} />
+        </g>
+        <rect x={-225} y={-430} width={450} height={110} rx={20} fill="#3E7A5E" />
+        <circle cx={-170} cy={-375} r={30} fill="#D9C58A" stroke="#2A2A2A" strokeWidth={3} />
+        <text x={-125} y={-364} fontFamily={F} fontSize={tit} fill="#F4F1EA">{titulo}</text>
+        <ManoGrande x={-120} y={360} a={18} manga={manga} s={0.75} />
       </g>
     </g>
-  </g>
-);
+  );
+};
+/** Libreta de cuentas. Cada renglón se achica solo si no cabe, y la pluma escribe debajo del renglón nuevo sin tapar nada. */
+export const Libreta: React.FC<{ k: number; filas: [string, string][]; total?: string; manga?: string }> = ({ k, filas, total, manga = "#7F98AE" }) => {
+  const ANCHO = 660; // de x=-300 a x=360
+  const tam = (txt: string, max: number) => Math.min(max, Math.floor(ANCHO / (Math.max(1, txt.length) * 0.58)));
+  const yRow = (i: number) => -262 + i * 100;
+  const vis = (i: number) => cl((k - 0.3 - i * 0.5) / 0.4);
+  const n = filas.length;
+  // la pluma va al renglón que se está escribiendo (y al total al final)
+  const cur = Math.max(0, Math.min(n, Math.floor((k - 0.3) / 0.5)));
+  const fs = cur < n ? tam(filas[cur][0] + "    " + filas[cur][1], 44) : 54;
+  const largo = cur < n ? (filas[cur][0].length * fs * 0.58) : 0;
+  const px = cur < n ? Math.min(-300 + largo + 20, 120) : 120;
+  const py = (cur < n ? yRow(cur) : yRow(n) + 10) + 26;
+  return (
+    <g>
+      <FondoDetalle col="#BFB49C" mesa="#8C6A48" />
+      <g transform="translate(960 560) rotate(-3)">
+        <rect x={-420} y={-400} width={840} height={760} fill="#F4F1E4" stroke={TINTA} strokeWidth={7} />
+        {Array.from({ length: 14 }, (_, i) => <line key={i} x1={-400} y1={-300 + i * 50} x2={400} y2={-300 + i * 50} stroke="#9DB2C6" strokeWidth={3} />)}
+        <line x1={-330} y1={-400} x2={-330} y2={360} stroke="#D98A80" strokeWidth={4} />
+        {Array.from({ length: 8 }, (_, i) => <circle key={i} cx={-380} cy={-340 + i * 95} r={12} fill="#BFB49C" stroke={TINTA} strokeWidth={3} />)}
+        {filas.map(([a, b], i) => {
+          const f = tam(a + "    " + b, 44);
+          return <g key={i} opacity={vis(i)}><text x={-300} y={yRow(i)} fontFamily="Segoe Print, Comic Sans MS, Arial" fontSize={f} fill="#2A3A5A">{a}</text><text x={360} y={yRow(i)} textAnchor="end" fontFamily="Segoe Print, Comic Sans MS, Arial" fontSize={f} fill={b.startsWith("-") ? "#B8433A" : "#2A3A5A"}>{b}</text></g>;
+        })}
+        {total && <g opacity={cl((k - 0.4 - n * 0.5) / 0.4)}><line x1={-300} y1={yRow(n) - 50} x2={370} y2={yRow(n) - 50} stroke="#2A3A5A" strokeWidth={5} /><text x={360} y={yRow(n) + 10} textAnchor="end" fontFamily="Segoe Print, Comic Sans MS, Arial" fontSize={tam(total, 54)} fill="#2A3A5A">{total}</text></g>}
+        {/* pluma: la punta queda debajo del renglón y el brazo sale hacia abajo a la derecha, fuera del texto */}
+        <g transform={`translate(${px + Math.sin(k * 7) * 12} ${py})`}>
+          <path d="M 0 0 L 90 160" stroke={TINTA} strokeWidth={18} strokeLinecap="round" /><path d="M 0 0 L 90 160" stroke="#E8C24A" strokeWidth={10} strokeLinecap="round" />
+          <ManoGrande x={130} y={150} a={-30} manga={manga} s={0.8} />
+        </g>
+      </g>
+    </g>
+  );
+};
 /** Firma: papel, pluma y mano que tiembla */
 export const Firma: React.FC<{ k: number; manga?: string }> = ({ k, manga = "#3D6A9E" }) => (
   <g>

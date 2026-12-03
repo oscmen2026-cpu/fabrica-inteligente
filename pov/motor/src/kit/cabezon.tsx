@@ -13,6 +13,8 @@ export type Look = {
   bigote?: string; lentes?: boolean; panza?: number; mangaCorta?: boolean; gafete?: boolean; corbata?: string; alto?: number;
   /** estilo «flaco» (ep. 05+): cuerpo delgado, piernas de palito negras, cabeza color piel */
   flaco?: boolean; piel?: string; guantes?: string; mochila?: string; diadema?: boolean; capucha?: string;
+  /** antifaz o venda sobre los ojos (color): va pegado a la cabeza, aunque se mueva */
+  antifaz?: string;
 };
 
 export type Brazo = { h: number; c: number }; // h = hombro, c = codo (se suma al hombro)
@@ -206,6 +208,7 @@ export const Cabezon: React.FC<CabezonProps> = (p) => {
           <g>{ojo(-1)}{ojo(1)}</g>
           <g>{ceja(-1)}{ceja(1)}</g>
           {look.lentes && <g fill="none" stroke={TINTA} strokeWidth={4}><circle cx={fx - 30} cy={-2} r={20} /><circle cx={fx + 30} cy={-2} r={20} /><line x1={fx - 10} y1={-2} x2={fx + 10} y2={-2} /></g>}
+          {look.antifaz && <rect x={-106} y={-26} width={212} height={44} rx={14} fill={look.antifaz} stroke={TINTA} strokeWidth={4} />}
           {look.bigote && <path d={`M ${fx - 26} ${36} Q ${fx} ${22} ${fx + 26} ${36} Q ${fx} ${32} ${fx - 26} ${36} Z`} fill={look.bigote} stroke={TINTA} strokeWidth={3} />}
           {bocaEl}
           {sudor > 0 && <path d={`M ${dir * 78} -40 q 8 16 0 24 q -8 -8 0 -24 Z`} fill="#8EC5E8" stroke={TINTA} strokeWidth={2.5} opacity={sudor} transform={`translate(0 ${(t * 40) % 30})`} />}
