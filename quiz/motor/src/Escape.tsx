@@ -4,6 +4,7 @@
 import React, { useEffect, useState } from "react";
 import { AbsoluteFill, Audio, Sequence, continueRender, delayRender, staticFile, useCurrentFrame } from "remotion";
 import { Tono, TonoProps } from "./kit/tono";
+import { Criatura, Bicho } from "./kit/criatura";
 import { Aspecto, aspectoPara } from "./kit/aspecto";
 import { C, FONT_BIG, k, io, outC, lerp, pop } from "./kit/util";
 import { X0, X1, W, Antorcha, Cristal, Piranha, ola } from "./Muestra";
@@ -19,7 +20,7 @@ export type Piso = {
 };
 export type EscapeProps = {
   carpeta: string; // dentro de public/: escape/<id>/p1
-  nombre: string; look?: Partial<Aspecto>;
+  nombre: string; look?: Partial<Aspecto>; bicho?: Bicho; // animal o insecto: se dibuja con <Criatura>
   lugar: "cueva" | "volcan";
   titulo: string[]; // 2 renglones del gancho
   grito: string; // globo del grito inicial
@@ -494,7 +495,7 @@ export const Escape: React.FC<EscapeProps> = (p) => {
           }))}
 
           {/* personaje y sus globos */}
-          <Tono t={t + 2} x={px} y={py + 14} s={0.22} aspecto={A} walk={walk} {...pose} />
+          {p.bicho ? <Criatura t={t + 2} x={px} y={py + 14} s={0.22} bicho={p.bicho} walk={walk} {...pose} /> : <Tono t={t + 2} x={px} y={py + 14} s={0.22} aspecto={A} walk={walk} {...pose} />}
           <Globo t={t} x={px} y={py - 330} texto={p.grito} a={at("G2").s} b={at("G2").e + 0.3} />
           {p.pisos.map((pi, i) => (
             <React.Fragment key={`g${i}`}>
