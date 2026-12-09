@@ -1,0 +1,25 @@
+import { Composition } from "remotion";
+import { Video } from "./Video";
+import { Sticker } from "./Sticker";
+import { Personajes } from "./Personajes";
+import { Muestra } from "./Muestra";
+import { MuestraVideo, DURACION_MUESTRA } from "./MuestraVideo";
+import { FPS, H, TOTAL, W } from "./kit/tiempo";
+import { Escape, EscapeProps, duracionEscape } from "./Escape";
+import EJEMPLO from "./escape-ejemplo.json";
+
+export const RemotionRoot: React.FC = () => (
+  <>
+    <Composition id="Episodio" component={Video} durationInFrames={TOTAL} fps={FPS} width={W} height={H} />
+    {/* pegatinas PNG transparentes para el panel (node motor/stickers.mjs) */}
+    <Composition id="Sticker" component={Sticker} durationInFrames={1} fps={FPS} width={900} height={1100} defaultProps={{ cual: "saluda" }} />
+    {/* hoja de prueba con varios personajes (node motor/personajes.mjs) */}
+    <Composition id="MuestraVideo" component={MuestraVideo} durationInFrames={DURACION_MUESTRA * FPS} fps={FPS} width={1080} height={1920} />
+    {/* el video de verdad: la historia llega por inputProps (node motor/escape.mjs) */}
+    <Composition id="Escape" component={Escape as unknown as React.FC<Record<string, unknown>>} durationInFrames={300} fps={FPS} width={1080} height={1920}
+      defaultProps={EJEMPLO as unknown as Record<string, unknown>}
+      calculateMetadata={({ props }) => ({ durationInFrames: duracionEscape(props as unknown as EscapeProps) })} />
+    <Composition id="Muestra" component={Muestra} durationInFrames={1} fps={FPS} width={1080} height={1920} />
+    <Composition id="Personajes" component={Personajes} durationInFrames={1} fps={FPS} width={1080} height={1920} defaultProps={{ nombres: ["Don Chuy", "Panchito", "Doña Lupe", "Rober", "Ximena", "Beto"] }} />
+  </>
+);

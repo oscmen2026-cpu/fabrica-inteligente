@@ -1,0 +1,124 @@
+name: Fabricar Escape
+run-name: "Escape ${{ inputs.episodio }}"
+on:
+  workflow_dispatch:
+    inputs:
+      episodio:
+        description: "Id del episodio (la página lo sube en la rama ep-<id>)"
+        required: true
+# si se vuelve a mandar el MISMO episodio (misma rama ep-<id>), se cancela el render viejo
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    working-directory: quiz
+env:
+  EPISODIO: ${{ inputs.episodio }}
+  NODE_OPTIONS: --max-old-space-size=6144
+jobs:
+  # 1. revisa el código una vez y decide en cuántas partes se reparte el video (~60 s por máquina)
+  revisar:
+    name: Revisar código
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      partes: ${{ steps.plan.outputs.partes }}
+      n: ${{ steps.plan.outputs.n }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      # node_modules completo (con el navegador de Remotion) queda guardado: si no cambió el package-lock, no se reinstala
+      - name: Recuperar paquetes guardados
+        id: paquetes
+        uses: actions/cache@v4
+        with:
+          path: quiz/node_modules
+          key: ${{ runner.os }}-node20-quiz-${{ hashFiles('quiz/package-lock.json') }}
+      - name: Instalar paquetes
+        if: steps.paquetes.outputs.cache-hit != 'true'
+        run: npm ci --no-fund --no-audit
+      - name: Revisar y repartir
+        id: plan
+        env:
+          MODO: revisar
+        run: node scripts/fabricar-escape.mjs
+  # 2. cada parte se renderiza en su propia máquina, todas al mismo tiempo (más una que hace solo el audio)
+  partes:
+    name: Parte ${{ matrix.parte }}
+    needs: revisar
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: true
+      matrix:
+        parte: ${{ fromJson(needs.revisar.outputs.partes) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      # node_modules completo (con el navegador de Remotion) queda guardado: si no cambió el package-lock, no se reinstala
+      - name: Recuperar paquetes guardados
+        id: paquetes
+        uses: actions/cache/restore@v4
+        with:
+          path: quiz/node_modules
+          key: ${{ runner.os }}-node20-quiz-${{ hashFiles('quiz/package-lock.json') }}
+      - name: Instalar paquetes
+        if: steps.paquetes.outputs.cache-hit != 'true'
+        run: npm ci --no-fund --no-audit
+      - name: Renderizar parte
+        env:
+          MODO: parte
+          PARTE: ${{ matrix.parte }}
+          PARTES: ${{ needs.revisar.outputs.n }}
+        run: node scripts/fabricar-escape.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: parte-${{ matrix.parte }}
+          path: |
+            quiz/out/parte-*.mp4
+            quiz/out/audio.aac
+          if-no-files-found: ignore
+          retention-days: 1
+  # 3. junta las partes con el audio, ajusta el volumen y deja el video final
+  unir:
+    name: Unir video
+    needs: partes
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      # node_modules completo (con el navegador de Remotion) queda guardado: si no cambió el package-lock, no se reinstala
+      - name: Recuperar paquetes guardados
+        id: paquetes
+        uses: actions/cache/restore@v4
+        with:
+          path: quiz/node_modules
+          key: ${{ runner.os }}-node20-quiz-${{ hashFiles('quiz/package-lock.json') }}
+      - name: Instalar paquetes
+        if: steps.paquetes.outputs.cache-hit != 'true'
+        run: npm ci --no-fund --no-audit
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: parte-*
+          merge-multiple: true
+          path: quiz/out
+      - name: Unir partes
+        env:
+          MODO: unir
+        run: node scripts/fabricar-escape.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: video
+          path: |
+            quiz/out/video.mp4
+            quiz/out/foto.jpg
+          if-no-files-found: warn
+          retention-days: 7

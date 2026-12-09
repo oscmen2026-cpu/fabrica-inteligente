@@ -1,0 +1,236 @@
+{
+ "titulo": "Puerta del *Corazón*",
+ "preguntas": [
+  {
+   "p": "¿Cuál es el órgano principal del sistema circulatorio?",
+   "a": "Pulmón",
+   "b": "Corazón",
+   "c": "Hígado",
+   "ok": "b",
+   "elige": "b",
+   "dato": "Late ~70 veces por minuto."
+  },
+  {
+   "p": "¿Cuántos huesos tiene un adulto promedio?",
+   "a": "206",
+   "b": "210",
+   "c": "199",
+   "ok": "a",
+   "elige": "c",
+   "dato": "Incluye 22 en la cabeza."
+  },
+  {
+   "p": "¿Qué parte del ojo controla la cantidad de luz que entra?",
+   "a": "Iris",
+   "b": "Retina",
+   "c": "Cristalino",
+   "ok": "a",
+   "elige": "a",
+   "dato": "Se dilata o contrae según la luz."
+  }
+ ],
+ "escenas": [
+  {
+   "id": "s01",
+   "titulo": "GANCHO",
+   "decorado": "pasillo de *roble*",
+   "imagen": "Don Chuy frente a una gran puerta con candado de corazón.",
+   "lineas": [
+    {
+     "id": "s01a",
+     "tipo": "gancho",
+     "txt": "¡Etapa *tres*!"
+    },
+    {
+     "id": "s01b",
+     "tipo": "gancho",
+     "txt": "Don Chuy está atrapado en el castillo y debe abrir la *puerta* de roble."
+    },
+    {
+     "id": "s01c",
+     "tipo": "narra",
+     "txt": "Solo quedan *nueve* puertas antes de la salida."
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "titulo": "PREGUNTA 1",
+   "decorado": "pasillo de *roble*",
+   "imagen": "Candado brillante sobre la puerta.",
+   "lineas": [
+    {
+     "id": "s02a",
+     "tipo": "pregunta",
+     "q": 0,
+     "txt": "¿Cuál es el órgano principal del sistema circulatorio?"
+    },
+    {
+     "id": "s02b",
+     "tipo": "opciones",
+     "q": 0,
+     "txt": "Pulmón, *Corazón* o Hígado?"
+    },
+    {
+     "id": "s02c",
+     "tipo": "cuenta",
+     "q": 0,
+     "txt": "Cinco, cuatro, tres, dos, uno."
+    },
+    {
+     "id": "s02d",
+     "tipo": "elige",
+     "q": 0,
+     "txt": "Don Chuy no duda… ¡la B!"
+    },
+    {
+     "id": "s02e",
+     "tipo": "revela",
+     "q": 0,
+     "txt": "La correcta es… ¡la B, *Corazón*!"
+    },
+    {
+     "id": "s02f",
+     "tipo": "acierta",
+     "q": 0,
+     "txt": "¡Puerta *abierta*!"
+    },
+    {
+     "id": "s02g",
+     "tipo": "dato",
+     "q": 0,
+     "txt": "Late ~70 veces por minuto."
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "titulo": "PREGUNTA 2",
+   "decorado": "pasillo de *roble*",
+   "imagen": "Candado girando, luz temblorosa.",
+   "lineas": [
+    {
+     "id": "s03a",
+     "tipo": "pregunta",
+     "q": 1,
+     "txt": "¿Cuántos huesos tiene un adulto promedio?"
+    },
+    {
+     "id": "s03b",
+     "tipo": "opciones",
+     "q": 1,
+     "txt": "206, 210 o *199*?"
+    },
+    {
+     "id": "s03c",
+     "tipo": "cuenta",
+     "q": 1,
+     "txt": "Cinco, cuatro, tres, dos, uno."
+    },
+    {
+     "id": "s03d",
+     "tipo": "elige",
+     "q": 1,
+     "txt": "Don Chuy se arriesga… ¡la C!"
+    },
+    {
+     "id": "s03e",
+     "tipo": "revela",
+     "q": 1,
+     "txt": "Error… era la A, *206*."
+    },
+    {
+     "id": "s03f",
+     "tipo": "falla",
+     "q": 1,
+     "txt": "¡Trampa! Le cae una *jaula*."
+    },
+    {
+     "id": "s03g",
+     "tipo": "dato",
+     "q": 1,
+     "txt": "Incluye 22 en la cabeza."
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "titulo": "PREGUNTA 3",
+   "decorado": "pasillo de *roble*",
+   "imagen": "Candado titila, sombra al fondo.",
+   "lineas": [
+    {
+     "id": "s04a",
+     "tipo": "pregunta",
+     "q": 2,
+     "txt": "¿Qué parte del ojo controla la cantidad de luz que entra?"
+    },
+    {
+     "id": "s04b",
+     "tipo": "opciones",
+     "q": 2,
+     "txt": "*Iris*, Retina o Cristalino?"
+    },
+    {
+     "id": "s04c",
+     "tipo": "cuenta",
+     "q": 2,
+     "txt": "Cinco, cuatro, tres, dos, uno."
+    },
+    {
+     "id": "s04d",
+     "tipo": "elige",
+     "q": 2,
+     "txt": "Don Chuy grita… ¡la A!"
+    },
+    {
+     "id": "s04e",
+     "tipo": "revela",
+     "q": 2,
+     "txt": "La correcta es… ¡la A, *Iris*!"
+    },
+    {
+     "id": "s04f",
+     "tipo": "acierta",
+     "q": 2,
+     "txt": "¡Puerta *abierta* otra vez!"
+    },
+    {
+     "id": "s04g",
+     "tipo": "dato",
+     "q": 2,
+     "txt": "Se dilata o contrae según la luz."
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "titulo": "GIRO",
+   "decorado": "pasillo de *roble*",
+   "imagen": "La puerta se abre y una sombra se desliza, hielo cubre el suelo.",
+   "lineas": [
+    {
+     "id": "s05a",
+     "tipo": "giro",
+     "grande": true,
+     "txt": "Pero… una sombra se desliza y el suelo se vuelve de *hielo*."
+    },
+    {
+     "id": "s05b",
+     "tipo": "cta",
+     "txt": "Sígueme para la etapa *cuatro*."
+    },
+    {
+     "id": "s05c",
+     "tipo": "bucle",
+     "txt": "Y todo empezó cuando Don Chuy abrió la primera *puerta*."
+    }
+   ]
+  }
+ ],
+ "personaje": "Don Chuy",
+ "lugar": "el castillo",
+ "etapa": 1,
+ "etapas": 10,
+ "vidas": 3
+}

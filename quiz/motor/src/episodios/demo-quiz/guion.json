@@ -1,0 +1,232 @@
+{
+ "titulo": "Don Chuy y las tres puertas",
+ "personaje": "Don Chuy",
+ "lugar": "el castillo",
+ "etapa": 3,
+ "etapas": 10,
+ "vidas": 3,
+ "preguntas": [
+  {
+   "p": "¿Cuál es el planeta más grande del sistema solar?",
+   "a": "Saturno",
+   "b": "Júpiter",
+   "c": "Neptuno",
+   "ok": "b",
+   "elige": "b",
+   "dato": "En Júpiter caben más de mil Tierras.",
+   "tema": "ciencia"
+  },
+  {
+   "p": "¿Cuántas patas tiene una araña?",
+   "a": "Seis",
+   "b": "Ocho",
+   "c": "Diez",
+   "ok": "b",
+   "elige": "a",
+   "dato": "Las arañas tienen ocho patas; los insectos, seis.",
+   "tema": "animales"
+  },
+  {
+   "p": "¿En qué país están las pirámides de Guiza?",
+   "a": "México",
+   "b": "Perú",
+   "c": "Egipto",
+   "ok": "c",
+   "elige": "c",
+   "dato": "Están junto a El Cairo, en Egipto.",
+   "tema": "países"
+  }
+ ],
+ "escenas": [
+  {
+   "id": "s01",
+   "titulo": "GANCHO",
+   "decorado": "salón del castillo",
+   "imagen": "",
+   "lineas": [
+    {
+     "id": "s01a",
+     "tipo": "gancho",
+     "txt": "¡Etapa *tres*!"
+    },
+    {
+     "id": "s01b",
+     "tipo": "gancho",
+     "txt": "Don Chuy sigue atrapado en el castillo."
+    },
+    {
+     "id": "s01c",
+     "tipo": "narra",
+     "txt": "Tres puertas lo separan de la *salida*."
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "titulo": "PREGUNTA 1",
+   "decorado": "salón del castillo",
+   "imagen": "",
+   "lineas": [
+    {
+     "id": "s02a",
+     "tipo": "pregunta",
+     "txt": "¿Cuál es el planeta más grande del sistema solar?",
+     "q": 0
+    },
+    {
+     "id": "s02b",
+     "tipo": "opciones",
+     "txt": "¿Saturno, Júpiter o Neptuno?",
+     "q": 0
+    },
+    {
+     "id": "s02c",
+     "tipo": "cuenta",
+     "txt": "Cinco, cuatro, tres, dos, uno.",
+     "q": 0
+    },
+    {
+     "id": "s02d",
+     "tipo": "elige",
+     "txt": "Don Chuy dice… ¡la *B*!",
+     "q": 0
+    },
+    {
+     "id": "s02e",
+     "tipo": "revela",
+     "txt": "La correcta es… ¡la B, *Júpiter*!",
+     "q": 0
+    },
+    {
+     "id": "s02f",
+     "tipo": "acierta",
+     "txt": "¡Puerta *abierta*!",
+     "q": 0
+    },
+    {
+     "id": "s02g",
+     "tipo": "dato",
+     "txt": "En Júpiter caben más de *mil* Tierras.",
+     "q": 0
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "titulo": "PREGUNTA 2",
+   "decorado": "pasillo del castillo",
+   "imagen": "",
+   "lineas": [
+    {
+     "id": "s03a",
+     "tipo": "pregunta",
+     "txt": "¿Cuántas patas tiene una araña?",
+     "q": 1
+    },
+    {
+     "id": "s03b",
+     "tipo": "opciones",
+     "txt": "¿Seis, ocho o diez?",
+     "q": 1
+    },
+    {
+     "id": "s03c",
+     "tipo": "cuenta",
+     "txt": "Cinco, cuatro, tres, dos, uno.",
+     "q": 1
+    },
+    {
+     "id": "s03d",
+     "tipo": "elige",
+     "txt": "Don Chuy grita… ¡la *A*!",
+     "q": 1
+    },
+    {
+     "id": "s03e",
+     "tipo": "revela",
+     "txt": "Error… era la B, *ocho*.",
+     "q": 1
+    },
+    {
+     "id": "s03f",
+     "tipo": "falla",
+     "txt": "¡Trampa! Le cae una *jaula*.",
+     "q": 1
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "titulo": "PREGUNTA 3",
+   "decorado": "salón del castillo",
+   "imagen": "",
+   "lineas": [
+    {
+     "id": "s04a",
+     "tipo": "pregunta",
+     "txt": "¿En qué país están las pirámides de Guiza?",
+     "q": 2
+    },
+    {
+     "id": "s04b",
+     "tipo": "opciones",
+     "txt": "¿México, Perú o Egipto?",
+     "q": 2
+    },
+    {
+     "id": "s04c",
+     "tipo": "cuenta",
+     "txt": "Cinco, cuatro, tres, dos, uno.",
+     "q": 2
+    },
+    {
+     "id": "s04d",
+     "tipo": "elige",
+     "txt": "Don Chuy no duda… ¡la *C*!",
+     "q": 2
+    },
+    {
+     "id": "s04e",
+     "tipo": "revela",
+     "txt": "¡Correcto! *Egipto*.",
+     "q": 2
+    },
+    {
+     "id": "s04f",
+     "tipo": "acierta",
+     "txt": "¡Otra puerta *abierta*!",
+     "q": 2
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "titulo": "GIRO Y BUCLE",
+   "decorado": "última puerta",
+   "imagen": "",
+   "lineas": [
+    {
+     "id": "s05a",
+     "tipo": "giro",
+     "txt": "Pero…",
+     "grande": true
+    },
+    {
+     "id": "s05b",
+     "tipo": "narra",
+     "txt": "La última puerta tiene *dos* candados."
+    },
+    {
+     "id": "s05c",
+     "tipo": "cta",
+     "txt": "Sígueme para la etapa *cuatro*."
+    },
+    {
+     "id": "s05d",
+     "tipo": "bucle",
+     "txt": "Y todo empezó cuando Don Chuy abrió la primera puerta…"
+    }
+   ]
+  }
+ ]
+}

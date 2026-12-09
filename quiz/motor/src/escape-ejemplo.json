@@ -1,0 +1,9 @@
+{
+ "carpeta": "voz-muestra", "nombre": "Don Chuy", "lugar": "cueva", "titulo": ["¡LA CUEVA", "SE INUNDA!"], "grito": "¡AY, MAMITA!",
+ "inicio": 0, "total": 10, "parte": 1, "ultima": false, "arriba": "arana", "finalTexto": ["¡PERO EL AGUA", "SIGUE SUBIENDO!"],
+ "pisos": [
+  { "pregunta": "¿Cuál es el planeta más grande del sistema solar?", "opciones": ["Saturno", "Júpiter", "Neptuno"], "correcta": 1, "datoCorto": "¡En Júpiter caben más de 1,300 Tierras!", "piensa": "¡PIENSA, PIENSA!", "alivio": "¡POR POQUITO!" },
+  { "pregunta": "¿Cuántas patas tiene una araña?", "opciones": ["Seis", "Diez", "Ocho"], "correcta": 2, "datoCorto": "¡Muchas arañas tienen 8 ojos!", "piensa": "¡AY, AY, AY!" }
+ ],
+ "durs": {}
+}

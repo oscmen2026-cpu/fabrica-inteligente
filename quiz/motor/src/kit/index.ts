@@ -1,0 +1,11 @@
+// Todo el kit en un solo import:  import { Mundo, camara, Tono, PuertaEscape, Castillo, V, esc, k, pop } from "../../kit";
+export * from "./util";
+export * from "./tiempo";
+export * from "./mundo";
+export * from "./aspecto";
+export * from "./tono";
+export * from "./ui";
+export * from "./quiz";
+export * from "./lugares-escape";
+export * from "./lugares-ny";
+export * from "./lugares-aeropuerto";
