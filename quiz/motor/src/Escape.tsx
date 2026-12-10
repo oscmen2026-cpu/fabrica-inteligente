@@ -599,7 +599,7 @@ const Portada: React.FC<{ p: EscapeProps; lava: boolean; t: number; Bicho: Bicho
         {/* líneas de caída */}
         {[-150, -60, 60, 150].map((dx, i) => <line key={i} x1={540 + dx} y1={330 + (i % 2) * 40} x2={540 + dx} y2={520 + (i % 2) * 40} stroke="#FFFFFF" strokeWidth={12} strokeLinecap="round" opacity={0.8} />)}
         {/* el personaje enorme, de cabeza hacia el peligro */}
-        <g transform={p.parte === 3 ? "translate(0 -80)" : `rotate(${lado * -18} 540 900)`}>
+        <g transform={p.parte === 3 ? "translate(0 110)" : `rotate(${lado * -18} 540 900)`}>
           {p.bicho ? <Criatura t={t + 2} x={540} y={1070} s={0.5} bicho={p.bicho} {...pose} /> : <Tono t={t + 2} x={540} y={1070} s={0.5} aspecto={A} {...pose} />}
         </g>
         {/* en la parte 3, la salida arriba: luz del día */}
