@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "fabrica-github/app/www/app.css"
+        ],
+        "createdAt": "2026-12-09T20:00:45.123Z",
+        "reason": "Claude: L101 is the TikTok button's two-sided cyan/pink edge echoing TikTok's logo colors, not a one-sided card accent"
+      }
+    ]
+  }
+}

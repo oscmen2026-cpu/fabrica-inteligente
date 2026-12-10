@@ -1,0 +1,189 @@
+name: Escape video (celular)
+run-name: "Escape video ${{ inputs.pedido }}"
+# La app del celular pide un video (parte 1, 2 o 3): Gemini graba las voces y escribe los textos,
+# varias máquinas hacen el video al mismo tiempo y una lo une.
+on:
+  workflow_dispatch:
+    inputs:
+      pedido:
+        description: "Marca que pone la app para reconocer esta corrida"
+        required: true
+      parte:
+        description: "1, 2 o 3"
+        required: true
+      historia:
+        description: "La historia (json en base64) que guarda la app"
+        required: true
+defaults:
+  run:
+    working-directory: quiz
+env:
+  NODE_OPTIONS: --max-old-space-size=6144
+jobs:
+  voces:
+    name: Grabar voces
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    outputs:
+      ep: ${{ steps.plan.outputs.ep }}
+    env:
+      HISTORIA: ${{ inputs.historia }}
+      PARTE: ${{ inputs.parte }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Plan
+        id: plan
+        env:
+          MODO: plan
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: node scripts/escape-celular.mjs
+      # las voces ya grabadas se guardan: si se repite el video, no se gasta cupo de Gemini otra vez
+      - name: Recuperar voces guardadas
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ steps.plan.outputs.carpeta }}
+          key: ${{ steps.plan.outputs.cache }}
+          restore-keys: ${{ steps.plan.outputs.cache }}-
+      - name: ffmpeg
+        run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+      - name: Gemini graba las voces y escribe los textos
+        env:
+          MODO: voces
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: node scripts/escape-celular.mjs
+      - name: Guardar voces
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ steps.plan.outputs.carpeta }}
+          key: ${{ steps.plan.outputs.cache }}-${{ github.run_id }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: entrada
+          path: |
+            quiz/escape/
+            quiz/motor/public/escape/
+            quiz/out/textos.json
+          retention-days: 1
+  revisar:
+    name: Revisar código
+    needs: voces
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      EPISODIO: ${{ needs.voces.outputs.ep }}
+    outputs:
+      partes: ${{ steps.plan.outputs.partes }}
+      n: ${{ steps.plan.outputs.n }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Recuperar paquetes guardados
+        id: paquetes
+        uses: actions/cache@v4
+        with:
+          path: quiz/node_modules
+          key: ${{ runner.os }}-node20-quiz-${{ hashFiles('quiz/package-lock.json') }}
+      - name: Instalar paquetes
+        if: steps.paquetes.outputs.cache-hit != 'true'
+        run: npm ci --no-fund --no-audit
+      - uses: actions/download-artifact@v4
+        with:
+          name: entrada
+          path: quiz
+      - name: Revisar y repartir
+        id: plan
+        env:
+          MODO: revisar
+        run: node scripts/fabricar-escape.mjs
+  partes:
+    name: Parte ${{ matrix.parte }}
+    needs: [voces, revisar]
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      EPISODIO: ${{ needs.voces.outputs.ep }}
+    strategy:
+      fail-fast: true
+      matrix:
+        parte: ${{ fromJson(needs.revisar.outputs.partes) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Recuperar paquetes guardados
+        id: paquetes
+        uses: actions/cache/restore@v4
+        with:
+          path: quiz/node_modules
+          key: ${{ runner.os }}-node20-quiz-${{ hashFiles('quiz/package-lock.json') }}
+      - name: Instalar paquetes
+        if: steps.paquetes.outputs.cache-hit != 'true'
+        run: npm ci --no-fund --no-audit
+      - uses: actions/download-artifact@v4
+        with:
+          name: entrada
+          path: quiz
+      - name: Renderizar parte
+        env:
+          MODO: parte
+          PARTE: ${{ matrix.parte }}
+          PARTES: ${{ needs.revisar.outputs.n }}
+        run: node scripts/fabricar-escape.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: parte-${{ matrix.parte }}
+          path: |
+            quiz/out/parte-*.mp4
+            quiz/out/audio.aac
+          if-no-files-found: ignore
+          retention-days: 1
+  unir:
+    name: Unir video
+    needs: [voces, partes]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      EPISODIO: ${{ needs.voces.outputs.ep }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Recuperar paquetes guardados
+        id: paquetes
+        uses: actions/cache/restore@v4
+        with:
+          path: quiz/node_modules
+          key: ${{ runner.os }}-node20-quiz-${{ hashFiles('quiz/package-lock.json') }}
+      - name: Instalar paquetes
+        if: steps.paquetes.outputs.cache-hit != 'true'
+        run: npm ci --no-fund --no-audit
+      - uses: actions/download-artifact@v4
+        with:
+          name: entrada
+          path: quiz
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: parte-*
+          merge-multiple: true
+          path: quiz/out
+      - name: Unir partes
+        env:
+          MODO: unir
+        run: node scripts/fabricar-escape.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: video
+          compression-level: 0
+          path: |
+            quiz/out/video.mp4
+            quiz/out/foto.jpg
+            quiz/out/textos.json
+          retention-days: 7

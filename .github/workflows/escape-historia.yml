@@ -1,0 +1,68 @@
+name: Escape historia (celular)
+run-name: "Escape historia ${{ inputs.pedido }}"
+# La app del celular pide una historia nueva: Gemini la inventa y se dibuja al personaje.
+on:
+  workflow_dispatch:
+    inputs:
+      pedido:
+        description: "Marca que pone la app para reconocer esta corrida"
+        required: true
+      idea:
+        description: "Personaje que escogió Oscar (opcional)"
+        required: false
+        default: ""
+      tema:
+        description: "Tema de las preguntas (opcional)"
+        required: false
+        default: ""
+      evita:
+        description: "Lugares que ya salieron, separados por |"
+        required: false
+        default: ""
+      narrador:
+        description: "Voz del narrador"
+        required: false
+        default: "Fenrir"
+      personaje:
+        description: "Voz del personaje"
+        required: false
+        default: "Puck"
+defaults:
+  run:
+    working-directory: quiz
+jobs:
+  historia:
+    name: Inventar historia
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Recuperar paquetes guardados
+        id: paquetes
+        uses: actions/cache/restore@v4
+        with:
+          path: quiz/node_modules
+          key: ${{ runner.os }}-node20-quiz-${{ hashFiles('quiz/package-lock.json') }}
+      - name: Instalar paquetes
+        if: steps.paquetes.outputs.cache-hit != 'true'
+        run: npm ci --no-fund --no-audit
+      - name: Gemini inventa la historia y se dibuja al personaje
+        env:
+          MODO: historia
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PERSONAJE_IDEA: ${{ inputs.idea }}
+          TEMA: ${{ inputs.tema }}
+          EVITA: ${{ inputs.evita }}
+          NARRADOR: ${{ inputs.narrador }}
+          PERSONAJE: ${{ inputs.personaje }}
+        run: node scripts/escape-celular.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: historia
+          path: |
+            quiz/out/historia.json
+            quiz/out/foto.jpg
+          retention-days: 3

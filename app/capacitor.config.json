@@ -1,0 +1,10 @@
+{
+  "appId": "art.kuk.fabrica",
+  "appName": "KUK ART",
+  "webDir": "www",
+  "android": { "backgroundColor": "#08111f" },
+  "plugins": {
+    "SplashScreen": { "launchShowDuration": 800, "backgroundColor": "#08111f" },
+    "LocalNotifications": { "iconColor": "#ff2e88" }
+  }
+}

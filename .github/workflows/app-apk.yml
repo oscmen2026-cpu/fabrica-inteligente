@@ -1,0 +1,67 @@
+name: App KUK ART (APK)
+run-name: "APK KUK ART #${{ github.run_number }}"
+# Arma la app del celular y la deja en «Releases» del repositorio para instalarla en el Poco o la tablet.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["app/**", ".github/workflows/app-apk.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: app-apk
+  cancel-in-progress: true
+defaults:
+  run:
+    working-directory: app
+jobs:
+  apk:
+    name: Armar APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Paquetes
+        run: npm ci --no-fund --no-audit
+      - name: Proyecto Android
+        run: |
+          rm -rf www/demo
+          npx cap add android
+          npx --yes @capacitor/assets@latest generate --android --iconBackgroundColor '#0d1b2e' --iconBackgroundColorDark '#0d1b2e' --splashBackgroundColor '#0d1b2e' --splashBackgroundColorDark '#0d1b2e'
+          npx cap sync android
+          # número de versión: sube solo en cada APK (así el celular acepta la actualización)
+          sed -i "s/versionCode [0-9]*/versionCode ${{ github.run_number }}/; s/versionName \"[^\"]*\"/versionName \"1.0.${{ github.run_number }}\"/" android/app/build.gradle
+          echo "{\"version\": ${{ github.run_number }}}" > android/app/src/main/assets/public/version.json
+      - name: Compilar
+        working-directory: app/android
+        run: ./gradlew --no-daemon assembleRelease
+      - name: Firmar
+        env:
+          APK_KEYSTORE: ${{ secrets.APK_KEYSTORE }}
+          APK_KEY_PASS: ${{ secrets.APK_KEY_PASS }}
+        run: |
+          BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
+          echo "$APK_KEYSTORE" | base64 -d > /tmp/firma.p12
+          $BT/zipalign -f -p 4 android/app/build/outputs/apk/release/app-release-unsigned.apk /tmp/alineado.apk
+          $BT/apksigner sign --ks /tmp/firma.p12 --ks-type PKCS12 --ks-pass env:APK_KEY_PASS --key-pass env:APK_KEY_PASS --out KUK-ART.apk /tmp/alineado.apk
+          $BT/apksigner verify KUK-ART.apk
+          rm -f /tmp/firma.p12
+      - uses: actions/upload-artifact@v4
+        with:
+          name: KUK-ART-apk
+          path: app/KUK-ART.apk
+          retention-days: 14
+      - name: Publicar en Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "kukart-v${{ github.run_number }}" KUK-ART.apk --title "KUK ART 1.0.${{ github.run_number }}" --notes "Abre este enlace en el celular y toca KUK-ART.apk para instalar." --latest
