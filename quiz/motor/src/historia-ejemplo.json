@@ -1,0 +1,109 @@
+{
+ "_comp": "Historia",
+ "carpeta": "historia/ejemplo/c1",
+ "heroe": {
+  "nombre": "Ajolote Tacho",
+  "bicho": {
+   "forma": "redondo",
+   "color": "#F49AC1",
+   "color2": "#FFD6E8",
+   "cabeza": "branquias",
+   "cola": "pez",
+   "patas": 2
+  }
+ },
+ "enemigo": {
+  "nombre": "Carpa Gigante",
+  "forma": "pez",
+  "color": "#E0A030"
+ },
+ "mundo": {
+  "nombre": "Canales",
+  "lugarReal": "Xochimilco, México",
+  "acuatico": true,
+  "cielo": [
+   "#6FD3C8",
+   "#2E9A9A",
+   "#1E5A6A"
+  ],
+  "suelo": [
+   "#7A6A3A",
+   "#5A4A2A"
+  ],
+  "lejos": "#2E7A6A",
+  "adornos": [
+   "alga",
+   "carrizo",
+   "roca"
+  ],
+  "colorAdorno": "#3FAF6A"
+ },
+ "capitulo": 1,
+ "total": 3,
+ "ultimo": false,
+ "tituloCap": "La carpa gigante",
+ "quiz": "DE MATEMÁTICAS",
+ "portada": [
+  "¡LA CARPA",
+  "QUIERE COMÉRSELO!"
+ ],
+ "gancho": [
+  "¡TACHO",
+  "EN PELIGRO!"
+ ],
+ "grito": "¡AUXILIO!",
+ "peligros": [
+  {
+   "pregunta": "¿Cuánto es 7 × 8?",
+   "opciones": [
+    "54",
+    "56",
+    "64"
+   ],
+   "correcta": 1,
+   "piensa": "¡PIENSA, TACHO!",
+   "accion": "esconderse",
+   "datoCorto": "7 × 8 = 56",
+   "casi": false
+  },
+  {
+   "pregunta": "¿Cuánto es 9 + 15?",
+   "opciones": [
+    "24",
+    "25",
+    "23"
+   ],
+   "correcta": 0,
+   "piensa": "¡AY, AY, AY!",
+   "accion": "saltar",
+   "datoCorto": "9 + 15 = 24",
+   "casi": true
+  }
+ ],
+ "finalTexto": [
+  "¿QUIÉN SE ACERCA?",
+  "¡UNA GARZA!"
+ ],
+ "textos": {},
+ "durs": {
+  "G2": 1,
+  "G1": 1.6,
+  "I0": 3,
+  "N0": 3,
+  "E0": 1.2,
+  "P0": 2,
+  "O0": 2,
+  "K0": 1,
+  "R0": 1,
+  "S0": 2.5,
+  "D0": 2.5,
+  "N1": 3,
+  "P1": 2,
+  "O1": 2,
+  "K1": 1,
+  "R1": 1,
+  "S1": 2.5,
+  "D1": 2.5,
+  "F1": 3
+ }
+}

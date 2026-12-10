@@ -7,6 +7,8 @@ import { MuestraVideo, DURACION_MUESTRA } from "./MuestraVideo";
 import { FPS, H, TOTAL, W } from "./kit/tiempo";
 import { Escape, EscapeProps, duracionEscape } from "./Escape";
 import EJEMPLO from "./escape-ejemplo.json";
+import { Historia, HistoriaProps, duracionHistoria } from "./Historia";
+import EJEMPLO_H from "./historia-ejemplo.json";
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -19,6 +21,10 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Escape" component={Escape as unknown as React.FC<Record<string, unknown>>} durationInFrames={300} fps={FPS} width={1080} height={1920}
       defaultProps={EJEMPLO as unknown as Record<string, unknown>}
       calculateMetadata={({ props }) => ({ durationInFrames: duracionEscape(props as unknown as EscapeProps) })} />
+    {/* Quiz Historias: el personaje en su mundo real (node motor/historia.mjs) */}
+    <Composition id="Historia" component={Historia as unknown as React.FC<Record<string, unknown>>} durationInFrames={300} fps={FPS} width={1080} height={1920}
+      defaultProps={EJEMPLO_H as unknown as Record<string, unknown>}
+      calculateMetadata={({ props }) => ({ durationInFrames: duracionHistoria(props as unknown as HistoriaProps) })} />
     <Composition id="Muestra" component={Muestra} durationInFrames={1} fps={FPS} width={1080} height={1920} />
     <Composition id="Personajes" component={Personajes} durationInFrames={1} fps={FPS} width={1080} height={1920} defaultProps={{ nombres: ["Don Chuy", "Panchito", "Doña Lupe", "Rober", "Ximena", "Beto"] }} />
   </>

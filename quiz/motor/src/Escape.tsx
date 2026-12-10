@@ -161,7 +161,7 @@ const Fuego: React.FC<{ x: number; y: number; s?: number; rot?: number }> = ({ x
   </g>
 );
 
-const Tiburon: React.FC<{ x: number; y: number; s?: number; rot?: number; orca?: boolean }> = ({ x, y, s = 1, rot = 0, orca }) => {
+export const Tiburon: React.FC<{ x: number; y: number; s?: number; rot?: number; orca?: boolean }> = ({ x, y, s = 1, rot = 0, orca }) => {
   const c1 = orca ? "#26262E" : "#7C93AC", c2 = orca ? "#FFFFFF" : "#DDE8F2";
   return (
     <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>
@@ -177,8 +177,8 @@ const Tiburon: React.FC<{ x: number; y: number; s?: number; rot?: number; orca?:
     </g>
   );
 };
-const Orca: React.FC<{ x: number; y: number; s?: number; rot?: number }> = (p) => <Tiburon {...p} orca />;
-const Cocodrilo: React.FC<{ x: number; y: number; s?: number; rot?: number }> = ({ x, y, s = 1, rot = 0 }) => (
+export const Orca: React.FC<{ x: number; y: number; s?: number; rot?: number }> = (p) => <Tiburon {...p} orca />;
+export const Cocodrilo: React.FC<{ x: number; y: number; s?: number; rot?: number }> = ({ x, y, s = 1, rot = 0 }) => (
   <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>
     <path d="M 60 -10 Q 150 -20 170 10 Q 140 20 60 30 Z" fill="#4E8A3A" stroke={INK} strokeWidth={7} strokeLinejoin="round" />
     <path d="M -150 -6 L -40 -30 Q 70 -46 80 0 Q 70 46 -40 34 L -150 14 Z" fill="#5FA046" stroke={INK} strokeWidth={8} strokeLinejoin="round" />
@@ -189,7 +189,7 @@ const Cocodrilo: React.FC<{ x: number; y: number; s?: number; rot?: number }> = 
     <path d="M -72 -56 L -34 -48" stroke={INK} strokeWidth={7} strokeLinecap="round" />
   </g>
 );
-const Serpiente: React.FC<{ x: number; y: number; s?: number; rot?: number }> = ({ x, y, s = 1, rot = 0 }) => (
+export const Serpiente: React.FC<{ x: number; y: number; s?: number; rot?: number }> = ({ x, y, s = 1, rot = 0 }) => (
   <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>
     <path d="M 120 60 Q 60 100 20 50 Q -10 10 30 -20" fill="none" stroke={INK} strokeWidth={50} strokeLinecap="round" />
     <path d="M 120 60 Q 60 100 20 50 Q -10 10 30 -20" fill="none" stroke="#C0512E" strokeWidth={36} strokeLinecap="round" />

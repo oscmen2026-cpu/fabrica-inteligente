@@ -12,7 +12,7 @@ const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = path.join(RAIZ, "out");
 const MODO = process.env.MODO || "revisar";
 const ep = String(process.env.EPISODIO || "").trim();
-if (!/^[a-z0-9-]+-p[123]$/.test(ep)) throw new Error(`Episodio inválido: «${ep}»`);
+if (!/^[a-z0-9-]+-p[1-6]$/.test(ep)) throw new Error(`Episodio inválido: «${ep}»`);
 const inputProps = JSON.parse(fs.readFileSync(path.join(RAIZ, "escape", `${ep}.json`), "utf8"));
 fs.mkdirSync(OUT, { recursive: true });
 
@@ -26,7 +26,7 @@ async function preparar() {
   const { empaquetar } = await import("../motor/render.mjs");
   const { selectComposition } = await import("@remotion/renderer");
   const serveUrl = await empaquetar();
-  const comp = await selectComposition({ serveUrl, id: "Escape", inputProps, timeoutInMilliseconds: 240000 });
+  const comp = await selectComposition({ serveUrl, id: inputProps._comp || "Escape", inputProps, timeoutInMilliseconds: 240000 });
   return { serveUrl, comp };
 }
 
