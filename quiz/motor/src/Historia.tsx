@@ -34,7 +34,10 @@ export type Peligro = {
   pregunta: string; opciones: string[]; correcta: number;
   piensa: string; accion: "saltar" | "esconderse" | "trepar" | "bucear";
   datoCorto: string; casi?: boolean;
+  escena?: Parada;                 // cada peligro pasa en otro rincón del lugar
 };
+// un rincón del camino: cambia lo de alrededor, la hora y el clima
+export type Parada = { lugar?: string; adornos?: string[]; colorAdorno?: string; hora?: "dia" | "tarde" | "noche"; clima?: "nada" | "lluvia" | "niebla" | "viento" | "hojas" | "luciernagas" };
 export type HistoriaProps = {
   _comp?: string;
   carpeta: string;
@@ -81,6 +84,7 @@ export const tiemposH = (p: HistoriaProps) => {
     y = pon(`S${j}`, accion + 0.5);
     const listo = Math.max(accion + 3.2, y);
     y = pon(`D${j}`, y + 0.2);
+    if (d(`X${j}`) > 0) y = pon(`X${j}`, Math.max(listo, y) + 0.3); // giro de la historia
     const fin = Math.max(listo, y) + 0.5;
     const x0 = x, x1 = x + 460, xf = pe.accion === "saltar" ? x1 + 620 : x1 + 80;
     T.push({ t0, llega, entra, cuenta, elige, revela, accion, listo, fin, x0, x1, xf });
@@ -170,26 +174,50 @@ const Adorno: React.FC<{ tipo: string; x: number; y: number; s: number; c: strin
     case "flor": return g(<><path d={`M 0 0 Q ${sw} -60 0 -130`} stroke="#3E8A3A" strokeWidth={12} fill="none" />{[0, 72, 144, 216, 288].map((a) => <circle key={a} cx={Math.cos((a * Math.PI) / 180) * 30} cy={-130 + Math.sin((a * Math.PI) / 180) * 30} r={24} fill={c || "#FF6FA8"} stroke={INK} strokeWidth={5} />)}<circle cx={0} cy={-130} r={18} fill={C.yellow} stroke={INK} strokeWidth={5} /></>);
     case "hongo": return g(<><rect x={-22} y={-90} width={44} height={90} fill="#F5E6C8" stroke={INK} strokeWidth={7} /><path d="M -90 -80 Q 0 -200 90 -80 Z" fill={c || "#E0405A"} stroke={INK} strokeWidth={8} />{[-40, 10, 45].map((dx, q) => <circle key={q} cx={dx} cy={-115 + (q % 2) * 15} r={12} fill="#FFFFFF" />)}</>);
     case "carrizo": return g(<>{[-24, 0, 24].map((dx, q) => <g key={q}><path d={`M ${dx} 0 L ${dx + sw} -${200 + q * 30}`} stroke="#6E8A3A" strokeWidth={10} /><ellipse cx={dx + sw} cy={-(220 + q * 30)} rx={12} ry={34} fill="#8A5A32" stroke={INK} strokeWidth={5} /></g>)}</>);
+    case "tronco": return g(<><rect x={-170} y={-70} width={340} height={70} rx={34} fill="#8A5A32" stroke={INK} strokeWidth={8} /><ellipse cx={170} cy={-35} rx={22} ry={35} fill="#C89A62" stroke={INK} strokeWidth={6} /><path d="M -120 -70 q 10 -40 40 -50" stroke="#5E9A3A" strokeWidth={12} fill="none" strokeLinecap="round" /></>);
+    case "barco": return g(<><path d="M -200 -120 L 200 -120 L 150 0 L -170 0 Z" fill={c || "#9A5A2E"} stroke={INK} strokeWidth={9} strokeLinejoin="round" transform="rotate(-8)" />{[-110, -30, 50].map((dx) => <circle key={dx} cx={dx} cy={-70} r={16} fill="#2A3A4A" stroke={INK} strokeWidth={5} transform="rotate(-8)" />)}<path d="M 0 -120 L 10 -330" stroke="#6E4422" strokeWidth={18} transform="rotate(-8)" /><path d="M 14 -320 L 120 -250 L 14 -200 Z" fill="#E8E0C8" stroke={INK} strokeWidth={6} opacity={0.9} transform="rotate(-8)" /></>);
+    case "red": return g(<><path d="M -150 0 Q -160 -220 -60 -260 Q 60 -280 140 -200 Q 170 -100 150 0" fill="none" stroke={INK} strokeWidth={9} />{[-110, -60, -10, 40, 90].map((dx) => <path key={dx} d={`M ${dx} 0 Q ${dx + 15 + sw} -130 ${dx + 30} -250`} stroke="#D8D0B0" strokeWidth={5} fill="none" />)}{[-200, -150, -100, -50].map((dy) => <path key={dy} d={`M -150 ${dy} Q 0 ${dy - 20 + sw} 150 ${dy}`} stroke="#D8D0B0" strokeWidth={5} fill="none" />)}{[-60, 60].map((dx) => <circle key={dx} cx={dx} cy={-255} r={16} fill="#FF7A2A" stroke={INK} strokeWidth={5} />)}</>);
+    case "puente": return g(<><rect x={-240} y={-160} width={480} height={34} fill="#9A6234" stroke={INK} strokeWidth={7} />{[-200, 0, 200].map((dx) => <rect key={dx} x={dx - 14} y={-160} width={28} height={160} fill="#7A4A24" stroke={INK} strokeWidth={6} />)}{[-160, -80, 0, 80, 160].map((dx, q) => <rect key={dx} x={dx - 30} y={-200} width={60} height={40} fill={q === 2 ? "none" : "#B07A44"} stroke={q === 2 ? "none" : INK} strokeWidth={5} />)}</>);
+    case "basura": return g(<><path d="M -50 0 L -40 -110 L 40 -110 L 50 0 Z" fill="#9ED8C8" stroke={INK} strokeWidth={6} opacity={0.85} transform="rotate(-70)" /><path d="M 30 -10 q 40 -90 90 -40 q 30 40 -20 50 Z" fill="#FFFFFF" stroke={INK} strokeWidth={5} opacity={0.8} /><rect x={-120} y={-36} width={50} height={36} rx={8} fill="#E0403A" stroke={INK} strokeWidth={5} /></>);
     default: // arbol
       return g(<><rect x={-24} y={-170} width={48} height={170} fill="#8A5A32" stroke={INK} strokeWidth={8} /><circle cx={0} cy={-240} r={120} fill={c || "#3E9A4A"} stroke={INK} strokeWidth={8} /><circle cx={-60} cy={-200} r={70} fill={oscuro(c || "#3E9A4A", 0.9)} stroke={INK} strokeWidth={8} /><circle cx={60} cy={-190} r={66} fill={oscuro(c || "#3E9A4A", 0.94)} stroke={INK} strokeWidth={8} /></>);
   }
 };
 
 /** el mundo que se desliza (cielo/agua, cerros, adornos, suelo) */
-const Escena: React.FC<{ m: Mundo; cam: number; t: number; seed: number; enfrente?: boolean }> = ({ m, cam, t, seed, enfrente }) => {
+// la hora cambia los colores del cielo: tarde naranja, noche azul oscuro
+const mezcla = (a: string, b: string, f: number) => "#" + [1, 3, 5].map((i) => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - f) + parseInt(b.slice(i, i + 2), 16) * f).toString(16).padStart(2, "0")).join("");
+const conHora = (m: Mundo, hora?: string): Mundo => {
+  if (!hora || hora === "dia" || m.acuatico && hora === "tarde") return m;
+  const [tono, f] = hora === "noche" ? ["#141A3A", 0.68] : ["#FF8A3A", 0.42];
+  return { ...m, cielo: m.cielo.map((c, i) => mezcla(c, i === 2 && hora === "tarde" ? "#FFC060" : tono, f)) as Mundo["cielo"], lejos: mezcla(m.lejos || oscuro(m.cielo[2], 0.8), tono, f * 0.7), suelo: m.suelo.map((c) => mezcla(c, tono, f * 0.5)) as Mundo["suelo"], colorAdorno: m.colorAdorno ? mezcla(m.colorAdorno, tono, f * 0.4) : m.colorAdorno };
+};
+/** lluvia, niebla, hojas o luciérnagas encima del escenario */
+const Clima: React.FC<{ clima?: string; t: number }> = ({ clima, t }) => {
+  if (!clima || clima === "nada") return null;
+  if (clima === "lluvia") return <g opacity={0.55}>{Array.from({ length: 70 }, (_, i) => { const u = (t * 2.2 + i * 0.137) % 1, x = (i * 157) % 1180 - 50; return <line key={i} x1={x - u * 120} y1={u * 1980 - 60} x2={x - u * 120 - 22} y2={u * 1980} stroke="#DDEEFF" strokeWidth={5} strokeLinecap="round" />; })}</g>;
+  if (clima === "corriente") return <g opacity={0.5}>{Array.from({ length: 16 }, (_, i) => { const u = (t * 0.7 + i * 0.211) % 1, x = 1200 - u * 1500, y = 300 + ((i * 271) % 1050); return <path key={i} d={`M ${x} ${y} q 60 -18 120 0 t 120 0`} stroke="#FFFFFF" strokeWidth={6} fill="none" strokeLinecap="round" />; })}</g>;
+  if (clima === "niebla") return <g>{[0, 1, 2, 3].map((i) => <ellipse key={i} cx={((t * 40 * (i % 2 ? 1 : -0.7) + i * 400) % 1700 + 1700) % 1700 - 300} cy={SUELO - 160 + i * 60} rx={520} ry={90} fill="#FFFFFF" opacity={0.28} />)}</g>;
+  if (clima === "luciernagas") return <g>{Array.from({ length: 22 }, (_, i) => { const x = (i * 263) % 1080 + Math.sin(t * 0.9 + i) * 40, y = 500 + ((i * 377) % 800) + Math.cos(t * 1.1 + i) * 30; return <circle key={i} cx={x} cy={y} r={9} fill="#FFF27A" opacity={0.4 + 0.6 * Math.abs(Math.sin(t * 2 + i))} />; })}</g>;
+  // viento u hojas: hojitas que vuelan
+  return <g>{Array.from({ length: clima === "hojas" ? 20 : 12 }, (_, i) => { const u = (t * (clima === "viento" ? 0.5 : 0.22) + i * 0.173) % 1; const x = 1150 - u * 1300, y = 300 + ((i * 211) % 1100) + Math.sin(u * 12 + i) * 60; return <ellipse key={i} cx={x} cy={y} rx={18} ry={9} transform={`rotate(${u * 720 + i * 40} ${x} ${y})`} fill={i % 3 ? "#E0902A" : "#C8D040"} stroke={INK} strokeWidth={3} />; })}</g>;
+};
+
+const Escena: React.FC<{ m: Mundo; cam: number; t: number; seed: number; enfrente?: boolean; id?: string; hora?: string }> = ({ m: m0, cam, t, seed, enfrente, id = "cieloH", hora }) => {
+  const m = conHora(m0, hora);
   const adornos = m.adornos?.length ? m.adornos : ["arbol"];
   if (enfrente) {
     // adornos de adelante (pasan rápido, tapan un poco el piso)
     const items = [];
-    const P = 1.3, paso = 900, a = Math.floor((cam * P) / paso) - 1;
+    const P = 1.3, paso = 700, a = Math.floor((cam * P) / paso) - 1;
     for (let n = a; n < a + 4; n++) {
       const R = rnd(seed * 31 + n * 7 + 3);
-      if (R() < 0.45) continue;
-      items.push(<Adorno key={n} tipo={adornos[Math.floor(R() * adornos.length)]} x={n * paso + R() * 300 - cam * P} y={SUELO + 230} s={0.9} c={m.colorAdorno || ""} t={t} i={n} />);
+      if (R() < 0.35) continue;
+      items.push(<Adorno key={n} tipo={adornos[Math.floor(R() * adornos.length)]} x={n * paso + R() * 300 - cam * P} y={SUELO + 300} s={1.05} c={m.colorAdorno || ""} t={t} i={n} />);
     }
     return <g>{items}</g>;
   }
-  const lejos = m.lejos || oscuro(m.cielo[2], 0.8);
+  const lejos = mezcla(m.lejos || oscuro(m.cielo[2], 0.8), ["#000000", "#3A6A9A", "#7A4A8A", "#2A7A5A"][seed % 4], seed % 4 ? 0.22 : 0);
   const capa = (P: number, paso: number, yy: number, s: number, prob: number, sem: number) => {
     const out = [];
     const a = Math.floor((cam * P) / paso) - 1;
@@ -202,7 +230,8 @@ const Escena: React.FC<{ m: Mundo; cam: number; t: number; seed: number; enfrent
   };
   return (
     <g>
-      <rect width={1080} height={1920} fill="url(#cieloH)" />
+      <defs><linearGradient id={id} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={m.cielo[0]} /><stop offset="0.5" stopColor={m.cielo[1]} /><stop offset="1" stopColor={m.cielo[2]} /></linearGradient></defs>
+      <rect width={1080} height={1920} fill={`url(#${id})`} />
       {m.acuatico ? (
         <g>
           {/* superficie y rayos de luz */}
@@ -211,18 +240,22 @@ const Escena: React.FC<{ m: Mundo; cam: number; t: number; seed: number; enfrent
         </g>
       ) : (
         <g>
-          <circle cx={860} cy={360} r={90} fill="#FFF3B0" opacity={0.85} />
-          {[0, 1, 2].map((i) => { const x = ((i * 470 - cam * 0.08 - t * 12) % 1500 + 1500) % 1500 - 200; return <g key={i} opacity={0.9}><ellipse cx={x} cy={300 + i * 80} rx={110} ry={40} fill="#FFFFFF" /><ellipse cx={x + 60} cy={280 + i * 80} rx={70} ry={40} fill="#FFFFFF" /></g>; })}
+          {hora === "noche" ? <>
+            {Array.from({ length: 40 }, (_, i) => <circle key={i} cx={(i * 197) % 1080} cy={120 + ((i * 331) % 700)} r={3 + (i % 3) * 2} fill="#FFFFFF" opacity={0.5 + 0.5 * Math.abs(Math.sin(t * 1.5 + i))} />)}
+            <circle cx={820} cy={330} r={95} fill="#F4F0D0" /><circle cx={860} cy={300} r={85} fill={m.cielo[0]} />
+          </> : <circle cx={860} cy={hora === "tarde" ? 700 : 360} r={hora === "tarde" ? 130 : 90} fill={hora === "tarde" ? "#FFB040" : "#FFF3B0"} opacity={0.85} />}
+          {hora !== "noche" && [0, 1, 2].map((i) => { const x = ((i * 470 - cam * 0.08 - t * 12) % 1500 + 1500) % 1500 - 200; return <g key={i} opacity={0.9}><ellipse cx={x} cy={300 + i * 80} rx={110} ry={40} fill="#FFFFFF" /><ellipse cx={x + 60} cy={280 + i * 80} rx={70} ry={40} fill="#FFFFFF" /></g>; })}
         </g>
       )}
       {/* cerros del fondo */}
       {Array.from({ length: 6 }, (_, n) => { const a = Math.floor((cam * 0.25) / 420); const q = a + n - 1; const R = rnd(seed + q * 5); return <ellipse key={n} cx={q * 420 - cam * 0.25 + 200} cy={SUELO - 40} rx={260 + R() * 120} ry={220 + R() * 160} fill={lejos} stroke={INK} strokeWidth={8} opacity={0.9} />; })}
-      {capa(0.55, 360, SUELO - 40, 0.75, 0.75, 1)}
+      {capa(0.4, 300, SUELO - 90, 0.5, 0.8, 4)}
+      {capa(0.55, 330, SUELO - 40, 0.8, 0.85, 1)}
       {/* el suelo */}
       <rect x={0} y={SUELO - 10} width={1080} height={1920 - SUELO + 10} fill={m.suelo[0]} stroke={INK} strokeWidth={8} />
       <rect x={0} y={SUELO + 40} width={1080} height={1920} fill={m.suelo[1]} opacity={0.5} />
       {Array.from({ length: 14 }, (_, n) => { const a = Math.floor(cam / 160); const q = a + n - 1; const R = rnd(seed * 3 + q); return <ellipse key={n} cx={q * 160 - cam + R() * 60} cy={SUELO + 30 + R() * 120} rx={14 + R() * 20} ry={7 + R() * 8} fill={oscuro(m.suelo[0], 0.82)} />; })}
-      {capa(1.0, 520, SUELO + 6, 0.6, 0.55, 2)}
+      {capa(1.0, 420, SUELO + 6, 0.75, 0.7, 2)}
       {m.acuatico && Array.from({ length: 14 }, (_, i) => { const u = (t * 0.18 + i * 0.131) % 1; return <circle key={i} cx={(i * 211) % 1080 + Math.sin(t * 2 + i) * 14} cy={SUELO - u * 1100} r={6 + (i % 4) * 4} fill="none" stroke="#FFFFFF" strokeWidth={4} opacity={0.7 * (1 - u)} />; })}
     </g>
   );
@@ -290,6 +323,10 @@ export const Historia: React.FC<HistoriaProps> = (p) => {
   let j = 0;
   for (let i = 0; i < n; i++) if (t >= T[i].t0) j = i;
   const Tj = T[j], pj = p.peligros[j];
+  // el rincón del camino que se ve: cambia al empezar cada peligro, con un cruce suave
+  const jAntes = t >= (T[0]?.t0 ?? 0) ? j : 0;
+  const cruce = jAntes > 0 ? k(t, T[jAntes].t0, T[jAntes].t0 + 1.2) : 1;
+  const mundoDe = (i: number): Mundo => { const e = p.peligros[i]?.escena; return e?.adornos?.length ? { ...p.mundo, adornos: e.adornos, colorAdorno: e.colorAdorno || p.mundo.colorAdorno } : p.mundo; };
   const antes = t < (T[0]?.t0 ?? 0);
 
   // ---- el personaje ----
@@ -370,11 +407,9 @@ export const Historia: React.FC<HistoriaProps> = (p) => {
   return (
     <AbsoluteFill style={{ background: p.mundo.cielo[1], overflow: "hidden" }}>
       <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
-        <defs>
-          <linearGradient id="cieloH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={p.mundo.cielo[0]} /><stop offset="0.5" stopColor={p.mundo.cielo[1]} /><stop offset="1" stopColor={p.mundo.cielo[2]} /></linearGradient>
-        </defs>
         <g transform={vista}>
-          <Escena m={p.mundo} cam={cam} t={t} seed={p.capitulo * 7 + 3} />
+          <Escena m={mundoDe(jAntes)} hora={p.peligros[jAntes]?.escena?.hora} id="cieloA" cam={cam} t={t} seed={p.capitulo * 7 + 3 + jAntes * 11} />
+          {cruce < 1 && <g opacity={1 - cruce}><Escena m={mundoDe(jAntes - 1)} hora={p.peligros[jAntes - 1]?.escena?.hora} id="cieloB" cam={cam} t={t} seed={p.capitulo * 7 + 3 + (jAntes - 1) * 11} /></g>}
           {/* lo que lo salva */}
           {!antes && t >= Tj.accion - 0.1 && t < Tj.listo + 0.3 && pj.accion === "esconderse" && (
             <g transform={`translate(${HX + (Tj.x1 - hx)} ${SUELO + 10}) scale(${pop(t, Tj.accion, 0.3) * (1 - k(t, Tj.listo - 0.4, Tj.listo))})`}>
@@ -408,9 +443,17 @@ export const Historia: React.FC<HistoriaProps> = (p) => {
               <Globo t={t} x={ex - cam} y={SUELO - 540 + edy} texto={(p.textos[`E${i}`]?.[1] || "").toUpperCase()} a={at(`E${i}`).s} b={at(`E${i}`).e + 0.3} enojo />
             </React.Fragment>
           ))}
-          <Escena m={p.mundo} cam={cam} t={t} seed={p.capitulo * 7 + 3} enfrente />
+          <Escena m={mundoDe(jAntes)} cam={cam} t={t} seed={p.capitulo * 7 + 3 + jAntes * 11} enfrente />
         </g>
+        <Clima clima={p.mundo.acuatico && ["viento", "hojas", "lluvia"].includes(p.peligros[jAntes]?.escena?.clima || "") ? "corriente" : p.peligros[jAntes]?.escena?.clima} t={t} />
       </svg>
+      {/* noche: un poco más oscuro alrededor */}
+      {p.peligros[jAntes]?.escena?.hora === "noche" && <AbsoluteFill style={{ background: "radial-gradient(circle at 35% 62%, transparent 30%, rgba(10,12,40,0.45) 85%)" }} />}
+
+      {/* el rincón nuevo del camino */}
+      {!antes && pj.escena?.lugar && t < Math.min(Tj.t0 + 2.6, at(`P${j}`).s) && <div style={{ position: "absolute", left: 0, right: 0, top: 150, display: "flex", justifyContent: "center", transform: `scale(${pop(t, Tj.t0 + 0.2, 0.3)})`, opacity: 1 - k(t, Math.min(Tj.t0 + 2.3, at(`P${j}`).s - 0.3), Math.min(Tj.t0 + 2.6, at(`P${j}`).s)) }}>
+        <div style={{ padding: "6px 26px", background: "#FFFDF7", border: `7px solid ${INK}`, borderRadius: 18, boxShadow: `0 8px 0 ${INK}`, ...txt(50, INK, 0) }}>📍 {pj.escena.lugar.toUpperCase()}</div>
+      </div>}
 
       {/* alerta roja cuando se acerca */}
       <AbsoluteFill style={{ background: C.red, opacity: cuenta ? Math.abs(Math.sin(t * 6)) * 0.12 : 0 }} />
