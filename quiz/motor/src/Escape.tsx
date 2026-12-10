@@ -603,7 +603,7 @@ const Portada: React.FC<{ p: EscapeProps; lava: boolean; t: number; Bicho: Bicho
           {p.bicho ? <Criatura t={t + 2} x={540} y={1070} s={0.5} bicho={p.bicho} {...pose} /> : <Tono t={t + 2} x={540} y={1070} s={0.5} aspecto={A} {...pose} />}
         </g>
         {/* en la parte 3, la salida arriba: luz del día */}
-        {p.parte === 3 && <g><circle cx={540} cy={560} r={260} fill="url(#rayos)" /><rect x={420} y={500} width={240} height={110} rx={20} fill="#9ED8FF" stroke={INK} strokeWidth={9} /><path d={`M 420 580 Q 540 550 660 580 L 660 610 L 420 610 Z`} fill="#6CC35A" /></g>}
+        {p.parte === 3 && <g><circle cx={540} cy={560} r={260} fill="url(#rayos)" /></g>}
         {/* gotas de sudor que salen volando */}
         {[[300, 560], [790, 600], [250, 720]].map(([x, y], i) => <path key={i} d={`M ${x} ${y} q 18 30 0 44 q -18 -14 0 -44 z`} fill="#9EE6FF" stroke={INK} strokeWidth={5} />)}
       </svg>
