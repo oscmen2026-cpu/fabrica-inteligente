@@ -19,6 +19,10 @@ on:
         description: "Lugares que ya salieron, separados por |"
         required: false
         default: ""
+      preguntas:
+        description: "Preguntas que ya salieron, separadas por | (para no repetirlas)"
+        required: false
+        default: ""
       narrador:
         description: "Voz del narrador"
         required: false
@@ -56,6 +60,7 @@ jobs:
           PERSONAJE_IDEA: ${{ inputs.idea }}
           TEMA: ${{ inputs.tema }}
           EVITA: ${{ inputs.evita }}
+          EVITA_PREGUNTAS: ${{ inputs.preguntas }}
           NARRADOR: ${{ inputs.narrador }}
           PERSONAJE: ${{ inputs.personaje }}
         run: node scripts/escape-celular.mjs

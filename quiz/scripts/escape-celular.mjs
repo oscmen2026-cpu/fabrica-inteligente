@@ -9,6 +9,7 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
+import { pideNoRepetir, cambiaRepetidas, revisaEscenarios } from "../motor/escape-reglas.mjs";
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = path.join(RAIZ, "out");
@@ -64,7 +65,7 @@ const geminiJSON = (texto) => gemini(MODELOS_TEXTO, { contents: [{ parts: [{ tex
 
 // ---------- la historia (igual que quiz/motor/escape.mjs) ----------
 const NOMBRE_LUGAR = { cueva: "una cueva", volcan: "un volcán", barco: "un barco que se hunde", pantano: "un pantano", piramide: "una pirámide", hielo: "una cueva de hielo" };
-const PIDE = ({ personaje, tema, evita = [] }) => `Inventa una historia para un video corto vertical en español de México (TikTok), tipo "escape con preguntas".
+const PIDE = ({ personaje, tema, evita = [], usadas = [], corrige = "" }) => `Inventa una historia para un video corto vertical en español de México (TikTok), tipo "escape con preguntas".
 Un personaje queda atrapado en un lugar que se llena de peligro que sube desde abajo.
 Para escapar sube una torre de 10 pisos: en cada piso contesta una pregunta (siempre acierta).
 PERSONAJE: ${personaje ? `lo escogió Oscar: «${personaje}». Respétalo tal cual (si es un animal, insecto o cosa, el personaje ES ese animal; ponle un nombre chistoso que lo diga, ej. "Ajolote Pepe", "Abeja Chela").` : "invéntalo tú: ORIGINAL (no famoso, no de caricaturas ni series)."}
@@ -93,23 +94,27 @@ Devuelve SOLO este JSON:
  "finales": [{"voz": "suspenso del narrador al terminar la parte 1, máx 16 palabras, que deje con ganas de la parte 2", "texto": ["2 renglones", "cortos en mayúsculas"], "arriba": "arana|murcielagos|monstruo"}, {"voz": "...", "texto": ["...", "..."], "arriba": "..."}, {"voz": "festejo final del narrador cuando escapa, máx 14 palabras", "texto": ["", ""], "arriba": "arana"}],
  "preguntas": [{"pregunta": "...", "opciones": ["", "", ""], "correcta": 0, "dato": "dato curioso hablado, máx 18 palabras, empieza con ¿Sabías que", "datoCorto": "el mismo dato escrito en máx 8 palabras", "piensa": "lo que grita mientras piensa", "alivio": "lo que dice tras el susto"}]
 }
-Exactamente 10 preguntas.`;
+Exactamente 10 preguntas.${pideNoRepetir(usadas, evita)}${corrige ? `\nOJO, la vez pasada salió mal: ${corrige} Corrígelo.` : ""}`;
 
-async function nuevaHistoria({ personaje, tema, evita }, voces) {
-  let h;
-  for (let i = 0; i < 2; i++) {
-    h = await geminiJSON(PIDE({ personaje, tema, evita }));
-    if (Array.isArray(h?.preguntas) && h.preguntas.length >= 10) break;
+async function nuevaHistoria({ personaje, tema, evita, usadas = [] }, voces) {
+  let h, corrige = "";
+  for (let vuelta = 0; vuelta < 3; vuelta++) {
+    h = await geminiJSON(PIDE({ personaje, tema, evita, usadas, corrige }));
+    if (!Array.isArray(h?.preguntas) || h.preguntas.length < 10) { corrige = "faltaron preguntas: son exactamente 10."; continue; }
+    if (h.bicho && typeof h.bicho === "object" && h.bicho.color) { h.bicho.patas = Number(h.bicho.patas) === 6 ? 6 : 2; } else delete h.bicho;
+    const ok = (E) => E && Array.isArray(E.paredes) && E.peligro && Array.isArray(E.peligro.color);
+    h.escenarios = (Array.isArray(h.escenarios) ? h.escenarios : [h.escenario]).filter(ok).slice(0, 3);
+    delete h.escenario;
+    for (const E of h.escenarios) { if (E.bicho && E.bicho.color) E.bicho.patas = Number(E.bicho.patas) === 6 ? 6 : 2; else delete E.bicho; }
+    corrige = revisaEscenarios(h, evita);
+    if (!corrige) break;
   }
   if (!Array.isArray(h?.preguntas) || h.preguntas.length < 10) throw new Error("Gemini no dio las 10 preguntas, prueba otra vez");
-  if (h.bicho && typeof h.bicho === "object" && h.bicho.color) { h.bicho.patas = Number(h.bicho.patas) === 6 ? 6 : 2; } else delete h.bicho;
-  const ok = (E) => E && Array.isArray(E.paredes) && E.peligro && Array.isArray(E.peligro.color);
-  h.escenarios = (Array.isArray(h.escenarios) ? h.escenarios : [h.escenario]).filter(ok).slice(0, 3);
-  delete h.escenario;
-  for (const E of h.escenarios) { if (E.bicho && E.bicho.color) E.bicho.patas = Number(E.bicho.patas) === 6 ? 6 : 2; else delete E.bicho; }
-  if (!h.escenarios.length) delete h.escenarios;
-  h.lugar = h.escenarios?.[0]?.peligro?.lava ? "volcan" : "cueva"; // solo de respaldo
+  if (corrige) throw new Error(`Gemini no dio 3 lugares distintos (${corrige}), prueba otra vez`);
+  h.lugar = h.escenarios[0]?.peligro?.lava ? "volcan" : "cueva"; // solo de respaldo
   h.preguntas = h.preguntas.slice(0, 10).map((q) => ({ ...q, correcta: Math.max(0, Math.min(2, Number(q.correcta) || 0)), opciones: (q.opciones || []).slice(0, 3).map(String) }));
+  const quedan = await cambiaRepetidas(h, usadas, geminiJSON, tema);
+  if (quedan) throw new Error(`Quedaron ${quedan} preguntas repetidas, prueba otra vez`);
   h.voces = { narrador: VOCES_OK.includes(voces.narrador) ? voces.narrador : VOCES_DEF.narrador, personaje: VOCES_OK.includes(voces.personaje) ? voces.personaje : VOCES_DEF.personaje };
   h.idea = personaje; h.tema = tema;
   h.id = `${slug(h.nombre || "escape") || "escape"}-${Date.now().toString(36).slice(-4)}`;
@@ -229,8 +234,9 @@ const historiaDeEntrada = () => {
 // ---------- modos ----------
 const MODO = process.env.MODO;
 if (MODO === "historia") {
-  const evita = String(process.env.EVITA || "").split("|").map((x) => x.trim()).filter(Boolean).slice(0, 3);
-  const h = await nuevaHistoria({ personaje: String(process.env.PERSONAJE_IDEA || "").trim().slice(0, 120), tema: String(process.env.TEMA || "").trim().slice(0, 120), evita },
+  const evita = String(process.env.EVITA || "").split("|").map((x) => x.trim()).filter(Boolean).slice(0, 40);
+  const usadas = String(process.env.EVITA_PREGUNTAS || "").split("|").map((x) => x.trim()).filter(Boolean);
+  const h = await nuevaHistoria({ personaje: String(process.env.PERSONAJE_IDEA || "").trim().slice(0, 120), tema: String(process.env.TEMA || "").trim().slice(0, 120), evita, usadas },
     { narrador: process.env.NARRADOR, personaje: process.env.PERSONAJE });
   guarda(path.join(OUT, "historia.json"), h);
   console.log(`Historia: ${h.nombre} (${h.id}) · ${h.escenarios?.map((e) => e.nombre).join(" → ") || h.lugar}`);

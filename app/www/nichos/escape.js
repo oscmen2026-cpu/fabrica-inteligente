@@ -138,7 +138,9 @@
     if (DEMO) return aviso("Modo muestra");
     const v = voces(), pedido = `h${Date.now().toString(36)}`;
     empezar({ tipo: "historia", pedido, reemplaza, idea, estimado: 3 }, "escape-historia.yml", { pedido, idea: idea.slice(0, 120), tema: tema.slice(0, 120), narrador: v.narrador, personaje: v.personaje,
-      evita: historias().slice(0, 3).map((y) => y.h?.escenarios?.[0]?.nombre || y.h?.lugar).filter(Boolean).join("|").slice(0, 300) });
+      // todo lo que ya salió (lugares y preguntas de todas las historias) para que GitHub no lo repita
+      evita: [...new Set(historias().flatMap((y) => (y.h?.escenarios || []).map((e) => e.nombre)).filter(Boolean))].join("|").slice(0, 1500),
+      preguntas: historias().flatMap((y) => (y.h?.preguntas || []).map((q) => String(q.pregunta || "").replace(/\|/g, " "))).filter(Boolean).join("|").slice(-6000) });
   }
   function otro(id, mismaIdea) {
     const x = historias().find((y) => y.id === id);
