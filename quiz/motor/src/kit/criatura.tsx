@@ -183,8 +183,8 @@ export const Criatura: React.FC<TonoProps & { bicho: Bicho }> = (p) => {
           <Ojo x={-95} eyes={eyes} look={look} r={62} />
           <Ojo x={95} eyes={eyes} look={look} r={62} />
           <g stroke={OUT} strokeWidth={LW} strokeLinecap="round">
-            <line x1={-150} y1={-95 + Math.min(0, brow) * 0.6} x2={-50} y2={-95 - brow} />
-            <line x1={150} y1={-95 + Math.min(0, brow) * 0.6} x2={50} y2={-95 - brow} />
+            <line x1={-150} y1={-95 - Math.min(0, brow) * 0.3} x2={-50} y2={-95 + brow} />
+            <line x1={150} y1={-95 - Math.min(0, brow) * 0.3} x2={50} y2={-95 + brow} />
           </g>
         </g>
         <Boca mouth={mouth} y={70} tipo={b.boca || "normal"} color={col2} />
