@@ -567,7 +567,10 @@ const Portada: React.FC<{ p: EscapeProps; lava: boolean; t: number; Bicho: Bicho
   const forma = p.escenario?.portada?.forma || p.lugar;
   const cielo = p.escenario?.cielo ?? CIELO[forma] ?? CIELO[p.lugar] ?? CIELO.cueva;
   // pánico: ojos enormes mirando abajo al peligro, boca abierta, cejas de miedo, temblando
-  const pose: Partial<TonoProps> = { eyes: "wide", mouth: "O", brow: -28, sweat: true, shiver: 1, handL: [-340, -1180], handR: [340, -1120], look: [0.2, 1] };
+  const lado = p.parte === 2 ? -1 : 1;
+  const pose: Partial<TonoProps> = p.parte === 3
+    ? { eyes: "wide", mouth: "O", brow: -28, sweat: true, shiver: 1, handL: [-260, -1250], handR: [260, -1250], look: [0, -1] } // estira los brazos hacia la salida
+    : { eyes: "wide", mouth: "O", brow: -28, sweat: true, shiver: 1, handL: [-340, -1180], handR: [340, -1120], look: [lado * 0.2, 1] };
   return (
     <AbsoluteFill>
       <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
@@ -588,13 +591,19 @@ const Portada: React.FC<{ p: EscapeProps; lava: boolean; t: number; Bicho: Bicho
           {Array.from({ length: 12 }, (_, i) => <circle key={i} cx={i * 98} cy={1466 + (i % 3) * 8} r={18 + (i % 4) * 6} fill={tema.espuma} />)}
         </>}
         {/* el bicho que salta por él */}
-        <Bicho x={lava && forma === "volcan" ? 860 : 830} y={lava && forma === "volcan" ? 1130 : 1380} s={1.35} rot={-35} />
+        {/* cada parte con otra pose: 1 cae, 2 del otro lado y el bicho más cerca, 3 colgado de la orilla con el bicho abajo */}
+        <g transform={lado < 0 ? "translate(1080 0) scale(-1 1)" : undefined}>
+          <Bicho x={lava && forma === "volcan" ? 860 : 830} y={(lava && forma === "volcan" ? 1130 : 1380) - (p.parte === 2 ? 120 : 0)} s={p.parte === 2 ? 1.6 : 1.35} rot={-35} />
+        </g>
+        {p.parte === 3 && <Bicho x={300} y={lava && forma === "volcan" ? 1180 : 1420} s={1.1} rot={30} />}
         {/* líneas de caída */}
         {[-150, -60, 60, 150].map((dx, i) => <line key={i} x1={540 + dx} y1={330 + (i % 2) * 40} x2={540 + dx} y2={520 + (i % 2) * 40} stroke="#FFFFFF" strokeWidth={12} strokeLinecap="round" opacity={0.8} />)}
         {/* el personaje enorme, de cabeza hacia el peligro */}
-        <g transform="rotate(-18 540 900)">
+        <g transform={p.parte === 3 ? "translate(0 -80)" : `rotate(${lado * -18} 540 900)`}>
           {p.bicho ? <Criatura t={t + 2} x={540} y={1070} s={0.5} bicho={p.bicho} {...pose} /> : <Tono t={t + 2} x={540} y={1070} s={0.5} aspecto={A} {...pose} />}
         </g>
+        {/* en la parte 3, la salida arriba: luz del día */}
+        {p.parte === 3 && <g><circle cx={540} cy={560} r={260} fill="url(#rayos)" /><rect x={420} y={500} width={240} height={110} rx={20} fill="#9ED8FF" stroke={INK} strokeWidth={9} /><path d={`M 420 580 Q 540 550 660 580 L 660 610 L 420 610 Z`} fill="#6CC35A" /></g>}
         {/* gotas de sudor que salen volando */}
         {[[300, 560], [790, 600], [250, 720]].map(([x, y], i) => <path key={i} d={`M ${x} ${y} q 18 30 0 44 q -18 -14 0 -44 z`} fill="#9EE6FF" stroke={INK} strokeWidth={5} />)}
       </svg>
