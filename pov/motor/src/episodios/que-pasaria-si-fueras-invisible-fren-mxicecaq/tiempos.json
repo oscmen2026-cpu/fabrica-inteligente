@@ -1,0 +1,1315 @@
+{
+ "fps": 30,
+ "total": 37870,
+ "escenas": [
+  {
+   "id": "s01",
+   "s": 0,
+   "e": 37.533,
+   "a": 0.3,
+   "audio": "ep/que-pasaria-si-fueras-invisible-fren-mxicecaq/voz/s01.wav"
+  },
+  {
+   "id": "s02",
+   "s": 37.533,
+   "e": 74.167,
+   "a": 37.833,
+   "audio": "ep/que-pasaria-si-fueras-invisible-fren-mxicecaq/voz/s02.wav"
+  },
+  {
+   "id": "s03",
+   "s": 74.167,
+   "e": 114,
+   "a": 74.467,
+   "audio": "ep/que-pasaria-si-fueras-invisible-fren-mxicecaq/voz/s03.wav"
+  },
+  {
+   "id": "s04",
+   "s": 114,
+   "e": 147.133,
+   "a": 114.3,
+   "audio": "ep/que-pasaria-si-fueras-invisible-fren-mxicecaq/voz/s04.wav"
+  },
+  {
+   "id": "s05",
+   "s": 147.133,
+   "e": 181.567,
+   "a": 147.433,
+   "audio": "ep/que-pasaria-si-fueras-invisible-fren-mxicecaq/voz/s05.wav"
+  },
+  {
+   "id": "s06",
+   "s": 181.567,
+   "e": 222.367,
+   "a": 181.867,
+   "audio": "ep/que-pasaria-si-fueras-invisible-fren-mxicecaq/voz/s06.wav"
+  },
+  {
+   "id": "s07",
+   "s": 222.367,
+   "e": 271.867,
+   "a": 222.667,
+   "audio": "ep/que-pasaria-si-fueras-invisible-fren-mxicecaq/voz/s07.wav"
+  },
+  {
+   "id": "s08",
+   "s": 271.867,
+   "e": 310.667,
+   "a": 272.167,
+   "audio": "ep/que-pasaria-si-fueras-invisible-fren-mxicecaq/voz/s08.wav"
+  },
+  {
+   "id": "s09",
+   "s": 310.667,
+   "e": 357.667,
+   "a": 310.967,
+   "audio": "ep/que-pasaria-si-fueras-invisible-fren-mxicecaq/voz/s09.wav"
+  },
+  {
+   "id": "s10",
+   "s": 357.667,
+   "e": 390.633,
+   "a": 357.967,
+   "audio": "ep/que-pasaria-si-fueras-invisible-fren-mxicecaq/voz/s10.wav"
+  },
+  {
+   "id": "s11",
+   "s": 390.633,
+   "e": 419.467,
+   "a": 390.933,
+   "audio": "ep/que-pasaria-si-fueras-invisible-fren-mxicecaq/voz/s11.wav"
+  },
+  {
+   "id": "s12",
+   "s": 419.467,
+   "e": 447.9,
+   "a": 419.767,
+   "audio": "ep/que-pasaria-si-fueras-invisible-fren-mxicecaq/voz/s12.wav"
+  },
+  {
+   "id": "s13",
+   "s": 447.9,
+   "e": 483.767,
+   "a": 448.2,
+   "audio": "ep/que-pasaria-si-fueras-invisible-fren-mxicecaq/voz/s13.wav"
+  },
+  {
+   "id": "s14",
+   "s": 483.767,
+   "e": 517.567,
+   "a": 484.067,
+   "audio": "ep/que-pasaria-si-fueras-invisible-fren-mxicecaq/voz/s14.wav"
+  },
+  {
+   "id": "s15",
+   "s": 517.567,
+   "e": 545.533,
+   "a": 517.867,
+   "audio": "ep/que-pasaria-si-fueras-invisible-fren-mxicecaq/voz/s15.wav"
+  },
+  {
+   "id": "s16",
+   "s": 545.533,
+   "e": 575.533,
+   "a": 545.833,
+   "audio": "ep/que-pasaria-si-fueras-invisible-fren-mxicecaq/voz/s16.wav"
+  },
+  {
+   "id": "s17",
+   "s": 575.533,
+   "e": 604.2,
+   "a": 575.833,
+   "audio": "ep/que-pasaria-si-fueras-invisible-fren-mxicecaq/voz/s17.wav"
+  },
+  {
+   "id": "s18",
+   "s": 604.2,
+   "e": 633.933,
+   "a": 604.5,
+   "audio": "ep/que-pasaria-si-fueras-invisible-fren-mxicecaq/voz/s18.wav"
+  },
+  {
+   "id": "s19",
+   "s": 633.933,
+   "e": 664.3,
+   "a": 634.233,
+   "audio": "ep/que-pasaria-si-fueras-invisible-fren-mxicecaq/voz/s19.wav"
+  },
+  {
+   "id": "s20",
+   "s": 664.3,
+   "e": 698.267,
+   "a": 664.6,
+   "audio": "ep/que-pasaria-si-fueras-invisible-fren-mxicecaq/voz/s20.wav"
+  },
+  {
+   "id": "s21",
+   "s": 698.267,
+   "e": 737.2,
+   "a": 698.567,
+   "audio": "ep/que-pasaria-si-fueras-invisible-fren-mxicecaq/voz/s21.wav"
+  },
+  {
+   "id": "s22",
+   "s": 737.2,
+   "e": 772.3,
+   "a": 737.5,
+   "audio": "ep/que-pasaria-si-fueras-invisible-fren-mxicecaq/voz/s22.wav"
+  },
+  {
+   "id": "s23",
+   "s": 772.3,
+   "e": 807.533,
+   "a": 772.6,
+   "audio": "ep/que-pasaria-si-fueras-invisible-fren-mxicecaq/voz/s23.wav"
+  },
+  {
+   "id": "s24",
+   "s": 807.533,
+   "e": 836.167,
+   "a": 807.833,
+   "audio": "ep/que-pasaria-si-fueras-invisible-fren-mxicecaq/voz/s24.wav"
+  },
+  {
+   "id": "s25",
+   "s": 836.167,
+   "e": 867.9,
+   "a": 836.467,
+   "audio": "ep/que-pasaria-si-fueras-invisible-fren-mxicecaq/voz/s25.wav"
+  },
+  {
+   "id": "s26",
+   "s": 867.9,
+   "e": 900.133,
+   "a": 868.2,
+   "audio": "ep/que-pasaria-si-fueras-invisible-fren-mxicecaq/voz/s26.wav"
+  },
+  {
+   "id": "s27",
+   "s": 900.133,
+   "e": 930.167,
+   "a": 900.433,
+   "audio": "ep/que-pasaria-si-fueras-invisible-fren-mxicecaq/voz/s27.wav"
+  },
+  {
+   "id": "s28",
+   "s": 930.167,
+   "e": 966.633,
+   "a": 930.467,
+   "audio": "ep/que-pasaria-si-fueras-invisible-fren-mxicecaq/voz/s28.wav"
+  },
+  {
+   "id": "s29",
+   "s": 966.633,
+   "e": 1001.667,
+   "a": 966.933,
+   "audio": "ep/que-pasaria-si-fueras-invisible-fren-mxicecaq/voz/s29.wav"
+  },
+  {
+   "id": "s30",
+   "s": 1001.667,
+   "e": 1030.7,
+   "a": 1001.967,
+   "audio": "ep/que-pasaria-si-fueras-invisible-fren-mxicecaq/voz/s30.wav"
+  },
+  {
+   "id": "s31",
+   "s": 1030.7,
+   "e": 1067.933,
+   "a": 1031,
+   "audio": "ep/que-pasaria-si-fueras-invisible-fren-mxicecaq/voz/s31.wav"
+  },
+  {
+   "id": "s32",
+   "s": 1067.933,
+   "e": 1103.1,
+   "a": 1068.233,
+   "audio": "ep/que-pasaria-si-fueras-invisible-fren-mxicecaq/voz/s32.wav"
+  },
+  {
+   "id": "s33",
+   "s": 1103.1,
+   "e": 1143.767,
+   "a": 1103.4,
+   "audio": "ep/que-pasaria-si-fueras-invisible-fren-mxicecaq/voz/s33.wav"
+  },
+  {
+   "id": "s34",
+   "s": 1143.767,
+   "e": 1180.8,
+   "a": 1144.067,
+   "audio": "ep/que-pasaria-si-fueras-invisible-fren-mxicecaq/voz/s34.wav"
+  },
+  {
+   "id": "s35",
+   "s": 1180.8,
+   "e": 1219.1,
+   "a": 1181.1,
+   "audio": "ep/que-pasaria-si-fueras-invisible-fren-mxicecaq/voz/s35.wav"
+  },
+  {
+   "id": "s36",
+   "s": 1219.1,
+   "e": 1262.333,
+   "a": 1219.4,
+   "audio": "ep/que-pasaria-si-fueras-invisible-fren-mxicecaq/voz/s36.wav"
+  }
+ ],
+ "voz": {
+  "s01a": {
+   "s": 0.3,
+   "e": 4.018,
+   "quien": "nar"
+  },
+  "s01b": {
+   "s": 4.118,
+   "e": 9.388,
+   "quien": "nar"
+  },
+  "s01c": {
+   "s": 9.488,
+   "e": 14.101,
+   "quien": "emiliano"
+  },
+  "s01d": {
+   "s": 14.201,
+   "e": 20.962,
+   "quien": "nar"
+  },
+  "s01e": {
+   "s": 21.062,
+   "e": 22.991,
+   "quien": "tu"
+  },
+  "s01f": {
+   "s": 23.091,
+   "e": 29.374,
+   "quien": "nar"
+  },
+  "s01g": {
+   "s": 29.474,
+   "e": 34.863,
+   "quien": "nar"
+  },
+  "s01h": {
+   "s": 34.963,
+   "e": 36.832,
+   "quien": "nar"
+  },
+  "s02a": {
+   "s": 37.833,
+   "e": 43.928,
+   "quien": "nar"
+  },
+  "s02b": {
+   "s": 44.028,
+   "e": 50.177,
+   "quien": "nar"
+  },
+  "s02c": {
+   "s": 50.277,
+   "e": 54.837,
+   "quien": "rocio"
+  },
+  "s02d": {
+   "s": 54.937,
+   "e": 59.387,
+   "quien": "nar"
+  },
+  "s02e": {
+   "s": 59.487,
+   "e": 65.855,
+   "quien": "nar"
+  },
+  "s02f": {
+   "s": 65.955,
+   "e": 69.199,
+   "quien": "nar"
+  },
+  "s02g": {
+   "s": 69.299,
+   "e": 73.475,
+   "quien": "rocio"
+  },
+  "s03a": {
+   "s": 74.467,
+   "e": 82.519,
+   "quien": "nar"
+  },
+  "s03b": {
+   "s": 82.619,
+   "e": 88.1,
+   "quien": "gildardo"
+  },
+  "s03c": {
+   "s": 88.2,
+   "e": 94.622,
+   "quien": "nar"
+  },
+  "s03d": {
+   "s": 94.722,
+   "e": 100.014,
+   "quien": "ulises"
+  },
+  "s03e": {
+   "s": 100.114,
+   "e": 106.034,
+   "quien": "nar"
+  },
+  "s03f": {
+   "s": 106.134,
+   "e": 113.309,
+   "quien": "nar"
+  },
+  "s04a": {
+   "s": 114.3,
+   "e": 119.949,
+   "quien": "nar"
+  },
+  "s04b": {
+   "s": 120.049,
+   "e": 123.243,
+   "quien": "tu"
+  },
+  "s04c": {
+   "s": 123.343,
+   "e": 130.8,
+   "quien": "nar"
+  },
+  "s04d": {
+   "s": 130.9,
+   "e": 136.162,
+   "quien": "ulises"
+  },
+  "s04e": {
+   "s": 136.262,
+   "e": 142.815,
+   "quien": "nar"
+  },
+  "s04f": {
+   "s": 142.915,
+   "e": 146.432,
+   "quien": "nar"
+  },
+  "s05a": {
+   "s": 147.433,
+   "e": 153.932,
+   "quien": "nar"
+  },
+  "s05b": {
+   "s": 154.032,
+   "e": 158.791,
+   "quien": "iker"
+  },
+  "s05c": {
+   "s": 158.891,
+   "e": 164.249,
+   "quien": "nar"
+  },
+  "s05d": {
+   "s": 164.349,
+   "e": 168.028,
+   "quien": "iker"
+  },
+  "s05e": {
+   "s": 168.128,
+   "e": 176.486,
+   "quien": "nar"
+  },
+  "s05f": {
+   "s": 176.586,
+   "e": 180.865,
+   "quien": "nar"
+  },
+  "s06a": {
+   "s": 181.867,
+   "e": 191.56,
+   "quien": "nar"
+  },
+  "s06b": {
+   "s": 191.66,
+   "e": 198.567,
+   "quien": "trini"
+  },
+  "s06c": {
+   "s": 198.667,
+   "e": 204.698,
+   "quien": "nar"
+  },
+  "s06d": {
+   "s": 204.798,
+   "e": 209.237,
+   "quien": "tu"
+  },
+  "s06e": {
+   "s": 209.337,
+   "e": 216.403,
+   "quien": "nar"
+  },
+  "s06f": {
+   "s": 216.503,
+   "e": 221.658,
+   "quien": "nar"
+  },
+  "s07a": {
+   "s": 222.667,
+   "e": 230.217,
+   "quien": "nar"
+  },
+  "s07b": {
+   "s": 230.317,
+   "e": 236.353,
+   "quien": "emiliano"
+  },
+  "s07c": {
+   "s": 236.453,
+   "e": 242.011,
+   "quien": "nar"
+  },
+  "s07d": {
+   "s": 242.111,
+   "e": 250.299,
+   "quien": "nar"
+  },
+  "s07e": {
+   "s": 250.399,
+   "e": 256.515,
+   "quien": "emiliano"
+  },
+  "s07f": {
+   "s": 256.615,
+   "e": 264.563,
+   "quien": "nar"
+  },
+  "s07g": {
+   "s": 264.663,
+   "e": 271.178,
+   "quien": "nar"
+  },
+  "s08a": {
+   "s": 272.167,
+   "e": 280.552,
+   "quien": "nar"
+  },
+  "s08b": {
+   "s": 280.652,
+   "e": 285.16,
+   "quien": "emiliano"
+  },
+  "s08c": {
+   "s": 285.26,
+   "e": 292.768,
+   "quien": "nar"
+  },
+  "s08d": {
+   "s": 292.868,
+   "e": 298.766,
+   "quien": "nar"
+  },
+  "s08e": {
+   "s": 298.866,
+   "e": 302.716,
+   "quien": "rocio"
+  },
+  "s08f": {
+   "s": 302.816,
+   "e": 309.958,
+   "quien": "nar"
+  },
+  "s09a": {
+   "s": 310.967,
+   "e": 319.04,
+   "quien": "nar"
+  },
+  "s09b": {
+   "s": 319.14,
+   "e": 328.309,
+   "quien": "nar"
+  },
+  "s09c": {
+   "s": 328.409,
+   "e": 336.988,
+   "quien": "nar"
+  },
+  "s09d": {
+   "s": 337.088,
+   "e": 343.476,
+   "quien": "nar"
+  },
+  "s09e": {
+   "s": 343.576,
+   "e": 351.228,
+   "quien": "nar"
+  },
+  "s09f": {
+   "s": 351.328,
+   "e": 356.958,
+   "quien": "nar"
+  },
+  "s10a": {
+   "s": 357.967,
+   "e": 363.279,
+   "quien": "nar"
+  },
+  "s10b": {
+   "s": 363.379,
+   "e": 368.327,
+   "quien": "iker"
+  },
+  "s10c": {
+   "s": 368.427,
+   "e": 373.193,
+   "quien": "emiliano"
+  },
+  "s10d": {
+   "s": 373.293,
+   "e": 379.275,
+   "quien": "nar"
+  },
+  "s10e": {
+   "s": 379.375,
+   "e": 382.376,
+   "quien": "iker"
+  },
+  "s10f": {
+   "s": 382.476,
+   "e": 389.918,
+   "quien": "nar"
+  },
+  "s11a": {
+   "s": 390.933,
+   "e": 396.729,
+   "quien": "nar"
+  },
+  "s11b": {
+   "s": 396.829,
+   "e": 402.506,
+   "quien": "nar"
+  },
+  "s11c": {
+   "s": 402.606,
+   "e": 407.032,
+   "quien": "ulises"
+  },
+  "s11d": {
+   "s": 407.132,
+   "e": 413.226,
+   "quien": "nar"
+  },
+  "s11e": {
+   "s": 413.326,
+   "e": 416.025,
+   "quien": "nar"
+  },
+  "s11f": {
+   "s": 416.125,
+   "e": 418.764,
+   "quien": "nar"
+  },
+  "s12a": {
+   "s": 419.767,
+   "e": 425.685,
+   "quien": "nar"
+  },
+  "s12b": {
+   "s": 425.785,
+   "e": 428.59,
+   "quien": "tu"
+  },
+  "s12c": {
+   "s": 428.69,
+   "e": 433.225,
+   "quien": "emiliano"
+  },
+  "s12d": {
+   "s": 433.325,
+   "e": 441.595,
+   "quien": "nar"
+  },
+  "s12e": {
+   "s": 441.695,
+   "e": 447.198,
+   "quien": "nar"
+  },
+  "s13a": {
+   "s": 448.2,
+   "e": 453.872,
+   "quien": "nar"
+  },
+  "s13b": {
+   "s": 453.972,
+   "e": 458.884,
+   "quien": "emiliano"
+  },
+  "s13c": {
+   "s": 458.984,
+   "e": 466.686,
+   "quien": "nar"
+  },
+  "s13d": {
+   "s": 466.786,
+   "e": 468.843,
+   "quien": "tu"
+  },
+  "s13e": {
+   "s": 468.943,
+   "e": 475.757,
+   "quien": "nar"
+  },
+  "s13f": {
+   "s": 475.857,
+   "e": 483.052,
+   "quien": "nar"
+  },
+  "s14a": {
+   "s": 484.067,
+   "e": 490.447,
+   "quien": "nar"
+  },
+  "s14b": {
+   "s": 490.547,
+   "e": 494.889,
+   "quien": "iker"
+  },
+  "s14c": {
+   "s": 494.989,
+   "e": 496.636,
+   "quien": "emiliano"
+  },
+  "s14d": {
+   "s": 496.736,
+   "e": 503.408,
+   "quien": "nar"
+  },
+  "s14e": {
+   "s": 503.508,
+   "e": 508.505,
+   "quien": "nar"
+  },
+  "s14f": {
+   "s": 508.605,
+   "e": 514.33,
+   "quien": "nar"
+  },
+  "s14g": {
+   "s": 514.43,
+   "e": 516.879,
+   "quien": "nar"
+  },
+  "s15a": {
+   "s": 517.867,
+   "e": 525.422,
+   "quien": "nar"
+  },
+  "s15b": {
+   "s": 525.522,
+   "e": 529.715,
+   "quien": "nar"
+  },
+  "s15c": {
+   "s": 529.815,
+   "e": 533.956,
+   "quien": "nar"
+  },
+  "s15d": {
+   "s": 534.056,
+   "e": 539.388,
+   "quien": "rocio"
+  },
+  "s15e": {
+   "s": 539.488,
+   "e": 544.819,
+   "quien": "nar"
+  },
+  "s16a": {
+   "s": 545.833,
+   "e": 552.066,
+   "quien": "nar"
+  },
+  "s16b": {
+   "s": 552.166,
+   "e": 556.04,
+   "quien": "trini"
+  },
+  "s16c": {
+   "s": 556.14,
+   "e": 560.756,
+   "quien": "nar"
+  },
+  "s16d": {
+   "s": 560.856,
+   "e": 567.021,
+   "quien": "trini"
+  },
+  "s16e": {
+   "s": 567.121,
+   "e": 572.545,
+   "quien": "nar"
+  },
+  "s16f": {
+   "s": 572.645,
+   "e": 574.835,
+   "quien": "nar"
+  },
+  "s17a": {
+   "s": 575.833,
+   "e": 580.372,
+   "quien": "nar"
+  },
+  "s17b": {
+   "s": 580.472,
+   "e": 582.085,
+   "quien": "emiliano"
+  },
+  "s17c": {
+   "s": 582.185,
+   "e": 587.937,
+   "quien": "nar"
+  },
+  "s17d": {
+   "s": 588.037,
+   "e": 593.004,
+   "quien": "maricela"
+  },
+  "s17e": {
+   "s": 593.104,
+   "e": 597.215,
+   "quien": "tu"
+  },
+  "s17f": {
+   "s": 597.315,
+   "e": 603.495,
+   "quien": "nar"
+  },
+  "s18a": {
+   "s": 604.5,
+   "e": 609.683,
+   "quien": "nar"
+  },
+  "s18b": {
+   "s": 609.783,
+   "e": 614.48,
+   "quien": "iker"
+  },
+  "s18c": {
+   "s": 614.58,
+   "e": 619.58,
+   "quien": "nar"
+  },
+  "s18d": {
+   "s": 619.68,
+   "e": 625.591,
+   "quien": "maricela"
+  },
+  "s18e": {
+   "s": 625.691,
+   "e": 630.692,
+   "quien": "nar"
+  },
+  "s18f": {
+   "s": 630.792,
+   "e": 633.242,
+   "quien": "nar"
+  },
+  "s19a": {
+   "s": 634.233,
+   "e": 639.597,
+   "quien": "nar"
+  },
+  "s19b": {
+   "s": 639.697,
+   "e": 644.328,
+   "quien": "emiliano"
+  },
+  "s19c": {
+   "s": 644.428,
+   "e": 650.125,
+   "quien": "nar"
+  },
+  "s19d": {
+   "s": 650.225,
+   "e": 653.923,
+   "quien": "maricela"
+  },
+  "s19e": {
+   "s": 654.023,
+   "e": 663.584,
+   "quien": "nar"
+  },
+  "s20a": {
+   "s": 664.6,
+   "e": 671.531,
+   "quien": "nar"
+  },
+  "s20b": {
+   "s": 671.631,
+   "e": 677.524,
+   "quien": "emiliano"
+  },
+  "s20c": {
+   "s": 677.624,
+   "e": 681.28,
+   "quien": "nar"
+  },
+  "s20d": {
+   "s": 681.38,
+   "e": 689.67,
+   "quien": "nar"
+  },
+  "s20e": {
+   "s": 689.77,
+   "e": 693.904,
+   "quien": "ulises"
+  },
+  "s20f": {
+   "s": 694.004,
+   "e": 697.58,
+   "quien": "nar"
+  },
+  "s21a": {
+   "s": 698.567,
+   "e": 707.855,
+   "quien": "nar"
+  },
+  "s21b": {
+   "s": 707.955,
+   "e": 715.505,
+   "quien": "nar"
+  },
+  "s21c": {
+   "s": 715.605,
+   "e": 721.833,
+   "quien": "nar"
+  },
+  "s21d": {
+   "s": 721.933,
+   "e": 728.857,
+   "quien": "maricela"
+  },
+  "s21e": {
+   "s": 728.957,
+   "e": 736.507,
+   "quien": "nar"
+  },
+  "s22a": {
+   "s": 737.5,
+   "e": 744.545,
+   "quien": "nar"
+  },
+  "s22b": {
+   "s": 744.645,
+   "e": 748.318,
+   "quien": "emiliano"
+  },
+  "s22c": {
+   "s": 748.418,
+   "e": 755.383,
+   "quien": "nar"
+  },
+  "s22d": {
+   "s": 755.483,
+   "e": 761.324,
+   "quien": "iker"
+  },
+  "s22e": {
+   "s": 761.424,
+   "e": 767.987,
+   "quien": "nar"
+  },
+  "s22f": {
+   "s": 768.087,
+   "e": 771.6,
+   "quien": "nar"
+  },
+  "s23a": {
+   "s": 772.6,
+   "e": 780.449,
+   "quien": "nar"
+  },
+  "s23b": {
+   "s": 780.549,
+   "e": 785.188,
+   "quien": "iker"
+  },
+  "s23c": {
+   "s": 785.288,
+   "e": 793.214,
+   "quien": "iker"
+  },
+  "s23d": {
+   "s": 793.314,
+   "e": 798.106,
+   "quien": "nar"
+  },
+  "s23e": {
+   "s": 798.206,
+   "e": 806.82,
+   "quien": "nar"
+  },
+  "s24a": {
+   "s": 807.833,
+   "e": 810.957,
+   "quien": "nar"
+  },
+  "s24b": {
+   "s": 811.057,
+   "e": 815.541,
+   "quien": "nar"
+  },
+  "s24c": {
+   "s": 815.641,
+   "e": 820.483,
+   "quien": "nar"
+  },
+  "s24d": {
+   "s": 820.583,
+   "e": 824.996,
+   "quien": "nar"
+  },
+  "s24e": {
+   "s": 825.096,
+   "e": 829.15,
+   "quien": "nar"
+  },
+  "s24f": {
+   "s": 829.25,
+   "e": 835.453,
+   "quien": "nar"
+  },
+  "s25a": {
+   "s": 836.467,
+   "e": 842.933,
+   "quien": "nar"
+  },
+  "s25b": {
+   "s": 843.033,
+   "e": 849.499,
+   "quien": "rocio"
+  },
+  "s25c": {
+   "s": 849.599,
+   "e": 855.845,
+   "quien": "nar"
+  },
+  "s25d": {
+   "s": 855.945,
+   "e": 861.083,
+   "quien": "rocio"
+  },
+  "s25e": {
+   "s": 861.183,
+   "e": 867.207,
+   "quien": "nar"
+  },
+  "s26a": {
+   "s": 868.2,
+   "e": 877.482,
+   "quien": "nar"
+  },
+  "s26b": {
+   "s": 877.582,
+   "e": 885.171,
+   "quien": "nar"
+  },
+  "s26c": {
+   "s": 885.271,
+   "e": 890.038,
+   "quien": "nar"
+  },
+  "s26d": {
+   "s": 890.138,
+   "e": 894.341,
+   "quien": "nar"
+  },
+  "s26e": {
+   "s": 894.441,
+   "e": 899.42,
+   "quien": "nar"
+  },
+  "s27a": {
+   "s": 900.433,
+   "e": 905.87,
+   "quien": "nar"
+  },
+  "s27b": {
+   "s": 905.97,
+   "e": 910.997,
+   "quien": "tu"
+  },
+  "s27c": {
+   "s": 911.097,
+   "e": 917.012,
+   "quien": "emiliano"
+  },
+  "s27d": {
+   "s": 917.112,
+   "e": 922.823,
+   "quien": "nar"
+  },
+  "s27e": {
+   "s": 922.923,
+   "e": 929.453,
+   "quien": "nar"
+  },
+  "s28a": {
+   "s": 930.467,
+   "e": 937.431,
+   "quien": "nar"
+  },
+  "s28b": {
+   "s": 937.531,
+   "e": 945.289,
+   "quien": "nar"
+  },
+  "s28c": {
+   "s": 945.389,
+   "e": 953.703,
+   "quien": "nar"
+  },
+  "s28d": {
+   "s": 953.803,
+   "e": 957.989,
+   "quien": "tu"
+  },
+  "s28e": {
+   "s": 958.089,
+   "e": 965.927,
+   "quien": "nar"
+  },
+  "s29a": {
+   "s": 966.933,
+   "e": 971.388,
+   "quien": "maricela"
+  },
+  "s29b": {
+   "s": 971.488,
+   "e": 977.958,
+   "quien": "tu"
+  },
+  "s29c": {
+   "s": 978.058,
+   "e": 984.379,
+   "quien": "nar"
+  },
+  "s29d": {
+   "s": 984.479,
+   "e": 991.098,
+   "quien": "nar"
+  },
+  "s29e": {
+   "s": 991.198,
+   "e": 994.309,
+   "quien": "iker"
+  },
+  "s29f": {
+   "s": 994.409,
+   "e": 1000.953,
+   "quien": "maricela"
+  },
+  "s30a": {
+   "s": 1001.967,
+   "e": 1007.475,
+   "quien": "nar"
+  },
+  "s30b": {
+   "s": 1007.575,
+   "e": 1012.382,
+   "quien": "nar"
+  },
+  "s30c": {
+   "s": 1012.482,
+   "e": 1017.368,
+   "quien": "emiliano"
+  },
+  "s30d": {
+   "s": 1017.468,
+   "e": 1025.936,
+   "quien": "nar"
+  },
+  "s30e": {
+   "s": 1026.036,
+   "e": 1029.987,
+   "quien": "nar"
+  },
+  "s31a": {
+   "s": 1031,
+   "e": 1038.955,
+   "quien": "ulises"
+  },
+  "s31b": {
+   "s": 1039.055,
+   "e": 1042.909,
+   "quien": "nar"
+  },
+  "s31c": {
+   "s": 1043.009,
+   "e": 1051.11,
+   "quien": "nar"
+  },
+  "s31d": {
+   "s": 1051.21,
+   "e": 1059.751,
+   "quien": "nar"
+  },
+  "s31e": {
+   "s": 1059.851,
+   "e": 1062.973,
+   "quien": "ulises"
+  },
+  "s31f": {
+   "s": 1063.073,
+   "e": 1067.22,
+   "quien": "nar"
+  },
+  "s32a": {
+   "s": 1068.233,
+   "e": 1075.1,
+   "quien": "nar"
+  },
+  "s32b": {
+   "s": 1075.2,
+   "e": 1080.563,
+   "quien": "trini"
+  },
+  "s32c": {
+   "s": 1080.663,
+   "e": 1086.738,
+   "quien": "tu"
+  },
+  "s32d": {
+   "s": 1086.838,
+   "e": 1093.151,
+   "quien": "nar"
+  },
+  "s32e": {
+   "s": 1093.251,
+   "e": 1099.247,
+   "quien": "nar"
+  },
+  "s32f": {
+   "s": 1099.347,
+   "e": 1102.413,
+   "quien": "trini"
+  },
+  "s33a": {
+   "s": 1103.4,
+   "e": 1115.111,
+   "quien": "nar"
+  },
+  "s33b": {
+   "s": 1115.211,
+   "e": 1120.52,
+   "quien": "gildardo"
+  },
+  "s33c": {
+   "s": 1120.62,
+   "e": 1125.299,
+   "quien": "ulises"
+  },
+  "s33d": {
+   "s": 1125.399,
+   "e": 1130.618,
+   "quien": "emiliano"
+  },
+  "s33e": {
+   "s": 1130.718,
+   "e": 1135.937,
+   "quien": "nar"
+  },
+  "s33f": {
+   "s": 1136.037,
+   "e": 1143.06,
+   "quien": "nar"
+  },
+  "s34a": {
+   "s": 1144.067,
+   "e": 1152.295,
+   "quien": "nar"
+  },
+  "s34b": {
+   "s": 1152.395,
+   "e": 1157.002,
+   "quien": "nar"
+  },
+  "s34c": {
+   "s": 1157.102,
+   "e": 1165.15,
+   "quien": "tu"
+  },
+  "s34d": {
+   "s": 1165.25,
+   "e": 1173.026,
+   "quien": "nar"
+  },
+  "s34e": {
+   "s": 1173.126,
+   "e": 1180.087,
+   "quien": "nar"
+  },
+  "s35a": {
+   "s": 1181.1,
+   "e": 1189.151,
+   "quien": "nar"
+  },
+  "s35b": {
+   "s": 1189.251,
+   "e": 1196.743,
+   "quien": "emiliano"
+  },
+  "s35c": {
+   "s": 1196.843,
+   "e": 1204.815,
+   "quien": "nar"
+  },
+  "s35d": {
+   "s": 1204.915,
+   "e": 1210.488,
+   "quien": "nar"
+  },
+  "s35e": {
+   "s": 1210.588,
+   "e": 1213.685,
+   "quien": "gildardo"
+  },
+  "s35f": {
+   "s": 1213.785,
+   "e": 1218.4,
+   "quien": "ulises"
+  },
+  "s36a": {
+   "s": 1219.4,
+   "e": 1226.654,
+   "quien": "nar"
+  },
+  "s36b": {
+   "s": 1226.754,
+   "e": 1230.152,
+   "quien": "tu"
+  },
+  "s36c": {
+   "s": 1230.252,
+   "e": 1233.865,
+   "quien": "emiliano"
+  },
+  "s36d": {
+   "s": 1233.965,
+   "e": 1241.362,
+   "quien": "nar"
+  },
+  "s36e": {
+   "s": 1241.462,
+   "e": 1245.646,
+   "quien": "nar"
+  },
+  "s36f": {
+   "s": 1245.746,
+   "e": 1253.214,
+   "quien": "nar"
+  },
+  "s36g": {
+   "s": 1253.314,
+   "e": 1259.14,
+   "quien": "nar"
+  }
+ }
+}

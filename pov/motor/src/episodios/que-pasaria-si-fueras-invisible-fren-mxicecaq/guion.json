@@ -1,0 +1,1446 @@
+{
+ "titulo": "¿Qué pasaría si fueras invisible frente a tu crush… pero solo cuando dice la verdad?",
+ "premisa": "Valeria, 17, prepa en Guadalajara, se vuelve invisible cada vez que su crush Emiliano dice algo cien por ciento cierto cerca de ella… y él guarda un secreto idéntico.",
+ "duracion": 900,
+ "personajes": [
+  {
+   "id": "tu",
+   "nombre": "Valeria",
+   "sexo": "f",
+   "look": "17 años, morena clara, pelo negro largo en cola de caballo con liga roja, sudadera rosa, pantalón de mezclilla, tenis blancos gastados, mochila rosa con estampado de fresas"
+  },
+  {
+   "id": "emiliano",
+   "nombre": "Emiliano",
+   "sexo": "m",
+   "look": "17 años, moreno, pelo negro chino despeinado, sudadera verde menta, audífonos blancos al cuello, jeans, cuaderno de dibujo bajo el brazo"
+  },
+  {
+   "id": "rocio",
+   "nombre": "Rocío (mamá)",
+   "sexo": "f",
+   "look": "42 años, morena, pelo negro en chongo, delantal amarillo con flores sobre blusa morada, aretes de aro dorados"
+  },
+  {
+   "id": "trini",
+   "nombre": "Abuela Trini",
+   "sexo": "f",
+   "look": "70 años, pelo blanco corto y rizado, lentes de armazón café, rebozo azul cielo, vestido rosa de flores"
+  },
+  {
+   "id": "iker",
+   "nombre": "Iker",
+   "sexo": "m",
+   "look": "18 años, güero, copete alto con mucho gel, playera roja ajustada, tenis blancos, celular siempre en la mano grabando"
+  },
+  {
+   "id": "ulises",
+   "nombre": "Ulises",
+   "sexo": "m",
+   "look": "17 años, gordito, pelo rapado, lentes redondos, playera naranja con un dinosaurio, gorra azul al revés"
+  },
+  {
+   "id": "gildardo",
+   "nombre": "Gildardo (chofer)",
+   "sexo": "m",
+   "look": "55 años, bigote grueso canoso, camisa azul cielo de manga corta, panza, pañuelo amarillo para secarse las lágrimas"
+  },
+  {
+   "id": "maricela",
+   "nombre": "Prefecta Maricela",
+   "sexo": "f",
+   "look": "48 años, pelo corto rojizo, lentes con cadenita, chaleco morado, silbato plateado al cuello"
+  }
+ ],
+ "ganchos": [
+  "¿Alguna vez has querido saber qué piensa tu crush de ti? Tú lo supiste a las 7:42 de la mañana, en el camión, desaparecida.",
+  "Hay una señora con bolsas del mandado sentada encima de ti en el camión. No te ve. Porque tu crush acaba de decir la verdad.",
+  "Cuatro mil doscientos pesos, un sobre amarillo y un muchacho que no sabe mentir. Así fue como desapareciste frente a toda tu escuela."
+ ],
+ "escenas": [
+  {
+   "id": "s01",
+   "titulo": "Desaparecida en el camión",
+   "set": "Camión 629 por dentro",
+   "imagen": "Valeria agarrada del tubo se borra de golpe mientras Emiliano habla en el asiento de atrás; una señora con bolsas del mandado se sienta encima de su lugar vacío.",
+   "lineas": [
+    {
+     "id": "s01a",
+     "quien": "nar",
+     "txt": "¿Alguna vez has querido saber qué piensa tu crush de ti?"
+    },
+    {
+     "id": "s01b",
+     "quien": "nar",
+     "txt": "Tú lo supiste a las 7:42 de la mañana, en el camión, desaparecida.",
+     "tts": "Tú lo supiste a las siete cuarenta y dos de la mañana, en el camión, desaparecida."
+    },
+    {
+     "id": "s01c",
+     "quien": "emiliano",
+     "txt": "La de la mochila de fresas es la única que se ríe de mis chistes malos."
+    },
+    {
+     "id": "s01d",
+     "quien": "nar",
+     "txt": "Y tú, agarrada del tubo, desapareces. Completita. Una señora con bolsas del mandado se sienta encima de ti."
+    },
+    {
+     "id": "s01e",
+     "quien": "tu",
+     "txt": "¡Señora, aquí hay alguien!"
+    },
+    {
+     "id": "s01f",
+     "quien": "nar",
+     "txt": "Y antes de que acabe el mes, vas a desaparecer frente a toda la escuela… y él va a decir tu nombre."
+    },
+    {
+     "id": "s01g",
+     "quien": "nar",
+     "txt": "¿Qué pasaría si fueras invisible frente a tu crush… pero solo cuando dice la verdad?"
+    },
+    {
+     "id": "s01h",
+     "quien": "nar",
+     "txt": "Vamos a regresar un poco."
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "titulo": "Tamales a las cinco y media",
+   "set": "Puesto de tamales",
+   "imagen": "Valeria y su mamá Rocío acomodan tamales en una olla humeante sobre un carrito azul con sombrilla rota; Rocío esconde una libreta debajo del mantel.",
+   "lineas": [
+    {
+     "id": "s02a",
+     "quien": "nar",
+     "txt": "Te llamas Valeria. Tienes 17 años y hueles a tamal de rajas desde las cinco y media de la mañana.",
+     "tts": "Te llamas Valeria. Tienes diecisiete años y hueles a tamal de rajas desde las cinco y media de la mañana."
+    },
+    {
+     "id": "s02b",
+     "quien": "nar",
+     "txt": "Tu mamá, Rocío, vende tamales en la esquina de tu colonia, en Guadalajara. Tú le ayudas antes de la prepa."
+    },
+    {
+     "id": "s02c",
+     "quien": "rocio",
+     "txt": "Mija, los de dulce van del lado de la olla que no se quema. Ese no, ¡el otro!"
+    },
+    {
+     "id": "s02d",
+     "quien": "nar",
+     "txt": "La olla tiene un lado que se quema. Siempre. Nadie en la familia sabe cuál."
+    },
+    {
+     "id": "s02e",
+     "quien": "nar",
+     "txt": "Y debajo del mantel hay una libreta escondida: tu mamá le debe a la señora Begoña $4,200.",
+     "tts": "Y debajo del mantel hay una libreta escondida: tu mamá le debe a la señora Begoña cuatro mil doscientos pesos."
+    },
+    {
+     "id": "s02f",
+     "quien": "nar",
+     "txt": "Cuatro mil doscientos pesos. Acuérdate de ese número."
+    },
+    {
+     "id": "s02g",
+     "quien": "rocio",
+     "txt": "Ándale, que se te va el camión. Y llévate uno de verde para el camino."
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "titulo": "El camión que se apaga",
+   "set": "Camión 629 por dentro",
+   "imagen": "El chofer Gildardo se seca las lágrimas con un pañuelo amarillo en el semáforo; Ulises ocupa el asiento que supuestamente guardaba y Emiliano dibuja atrás.",
+   "lineas": [
+    {
+     "id": "s03a",
+     "quien": "nar",
+     "txt": "A las 7:30 subes al camión 629. El chofer se llama Gildardo y llora en cada semáforo en rojo.",
+     "tts": "A las siete y media subes al camión seiscientos veintinueve. El chofer se llama Gildardo y llora en cada semáforo en rojo."
+    },
+    {
+     "id": "s03b",
+     "quien": "gildardo",
+     "txt": "No me hagan caso, es que esta canción me recuerda a mi exnovia del 2009.",
+     "tts": "No me hagan caso, es que esta canción me recuerda a mi exnovia del dos mil nueve."
+    },
+    {
+     "id": "s03c",
+     "quien": "nar",
+     "txt": "Y el camión se apaga en cada tope. En cada uno. Los pasajeros ya ni se quejan, nomás se agarran."
+    },
+    {
+     "id": "s03d",
+     "quien": "ulises",
+     "txt": "Vale, te guardé lugar. Bueno, me senté en él. Pero con intención de guardarlo."
+    },
+    {
+     "id": "s03e",
+     "quien": "nar",
+     "txt": "Ulises es tu mejor amigo. Inútil en todo, menos en decir «yo sabía» cuando ya pasó todo."
+    },
+    {
+     "id": "s03f",
+     "quien": "nar",
+     "txt": "Y en el asiento de atrás va él. Emiliano. Sudadera verde, audífonos, un dibujo a medio hacer en su cuaderno."
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "titulo": "El muchacho que se esfuma",
+   "set": "Camión 629 por dentro",
+   "imagen": "Valeria se voltea nerviosa hacia el asiento de atrás y lo encuentra vacío, con el cuaderno de Emiliano abierto; Ulises se asoma debajo del asiento.",
+   "lineas": [
+    {
+     "id": "s04a",
+     "quien": "nar",
+     "txt": "Llevas un año entero queriendo hablarle. Hoy, por fin, juntas valor y te volteas."
+    },
+    {
+     "id": "s04b",
+     "quien": "tu",
+     "txt": "Oye… está bien bonito tu dibujo. De verdad."
+    },
+    {
+     "id": "s04c",
+     "quien": "nar",
+     "txt": "Y cuando terminas de voltearte, el asiento está vacío. Solo queda el cuaderno, abierto en un perro con casco."
+    },
+    {
+     "id": "s04d",
+     "quien": "ulises",
+     "txt": "Se bajó, ¿no? O se fue al fondo. O se lo tragó el camión, que también pasa."
+    },
+    {
+     "id": "s04e",
+     "quien": "nar",
+     "txt": "Siempre es igual. Cada vez que le dices algo sincero, Emiliano se esfuma. Tú crees que te huye."
+    },
+    {
+     "id": "s04f",
+     "quien": "nar",
+     "txt": "Guarda esto en la memoria. Vas a volver a verlo."
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "titulo": "La Tamalita",
+   "set": "Salón de la prepa",
+   "imagen": "Iker, con el copete lleno de gel, graba a Valeria con su celular mientras medio salón se ríe; ella se sienta abrazando su mochila de fresas.",
+   "lineas": [
+    {
+     "id": "s05a",
+     "quien": "nar",
+     "txt": "En la prepa te espera Iker. Tenis blancos, copete con medio bote de gel y el celular siempre grabando."
+    },
+    {
+     "id": "s05b",
+     "quien": "iker",
+     "txt": "¡Ahí viene la Tamalita! ¿Hoy huele a rajas o a verde? Apuesten, apuesten."
+    },
+    {
+     "id": "s05c",
+     "quien": "nar",
+     "txt": "Medio salón se ríe. Tú sonríes como si no doliera, que es lo más cansado del mundo."
+    },
+    {
+     "id": "s05d",
+     "quien": "iker",
+     "txt": "Uy, te pusiste rojita, Tamalita. ¿Se te subió el chile?"
+    },
+    {
+     "id": "s05e",
+     "quien": "nar",
+     "txt": "Y esto es real: en 1872, Charles Darwin escribió que ponerse rojo es la más humana de todas las expresiones.",
+     "tts": "Y esto es real: en mil ochocientos setenta y dos, Charles Darwin escribió que ponerse rojo es la más humana de todas las expresiones."
+    },
+    {
+     "id": "s05f",
+     "quien": "nar",
+     "txt": "Ningún otro animal se sonroja. Solo nosotros. Qué suerte la tuya."
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "titulo": "Un peso en la fuente",
+   "set": "Jardín con fuente",
+   "imagen": "La abuela Trini avienta migajas a las palomas; Valeria cierra los ojos y lanza una moneda a la fuente mientras una paloma la sigue con la mirada.",
+   "lineas": [
+    {
+     "id": "s06a",
+     "quien": "nar",
+     "txt": "Esa tarde acompañas a tu abuela Trini al jardín. Ella les avienta migajas a las palomas como si les debiera dinero."
+    },
+    {
+     "id": "s06b",
+     "quien": "trini",
+     "txt": "Avienta una moneda a la fuente, mija. Pídele algo. Gratis no es, cuesta un peso."
+    },
+    {
+     "id": "s06c",
+     "quien": "nar",
+     "txt": "Sacas un peso de la sudadera, cierras los ojos y piensas en Emiliano."
+    },
+    {
+     "id": "s06d",
+     "quien": "tu",
+     "txt": "Quiero saber qué piensa de mí… sin que él me vea."
+    },
+    {
+     "id": "s06e",
+     "quien": "nar",
+     "txt": "La moneda cae. Una paloma se la queda viendo con cara de sospecha. Y no pasa nada."
+    },
+    {
+     "id": "s06f",
+     "quien": "nar",
+     "txt": "Apunta esa moneda. Porque a la mañana siguiente pasa todo."
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "titulo": "Las 7:42",
+   "set": "Camión 629 por dentro",
+   "imagen": "Las manos de Valeria en el tubo se vuelven transparentes; sobre la cabeza de Emiliano flota una barrita que marca Verdad 100% y luego baja a 3%.",
+   "lineas": [
+    {
+     "id": "s07a",
+     "quien": "nar",
+     "txt": "Siete cuarenta y dos. Camión 629. Emiliano va platicando con Ulises.",
+     "tts": "Siete cuarenta y dos. Camión seiscientos veintinueve. Emiliano va platicando con Ulises."
+    },
+    {
+     "id": "s07b",
+     "quien": "emiliano",
+     "txt": "Traigo un sueño horrible. Me dormí a las tres por terminar un dibujo."
+    },
+    {
+     "id": "s07c",
+     "quien": "nar",
+     "txt": "Y tú desapareces. Ves tus manos en el tubo… y no ves tus manos."
+    },
+    {
+     "id": "s07d",
+     "quien": "nar",
+     "txt": "Sobre la cabeza de Emiliano aparece una barrita que nadie más ve. Dice: Verdad, 100%.",
+     "tts": "Sobre la cabeza de Emiliano aparece una barrita que nadie más ve. Dice: Verdad, cien por ciento."
+    },
+    {
+     "id": "s07e",
+     "quien": "emiliano",
+     "txt": "Pero me encanta levantarme temprano, eh. Es mi parte favorita del día."
+    },
+    {
+     "id": "s07f",
+     "quien": "nar",
+     "txt": "La barrita baja a 3%. Y tú vuelves a aparecer, con cara de que viste un espanto.",
+     "tts": "La barrita baja a tres por ciento. Y tú vuelves a aparecer, con cara de que viste un espanto."
+    },
+    {
+     "id": "s07g",
+     "quien": "nar",
+     "txt": "El camión pega en un tope. Se apaga. Gildardo llora. Todo normal, menos tú."
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "titulo": "El cereal flotante",
+   "set": "Cocina de la casa",
+   "imagen": "Valeria invisible sirve cereal: la caja flota sola sobre la mesa mientras Rocío entra y se persigna; el gato Pelusa mira fijo al lugar vacío.",
+   "lineas": [
+    {
+     "id": "s08a",
+     "quien": "nar",
+     "txt": "En la tarde haces pruebas. Videollamada del equipo de Biología. Emiliano aparece en la pantalla del celular."
+    },
+    {
+     "id": "s08b",
+     "quien": "emiliano",
+     "txt": "Perdón, no he hecho mi parte. Ni he abierto el archivo."
+    },
+    {
+     "id": "s08c",
+     "quien": "nar",
+     "txt": "Desapareces. En tu propia cocina. Tu gato Pelusa te mira fijo. Él sí te ve. Siempre te ha visto."
+    },
+    {
+     "id": "s08d",
+     "quien": "nar",
+     "txt": "Te sirves cereal. Tu mamá entra y ve la caja flotando, sirviéndose solita."
+    },
+    {
+     "id": "s08e",
+     "quien": "rocio",
+     "txt": "Ay, no. Ya me hizo daño el atole de la mañana."
+    },
+    {
+     "id": "s08f",
+     "quien": "nar",
+     "txt": "Se persigna, apaga la luz y se va. Tú te comes el cereal a oscuras, con el gato juzgándote."
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "titulo": "Las reglas",
+   "set": "Cuarto de Valeria",
+   "imagen": "Valeria escribe con pluma morada en una hoja de cuaderno sobre su cama, tachando y subrayando; Pelusa se acuesta encima de la hoja.",
+   "lineas": [
+    {
+     "id": "s09a",
+     "quien": "nar",
+     "txt": "Así que haces tus reglas. En una hoja de cuaderno, con pluma morada y el gato estorbando."
+    },
+    {
+     "id": "s09b",
+     "quien": "nar",
+     "txt": "Regla uno: desapareces solo si Emiliano dice algo cien por ciento cierto y tú escuchas su voz en vivo."
+    },
+    {
+     "id": "s09c",
+     "quien": "nar",
+     "txt": "Regla dos: si la barrita marca menos, aunque sea 99%, te quedas visible.",
+     "tts": "Regla dos: si la barrita marca menos, aunque sea noventa y nueve por ciento, te quedas visible."
+    },
+    {
+     "id": "s09d",
+     "quien": "nar",
+     "txt": "Regla tres: dura lo que dura su frase, más ocho segundos. Ni uno más."
+    },
+    {
+     "id": "s09e",
+     "quien": "nar",
+     "txt": "Y ahí está la trampa: si Emiliano habla de ti y desapareces… ya sabes que es verdad."
+    },
+    {
+     "id": "s09f",
+     "quien": "nar",
+     "txt": "Y si no desapareces, también lo sabes. Y eso duele igualito."
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "titulo": "Los tenis de Iker",
+   "set": "Cafetería de la prepa",
+   "imagen": "Iker levanta un pie para presumir sus tenis frente a la mesa; Emiliano señala la suela y la charola de chilaquiles de Valeria queda flotando en el aire.",
+   "lineas": [
+    {
+     "id": "s10a",
+     "quien": "nar",
+     "txt": "Al día siguiente, en la cafetería, Iker presume tenis nuevos subido en una banca."
+    },
+    {
+     "id": "s10b",
+     "quien": "iker",
+     "txt": "Originales, compa. Me costaron tres mil pesos. Pregúntenle a quien quieran."
+    },
+    {
+     "id": "s10c",
+     "quien": "emiliano",
+     "txt": "Están pirata, Iker. La suela dice «Hecho en Chinita». Escrito con pluma."
+    },
+    {
+     "id": "s10d",
+     "quien": "nar",
+     "txt": "Desapareces. Y tu charola de chilaquiles se queda flotando a medio metro de la cara de Iker."
+    },
+    {
+     "id": "s10e",
+     "quien": "iker",
+     "txt": "¡La charola! ¡La charola está volando sola!"
+    },
+    {
+     "id": "s10f",
+     "quien": "nar",
+     "txt": "Iker grita como tetera, se resbala con su propio jugo de naranja y se le sale un tenis. Que dice «Hecho en Chinita»."
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "titulo": "La charola fantasma",
+   "set": "Cafetería de la prepa",
+   "imagen": "Veinte compañeros graban a Iker sentado en el piso con un tenis en la mano; Valeria reaparece detrás de un garrafón con salsa verde en la ceja.",
+   "lineas": [
+    {
+     "id": "s11a",
+     "quien": "nar",
+     "txt": "Veinte celulares lo graban. Por primera vez en la vida, el que sale en el video no eres tú."
+    },
+    {
+     "id": "s11b",
+     "quien": "nar",
+     "txt": "En una hora tiene 4,800 vistas. Título: «Iker contra la charola fantasma».",
+     "tts": "En una hora tiene cuatro mil ochocientas vistas. Título: Iker contra la charola fantasma."
+    },
+    {
+     "id": "s11c",
+     "quien": "ulises",
+     "txt": "Yo sabía que esa charola tenía algo raro. Desde que la vi, yo sabía."
+    },
+    {
+     "id": "s11d",
+     "quien": "nar",
+     "txt": "Tú reapareces detrás de un garrafón de agua, con la charola en la mano y salsa verde en la ceja."
+    },
+    {
+     "id": "s11e",
+     "quien": "nar",
+     "txt": "Revancha cumplida. Gratis. Sin tocarlo."
+    },
+    {
+     "id": "s11f",
+     "quien": "nar",
+     "txt": "Pero lo peor todavía no había llegado."
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "titulo": "Lunes: mango con chile",
+   "set": "Carrito de mangos",
+   "imagen": "Valeria compra un mango con chile en un carrito frente a la prepa y se lo da a Emiliano; luego camina sola por la banqueta sobándose los pies.",
+   "lineas": [
+    {
+     "id": "s12a",
+     "quien": "nar",
+     "txt": "Lunes. Descubres que puedes hacerle preguntas a Emiliano… y medir la respuesta."
+    },
+    {
+     "id": "s12b",
+     "quien": "tu",
+     "txt": "Oye, ¿te gusta el mango con chile?"
+    },
+    {
+     "id": "s12c",
+     "quien": "emiliano",
+     "txt": "Me encanta. Con harto limón y harto chile. Hasta que llore."
+    },
+    {
+     "id": "s12d",
+     "quien": "nar",
+     "txt": "Desapareces junto al carrito. Le compras uno de $35. Él sonríe. Tú ya no tienes para el camión.",
+     "tts": "Desapareces junto al carrito. Le compras uno de treinta y cinco pesos. Él sonríe. Tú ya no tienes para el camión."
+    },
+    {
+     "id": "s12e",
+     "quien": "nar",
+     "txt": "Te regresas caminando cuarenta minutos. Feliz. Con los pies hechos tamal."
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "titulo": "Martes: la mochila de fresas",
+   "set": "Camión 629 por dentro",
+   "imagen": "Emiliano platica con Ulises; Valeria invisible queda aplastada bajo una señora con bolsas del mandado y luego reaparece apretando un llavero de lápiz.",
+   "lineas": [
+    {
+     "id": "s13a",
+     "quien": "nar",
+     "txt": "Martes. Camión. Ulises le pregunta a Emiliano quién es la más buena onda del salón."
+    },
+    {
+     "id": "s13b",
+     "quien": "emiliano",
+     "txt": "La de la mochila de fresas es la única que se ríe de mis chistes malos."
+    },
+    {
+     "id": "s13c",
+     "quien": "nar",
+     "txt": "Es el momento del principio. Desapareces. Y la señora del mandado se sienta encima de ti con dos kilos de jitomate."
+    },
+    {
+     "id": "s13d",
+     "quien": "tu",
+     "txt": "¡Señora, aquí hay alguien!"
+    },
+    {
+     "id": "s13e",
+     "quien": "nar",
+     "txt": "La señora brinca, se persigna y se cambia de asiento. Igualito que tu mamá. Debe ser cosa de señoras."
+    },
+    {
+     "id": "s13f",
+     "quien": "nar",
+     "txt": "Ese día gastas $120 en un llavero de lápiz para él. No se lo das. Lo escondes en tu mochila.",
+     "tts": "Ese día gastas ciento veinte pesos en un llavero de lápiz para él. No se lo das. Lo escondes en tu mochila."
+    }
+   ]
+  },
+  {
+   "id": "s14",
+   "titulo": "Miércoles: rara",
+   "set": "Pasillo de lockers",
+   "imagen": "Iker le pregunta algo a Emiliano junto a los lockers; Valeria, invisible, deja caer un tamal de dulce y se aleja tapándose la boca.",
+   "lineas": [
+    {
+     "id": "s14a",
+     "quien": "nar",
+     "txt": "Miércoles. Iker le pregunta a Emiliano lo que tú nunca te atreverías a preguntar."
+    },
+    {
+     "id": "s14b",
+     "quien": "iker",
+     "txt": "¿Y la Tamalita qué? ¿Te cae bien o qué onda con ella?"
+    },
+    {
+     "id": "s14c",
+     "quien": "emiliano",
+     "txt": "Valeria es rara…"
+    },
+    {
+     "id": "s14d",
+     "quien": "nar",
+     "txt": "Desapareces. Cien por ciento. En medio del pasillo, con un tamal de dulce en la mano."
+    },
+    {
+     "id": "s14e",
+     "quien": "nar",
+     "txt": "Nadie ve que lloras. Esa es la única ventaja de ser invisible."
+    },
+    {
+     "id": "s14f",
+     "quien": "nar",
+     "txt": "Pero él no había terminado la frase. Y tú no te quedaste a oír el resto."
+    },
+    {
+     "id": "s14g",
+     "quien": "nar",
+     "txt": "Fíjate bien en ese detalle."
+    }
+   ]
+  },
+  {
+   "id": "s15",
+   "titulo": "Dos mentiras al día",
+   "set": "Puesto de tamales",
+   "imagen": "Rocío cuenta monedas sobre el mantel y le enseña la libreta a Valeria, que esconde el llavero de lápiz en la espalda.",
+   "lineas": [
+    {
+     "id": "s15a",
+     "quien": "nar",
+     "txt": "Y esto es real: en 1996, la psicóloga Bella DePaulo pidió a unos estudiantes que anotaran cada mentira que decían.",
+     "tts": "Y esto es real: en mil novecientos noventa y seis, la psicóloga Bella DePaulo pidió a unos estudiantes que anotaran cada mentira que decían."
+    },
+    {
+     "id": "s15b",
+     "quien": "nar",
+     "txt": "Promedio: dos mentiras al día. Emiliano, según tu barrita, dice como media."
+    },
+    {
+     "id": "s15c",
+     "quien": "nar",
+     "txt": "Mientras tanto, en el puesto, la libreta del mantel tiene una cifra nueva."
+    },
+    {
+     "id": "s15d",
+     "quien": "rocio",
+     "txt": "La señora Begoña ya le subió $300 de interés, mija. Ahora son $4,500.",
+     "tts": "La señora Begoña ya le subió trescientos pesos de interés, mija. Ahora son cuatro mil quinientos."
+    },
+    {
+     "id": "s15e",
+     "quien": "nar",
+     "txt": "Y tú gastaste $155 esta semana en un muchacho que piensa que eres rara.",
+     "tts": "Y tú gastaste ciento cincuenta y cinco pesos esta semana en un muchacho que piensa que eres rara."
+    }
+   ]
+  },
+  {
+   "id": "s16",
+   "titulo": "Lo que pesa el doble",
+   "set": "Cuarto de la abuela",
+   "imagen": "La abuela Trini se pica el dedo con su aparatito de azúcar que pita; Valeria se sienta a su lado en la cama y le cuenta todo con las manos.",
+   "lineas": [
+    {
+     "id": "s16a",
+     "quien": "nar",
+     "txt": "Esa noche tu abuela Trini se mide el azúcar con su aparatito que pita como microondas."
+    },
+    {
+     "id": "s16b",
+     "quien": "trini",
+     "txt": "Ciento ochenta. Ni modo. Mañana no hay pan de nata."
+    },
+    {
+     "id": "s16c",
+     "quien": "nar",
+     "txt": "Le cuentas todo. La fuente, la barrita, el cereal, lo de rara."
+    },
+    {
+     "id": "s16d",
+     "quien": "trini",
+     "txt": "Mija, lo que se sabe a escondidas pesa el doble. Las verdades se preguntan de frente."
+    },
+    {
+     "id": "s16e",
+     "quien": "nar",
+     "txt": "Tú asientes. Y no le haces ni tantito caso. Porque tienes 17 años.",
+     "tts": "Tú asientes. Y no le haces ni tantito caso. Porque tienes diecisiete años."
+    },
+    {
+     "id": "s16f",
+     "quien": "nar",
+     "txt": "Y ese fue tu primer error."
+    }
+   ]
+  },
+  {
+   "id": "s17",
+   "titulo": "Jueves: las letras chiquitas",
+   "set": "Salón de la prepa",
+   "imagen": "La prefecta Maricela pasa lista con su silbato mientras Valeria, invisible, levanta la mano y agita los brazos sin que nadie la vea.",
+   "lineas": [
+    {
+     "id": "s17a",
+     "quien": "nar",
+     "txt": "Jueves. Algo cambia. Emiliano dice una verdad chiquitita."
+    },
+    {
+     "id": "s17b",
+     "quien": "emiliano",
+     "txt": "Hace un calorón."
+    },
+    {
+     "id": "s17c",
+     "quien": "nar",
+     "txt": "Desapareces. Pasan los ocho segundos. Luego treinta. Luego cuatro minutos."
+    },
+    {
+     "id": "s17d",
+     "quien": "maricela",
+     "txt": "Valeria Ruiz… ¿Nadie? Falta. Y ya van tres, jovencita fantasma."
+    },
+    {
+     "id": "s17e",
+     "quien": "tu",
+     "txt": "¡Aquí estoy! ¡Presente! ¡Estoy agitando los brazos!"
+    },
+    {
+     "id": "s17f",
+     "quien": "nar",
+     "txt": "Cada vez tardas más en volver. Y nadie te avisó que esto tenía letras chiquitas."
+    }
+   ]
+  },
+  {
+   "id": "s18",
+   "titulo": "Viernes: la cacería",
+   "set": "Pasillo de lockers",
+   "imagen": "Iker le enseña su video cuadro por cuadro a la prefecta Maricela, que vacía una bolsa de harina en el piso del pasillo.",
+   "lineas": [
+    {
+     "id": "s18a",
+     "quien": "nar",
+     "txt": "Viernes. Iker no olvidó la charola fantasma. Revisó su video cuadro por cuadro."
+    },
+    {
+     "id": "s18b",
+     "quien": "iker",
+     "txt": "Miren aquí. La Tamalita está atrás… y luego ya no. Ella es el fantasma."
+    },
+    {
+     "id": "s18c",
+     "quien": "nar",
+     "txt": "La prefecta Maricela, que pita su silbato hasta para ir al baño, lo escucha."
+    },
+    {
+     "id": "s18d",
+     "quien": "maricela",
+     "txt": "Nadie desaparece en mi prepa sin permiso por escrito. Vamos a echar harina en los pasillos."
+    },
+    {
+     "id": "s18e",
+     "quien": "nar",
+     "txt": "Y lo hacen. Tres kilos de harina en el pasillo de lockers. Parece panadería."
+    },
+    {
+     "id": "s18f",
+     "quien": "nar",
+     "txt": "Quédate, porque esto se pone raro."
+    }
+   ]
+  },
+  {
+   "id": "s19",
+   "titulo": "Huellas en la harina",
+   "set": "Pasillo de lockers",
+   "imagen": "Huellas de tenis aparecen solas en la harina una por una; Maricela las sigue con una regla y Valeria se mete en un locker.",
+   "lineas": [
+    {
+     "id": "s19a",
+     "quien": "nar",
+     "txt": "Emiliano pasa junto a ti y le dice a Ulises algo que nunca le habías oído."
+    },
+    {
+     "id": "s19b",
+     "quien": "emiliano",
+     "txt": "Extraño a mi papá. Se fue a trabajar a Tijuana y casi no llama."
+    },
+    {
+     "id": "s19c",
+     "quien": "nar",
+     "txt": "Desapareces. Y tus huellas de tenis aparecen solitas en la harina, una por una."
+    },
+    {
+     "id": "s19d",
+     "quien": "maricela",
+     "txt": "¡Huellas! ¡Talla veintitrés! ¡Que nadie se mueva!"
+    },
+    {
+     "id": "s19e",
+     "quien": "nar",
+     "txt": "Te escondes en el locker 47, entre un suéter con olor a quesadilla y un examen reprobado de 1998.",
+     "tts": "Te escondes en el locker cuarenta y siete, entre un suéter con olor a quesadilla y un examen reprobado de mil novecientos noventa y ocho."
+    }
+   ]
+  },
+  {
+   "id": "s20",
+   "titulo": "Un muchacho cansado",
+   "set": "Pasillo de lockers",
+   "imagen": "Desde la rendija del locker se ve a Emiliano sentado en el piso enharinado dibujando una bolita; Ulises le da palmaditas.",
+   "lineas": [
+    {
+     "id": "s20a",
+     "quien": "nar",
+     "txt": "Desde el locker lo escuchas todo. Cada frase es verdad, porque sigues invisible."
+    },
+    {
+     "id": "s20b",
+     "quien": "emiliano",
+     "txt": "Mi mamá lava ropa ajena los fines. Yo dibujo para no pensar en eso."
+    },
+    {
+     "id": "s20c",
+     "quien": "nar",
+     "txt": "La barrita no baja de cien. Ni una vez."
+    },
+    {
+     "id": "s20d",
+     "quien": "nar",
+     "txt": "Ahí entiendes que Emiliano no es un muchacho misterioso. Es un muchacho cansado. Igualito que tú."
+    },
+    {
+     "id": "s20e",
+     "quien": "ulises",
+     "txt": "Yo sabía que tenías papá. Todos tenemos, ¿no?"
+    },
+    {
+     "id": "s20f",
+     "quien": "nar",
+     "txt": "Ulises, de verdad, no sirve para nada."
+    }
+   ]
+  },
+  {
+   "id": "s21",
+   "titulo": "El sobre amarillo",
+   "set": "Salón de la prepa",
+   "imagen": "La prefecta Maricela sacude una mochila verde vacía frente al salón; todos voltean hacia Emiliano, que aprieta su lápiz.",
+   "lineas": [
+    {
+     "id": "s21a",
+     "quien": "nar",
+     "txt": "Y esto es real: en 1921, en Berkeley, California, un policía llamado John Larson armó el primer polígrafo.",
+     "tts": "Y esto es real: en mil novecientos veintiuno, en Berkeley, California, un policía llamado John Larson armó el primer polígrafo."
+    },
+    {
+     "id": "s21b",
+     "quien": "nar",
+     "txt": "Cien años después, los jueces siguen sin confiar del todo en él. Tu barrita es mejor. Y más peligrosa."
+    },
+    {
+     "id": "s21c",
+     "quien": "nar",
+     "txt": "El lunes, el salón amanece en caos. Desapareció el sobre amarillo de la graduación."
+    },
+    {
+     "id": "s21d",
+     "quien": "maricela",
+     "txt": "Había $4,200 de las cuotas. Y el sobre estaba en la mochila de Emiliano.",
+     "tts": "Había cuatro mil doscientos pesos de las cuotas. Y el sobre estaba en la mochila de Emiliano."
+    },
+    {
+     "id": "s21e",
+     "quien": "nar",
+     "txt": "Cuatro mil doscientos pesos. ¿Te acuerdas de ese número? El mismo que debía tu mamá antes del interés."
+    }
+   ]
+  },
+  {
+   "id": "s22",
+   "titulo": "Lo juro",
+   "set": "Salón de la prepa",
+   "imagen": "Emiliano, pálido, levanta las manos frente a todos; la banca de Valeria queda vacía y Iker la señala grabando con el celular.",
+   "lineas": [
+    {
+     "id": "s22a",
+     "quien": "nar",
+     "txt": "Todos voltean a ver a Emiliano. Está pálido, con el lápiz temblándole en la mano."
+    },
+    {
+     "id": "s22b",
+     "quien": "emiliano",
+     "txt": "Yo no lo tomé. Se los juro por mi mamá."
+    },
+    {
+     "id": "s22c",
+     "quien": "nar",
+     "txt": "Y desapareces. Ahí, en tu banca, frente a toda la escuela. Es verdad. Él no fue."
+    },
+    {
+     "id": "s22d",
+     "quien": "iker",
+     "txt": "¿Ya vieron? La Tamalita se esfumó otra vez. Qué coincidencia, ¿no?"
+    },
+    {
+     "id": "s22e",
+     "quien": "nar",
+     "txt": "Ahora la sospechosa eres tú. Por desaparecer en el peor momento de tu vida."
+    },
+    {
+     "id": "s22f",
+     "quien": "nar",
+     "txt": "Y lo que pasó después lo cambió todo."
+    }
+   ]
+  },
+  {
+   "id": "s23",
+   "titulo": "La oferta de Iker",
+   "set": "Pasillo de lockers",
+   "imagen": "Iker, sin gel y con el copete caído, acorrala a Valeria contra los lockers y le enseña en su celular una foto de la libreta de deudas.",
+   "lineas": [
+    {
+     "id": "s23a",
+     "quien": "nar",
+     "txt": "A la salida, Iker te acorrala junto a los lockers. Viene sin gel. Eso significa que es en serio."
+    },
+    {
+     "id": "s23b",
+     "quien": "iker",
+     "txt": "La señora Begoña es mi tía. Sé cuánto le debe tu mamá."
+    },
+    {
+     "id": "s23c",
+     "quien": "iker",
+     "txt": "Di que viste a Emiliano esconder el sobre. Y la deuda de tu mamá desaparece. Completita, como tú."
+    },
+    {
+     "id": "s23d",
+     "quien": "nar",
+     "txt": "Él no lo dice, pero tú lo sabes: el sobre lo tiene Iker."
+    },
+    {
+     "id": "s23e",
+     "quien": "nar",
+     "txt": "Si mientes, tu mamá duerme tranquila. Y Emiliano pierde la beca, la graduación y la poca paz que le queda."
+    }
+   ]
+  },
+  {
+   "id": "s24",
+   "titulo": "Diez segundos",
+   "set": "Pasillo de lockers",
+   "imagen": "Valeria aprieta las correas de su mochila de fresas mientras Iker le extiende la mano; en el reflejo del locker pasan su mamá, Emiliano y la abuela.",
+   "lineas": [
+    {
+     "id": "s24a",
+     "quien": "nar",
+     "txt": "¿Tú qué harías? Tienes diez segundos."
+    },
+    {
+     "id": "s24b",
+     "quien": "nar",
+     "txt": "Diez. Tu mamá contando monedas a las cinco de la mañana."
+    },
+    {
+     "id": "s24c",
+     "quien": "nar",
+     "txt": "Siete. Emiliano dibujando bolitas para no extrañar a su papá."
+    },
+    {
+     "id": "s24d",
+     "quien": "nar",
+     "txt": "Cuatro. Tu abuela: las verdades se preguntan de frente."
+    },
+    {
+     "id": "s24e",
+     "quien": "nar",
+     "txt": "Uno. Escríbelo en los comentarios antes de seguir."
+    },
+    {
+     "id": "s24f",
+     "quien": "nar",
+     "txt": "Tú no contestas. Te vas corriendo. Y por primera vez en semanas, corres visible."
+    }
+   ]
+  },
+  {
+   "id": "s25",
+   "titulo": "El carrito azul",
+   "set": "Puesto de tamales",
+   "imagen": "Rocío está sentada en una cubeta junto a la olla en el piso; Valeria se agacha a recoger tamales y le toma la mano.",
+   "lineas": [
+    {
+     "id": "s25a",
+     "quien": "nar",
+     "txt": "En el puesto, la olla de tamales está en el piso y tu mamá sentada en una cubeta."
+    },
+    {
+     "id": "s25b",
+     "quien": "rocio",
+     "txt": "Vino la señora Begoña. Dice que si no le pagamos el viernes, se lleva el carrito."
+    },
+    {
+     "id": "s25c",
+     "quien": "nar",
+     "txt": "El carrito. El azul, con la sombrilla rota, que tu papá le armó antes de irse."
+    },
+    {
+     "id": "s25d",
+     "quien": "rocio",
+     "txt": "Pero tú no te preocupes, mija. Tú estudia. Yo veo cómo le hago."
+    },
+    {
+     "id": "s25e",
+     "quien": "nar",
+     "txt": "Y esa frase, que es mentira, te duele más que cualquier verdad de Emiliano."
+    }
+   ]
+  },
+  {
+   "id": "s26",
+   "titulo": "Invisible a medias",
+   "set": "Cocina de la casa",
+   "imagen": "Valeria hace cuentas con lápiz en la libreta del mantel y vacía una alcancía de cochinito; Pelusa empuja las monedas con la pata.",
+   "lineas": [
+    {
+     "id": "s26a",
+     "quien": "nar",
+     "txt": "Y esto es real: en 2006, en la Universidad Duke, unos científicos hicieron una capa que volvía invisible un cilindro.",
+     "tts": "Y esto es real: en dos mil seis, en la Universidad Duke, unos científicos hicieron una capa que volvía invisible un cilindro."
+    },
+    {
+     "id": "s26b",
+     "quien": "nar",
+     "txt": "Solo funcionaba con microondas. O sea, era invisible para el horno. Igual que tú: invisible a medias."
+    },
+    {
+     "id": "s26c",
+     "quien": "nar",
+     "txt": "Rompes tu cochinito. Tienes ahorrados $310.",
+     "tts": "Rompes tu cochinito. Tienes ahorrados trescientos diez pesos."
+    },
+    {
+     "id": "s26d",
+     "quien": "nar",
+     "txt": "Te faltan $4,190. Y un plan.",
+     "tts": "Te faltan cuatro mil ciento noventa pesos. Y un plan."
+    },
+    {
+     "id": "s26e",
+     "quien": "nar",
+     "txt": "Pelusa se sienta encima de la libreta. Él tampoco tiene un plan."
+    }
+   ]
+  },
+  {
+   "id": "s27",
+   "titulo": "La verdad más larga",
+   "set": "Patio de la prepa",
+   "imagen": "Emiliano dibuja bolitas en su cuaderno explicando con el lápiz mientras Valeria se esfuma a su lado y unas huellas corren hacia los lockers.",
+   "lineas": [
+    {
+     "id": "s27a",
+     "quien": "nar",
+     "txt": "Al día siguiente necesitas que Emiliano diga una verdad larga. Muy larga."
+    },
+    {
+     "id": "s27b",
+     "quien": "tu",
+     "txt": "Emiliano, ¿me enseñas cómo dibujas tus monitos? Desde el principio."
+    },
+    {
+     "id": "s27c",
+     "quien": "emiliano",
+     "txt": "Primero hago una bolita. Siempre. Mi papá decía que todo empieza con una bolita…"
+    },
+    {
+     "id": "s27d",
+     "quien": "nar",
+     "txt": "Desapareces. Y él sigue hablando de bolitas como cuatro minutos. Todo verdad."
+    },
+    {
+     "id": "s27e",
+     "quien": "nar",
+     "txt": "Corres al locker de Iker. La combinación es su cumpleaños. Lo presume en todas sus redes."
+    }
+   ]
+  },
+  {
+   "id": "s28",
+   "titulo": "Nadie lo sabría",
+   "set": "Pasillo de lockers",
+   "imagen": "El locker de Iker abierto con botes de gel y tenis apilados; las manos de Valeria aparecen sosteniendo un sobre amarillo y luego lo regresan.",
+   "lineas": [
+    {
+     "id": "s28a",
+     "quien": "nar",
+     "txt": "Adentro hay tres botes de gel, dos tenis «Hecho en Chinita»… y un sobre amarillo."
+    },
+    {
+     "id": "s28b",
+     "quien": "nar",
+     "txt": "Lo cuentas: $4,200 exactos. Uno de los billetes está pegado con cinta.",
+     "tts": "Lo cuentas: cuatro mil doscientos pesos exactos. Uno de los billetes está pegado con cinta."
+    },
+    {
+     "id": "s28c",
+     "quien": "nar",
+     "txt": "Podrías llevártelo. Nadie te ve. Nadie lo sabría nunca. La deuda de tu mamá se esfumaría, como tú."
+    },
+    {
+     "id": "s28d",
+     "quien": "tu",
+     "txt": "No. Lo que se sabe a escondidas pesa el doble."
+    },
+    {
+     "id": "s28e",
+     "quien": "nar",
+     "txt": "Cierras el locker con el sobre adentro. Y reapareces justo enfrente de la prefecta Maricela."
+    }
+   ]
+  },
+  {
+   "id": "s29",
+   "titulo": "Talla veintitrés",
+   "set": "Pasillo de lockers",
+   "imagen": "Maricela pita su silbato y abre el locker; Iker llega corriendo con un tenis en cada mano y se congela al ver el sobre.",
+   "lineas": [
+    {
+     "id": "s29a",
+     "quien": "maricela",
+     "txt": "¡Talla veintitrés! ¡Tú eres el fantasma de la harina!"
+    },
+    {
+     "id": "s29b",
+     "quien": "tu",
+     "txt": "Sí, soy yo. Y el sobre de la graduación está en el locker de Iker. Ábralo usted."
+    },
+    {
+     "id": "s29c",
+     "quien": "nar",
+     "txt": "La prefecta pita tres veces, que en su idioma significa «emergencia nacional»."
+    },
+    {
+     "id": "s29d",
+     "quien": "nar",
+     "txt": "Abren el locker. Sale el sobre. Y llega Iker corriendo, con un tenis en cada mano."
+    },
+    {
+     "id": "s29e",
+     "quien": "iker",
+     "txt": "¡Me lo plantaron! ¡Fue el fantasma!"
+    },
+    {
+     "id": "s29f",
+     "quien": "maricela",
+     "txt": "El fantasma calza veintitrés, joven. Usted calza veintinueve. A la dirección. Ya."
+    }
+   ]
+  },
+  {
+   "id": "s30",
+   "titulo": "Noventa y dos por ciento",
+   "set": "Patio de la prepa",
+   "imagen": "Emiliano alcanza a Valeria en el patio y le da las gracias rascándose la nuca; sobre su cabeza la barrita se detiene en 92%.",
+   "lineas": [
+    {
+     "id": "s30a",
+     "quien": "nar",
+     "txt": "En la tarde, la escuela entera sabe que tú encontraste el sobre."
+    },
+    {
+     "id": "s30b",
+     "quien": "nar",
+     "txt": "Y Emiliano te busca. Por primera vez, él te busca a ti."
+    },
+    {
+     "id": "s30c",
+     "quien": "emiliano",
+     "txt": "Gracias, Valeria. Neta. Me iban a quitar la beca y todo."
+    },
+    {
+     "id": "s30d",
+     "quien": "nar",
+     "txt": "Y no desapareces. La barrita marca 92%. Le falta algo. Algo que no está diciendo.",
+     "tts": "Y no desapareces. La barrita marca noventa y dos por ciento. Le falta algo. Algo que no está diciendo."
+    },
+    {
+     "id": "s30e",
+     "quien": "nar",
+     "txt": "Quédate con esa duda. Ahorita la resolvemos."
+    }
+   ]
+  },
+  {
+   "id": "s31",
+   "titulo": "Trescientos tamales",
+   "set": "Puesto de tamales",
+   "imagen": "Ulises le entrega una lista larguísima a Rocío, que se tapa la boca; Valeria hace cuentas en la libreta y brinca de gusto.",
+   "lineas": [
+    {
+     "id": "s31a",
+     "quien": "ulises",
+     "txt": "Señora Rocío, para la graduación queremos tamales. Somos ciento cincuenta y con familias, trescientos."
+    },
+    {
+     "id": "s31b",
+     "quien": "nar",
+     "txt": "Trescientos tamales. A catorce pesos cada uno."
+    },
+    {
+     "id": "s31c",
+     "quien": "nar",
+     "txt": "Haces la cuenta tres veces en la libreta del mantel, porque no te la crees: $4,200.",
+     "tts": "Haces la cuenta tres veces en la libreta del mantel, porque no te la crees: cuatro mil doscientos pesos."
+    },
+    {
+     "id": "s31d",
+     "quien": "nar",
+     "txt": "Más tus $310. La deuda con la señora Begoña queda pagada. Y sobran diez pesos para un mango.",
+     "tts": "Más tus trescientos diez pesos. La deuda con la señora Begoña queda pagada. Y sobran diez pesos para un mango."
+    },
+    {
+     "id": "s31e",
+     "quien": "ulises",
+     "txt": "Yo sabía que iba a servir para algo."
+    },
+    {
+     "id": "s31f",
+     "quien": "nar",
+     "txt": "Y por una vez en su vida, Ulises sirvió para algo."
+    }
+   ]
+  },
+  {
+   "id": "s32",
+   "titulo": "El último peso",
+   "set": "Jardín con fuente",
+   "imagen": "Valeria lanza una moneda a la fuente junto a la abuela Trini; una paloma persigue la moneda y Valeria se mira las manos, que siguen ahí.",
+   "lineas": [
+    {
+     "id": "s32a",
+     "quien": "nar",
+     "txt": "Esa tarde regresas al jardín con tu abuela. Las mismas palomas. La misma fuente."
+    },
+    {
+     "id": "s32b",
+     "quien": "trini",
+     "txt": "¿Y ahora qué vas a pedir, mija? Acuérdate que cuesta un peso."
+    },
+    {
+     "id": "s32c",
+     "quien": "tu",
+     "txt": "Ya no quiero saber qué piensa de mí a escondidas. Prefiero que me vea."
+    },
+    {
+     "id": "s32d",
+     "quien": "nar",
+     "txt": "Avientas tu último peso. La paloma de siempre lo persigue hasta el fondo."
+    },
+    {
+     "id": "s32e",
+     "quien": "nar",
+     "txt": "Te miras las manos. Se quedan. Y sabes que la barrita no va a volver."
+    },
+    {
+     "id": "s32f",
+     "quien": "trini",
+     "txt": "Ahora sí te pareces a tu abuela."
+    }
+   ]
+  },
+  {
+   "id": "s33",
+   "titulo": "Me gusta Valeria",
+   "set": "Camión 629 por dentro",
+   "imagen": "Gildardo llora al volante; Ulises le da codazos a Emiliano en el asiento de atrás mientras Valeria, agarrada del tubo, abre mucho los ojos.",
+   "lineas": [
+    {
+     "id": "s33a",
+     "quien": "nar",
+     "txt": "Lunes. 7:42 de la mañana. Camión 629. Gildardo ya va llorando desde la primera esquina.",
+     "tts": "Lunes. Siete cuarenta y dos de la mañana. Camión seiscientos veintinueve. Gildardo ya va llorando desde la primera esquina."
+    },
+    {
+     "id": "s33b",
+     "quien": "gildardo",
+     "txt": "Es que hoy cumple años mi exnovia del 2009.",
+     "tts": "Es que hoy cumple años mi exnovia del dos mil nueve."
+    },
+    {
+     "id": "s33c",
+     "quien": "ulises",
+     "txt": "Ya dile, carnal. Dile lo que me dijiste ayer."
+    },
+    {
+     "id": "s33d",
+     "quien": "emiliano",
+     "txt": "Está bien. Me gusta Valeria. Desde primer semestre."
+    },
+    {
+     "id": "s33e",
+     "quien": "nar",
+     "txt": "Y tú… sigues ahí. Visible. Completita. Sin barrita."
+    },
+    {
+     "id": "s33f",
+     "quien": "nar",
+     "txt": "Sientes que se te cae el camión encima. No desapareciste. ¿Era mentira?"
+    }
+   ]
+  },
+  {
+   "id": "s34",
+   "titulo": "De frente",
+   "set": "Camión 629 por dentro",
+   "imagen": "Valeria camina por el pasillo del camión hasta el asiento de Emiliano; en cuanto habla, él se borra y sus audífonos quedan flotando.",
+   "lineas": [
+    {
+     "id": "s34a",
+     "quien": "nar",
+     "txt": "Y luego te acuerdas: ya no tienes el poder. Ya no hay forma de saberlo a escondidas."
+    },
+    {
+     "id": "s34b",
+     "quien": "nar",
+     "txt": "Solo queda la forma de tu abuela. De frente."
+    },
+    {
+     "id": "s34c",
+     "quien": "tu",
+     "txt": "Emiliano. Tú también me gustas. Desde que dibujaste un perro con casco en Química."
+    },
+    {
+     "id": "s34d",
+     "quien": "nar",
+     "txt": "Y Emiliano desaparece. Completito. Sus audífonos se quedan flotando en el aire."
+    },
+    {
+     "id": "s34e",
+     "quien": "nar",
+     "txt": "Igualito que aquel día, cuando le dijiste que su dibujo estaba bonito."
+    }
+   ]
+  },
+  {
+   "id": "s35",
+   "titulo": "Él también",
+   "set": "Camión 629 por dentro",
+   "imagen": "Los audífonos flotantes se mueven como si alguien se rascara la cabeza; el camión se apaga en un tope y Gildardo se suena con su pañuelo amarillo.",
+   "lineas": [
+    {
+     "id": "s35a",
+     "quien": "nar",
+     "txt": "Ahí lo entiendes todo. Cada vez que le decías algo sincero, él no se iba. Se volvía invisible."
+    },
+    {
+     "id": "s35b",
+     "quien": "emiliano",
+     "txt": "Perdón. Me pasa desde que aventé un peso a la fuente. Pedí saber qué pensabas tú de mí."
+    },
+    {
+     "id": "s35c",
+     "quien": "nar",
+     "txt": "Él también era invisible para ti. Los dos espiando la verdad del otro, sin preguntarla nunca."
+    },
+    {
+     "id": "s35d",
+     "quien": "nar",
+     "txt": "El camión pega en un tope. Se apaga. Gildardo llora más fuerte."
+    },
+    {
+     "id": "s35e",
+     "quien": "gildardo",
+     "txt": "¡Ay, el amor, señores! ¡El amor!"
+    },
+    {
+     "id": "s35f",
+     "quien": "ulises",
+     "txt": "Yo sabía. De todos aquí, el único que sabía era yo."
+    }
+   ]
+  },
+  {
+   "id": "s36",
+   "titulo": "Rara como yo",
+   "set": "Camión 629 por dentro",
+   "imagen": "Emiliano reaparece rojo como chile y le da a Valeria un dibujo de dos bolitas; ella saca de su mochila de fresas el llavero de lápiz y se lo pone en la mano.",
+   "lineas": [
+    {
+     "id": "s36a",
+     "quien": "nar",
+     "txt": "Emiliano reaparece a tu lado, rojo como chile. Darwin tenía razón: es lo más humano que existe."
+    },
+    {
+     "id": "s36b",
+     "quien": "tu",
+     "txt": "Oye… aquella vez dijiste que yo era rara."
+    },
+    {
+     "id": "s36c",
+     "quien": "emiliano",
+     "txt": "Rara como yo. No te quedaste a oír el final."
+    },
+    {
+     "id": "s36d",
+     "quien": "nar",
+     "txt": "Le das el llavero de lápiz de $120. Por fin. Ya no hay barrita, ni falta que hace.",
+     "tts": "Le das el llavero de lápiz de ciento veinte pesos. Por fin. Ya no hay barrita, ni falta que hace."
+    },
+    {
+     "id": "s36e",
+     "quien": "nar",
+     "txt": "Porque la verdad no se espía. Se pregunta de frente."
+    },
+    {
+     "id": "s36f",
+     "quien": "nar",
+     "txt": "¿Y tú qué harías? ¿Querrías saber qué piensa tu crush a escondidas… o te atreverías a preguntarle?"
+    },
+    {
+     "id": "s36g",
+     "quien": "nar",
+     "txt": "¿Qué te gustaría que pasara en el próximo video? Déjalo en los comentarios."
+    }
+   ]
+  }
+ ],
+ "youtube": {
+  "titulo": "¿Qué pasaría si fueras invisible frente a tu crush… pero solo cuando dice la verdad?",
+  "descripcion": "Valeria tiene 17 años, ayuda a su mamá en su puesto de tamales en Guadalajara y lleva un año sin atreverse a hablar con Emiliano. Un día pide un deseo en una fuente y desde entonces, cada vez que él dice la verdad, ella desaparece. Con eso puede saber qué piensa él de ella, pero el poder tiene trampa, y un sobre con $4,200 lo cambia todo. ¿Tú querrías saberlo?",
+  "hashtags": [
+   "#QuéPasaríaSi",
+   "#historiaanimada",
+   "#animación",
+   "#crush",
+   "#invisible"
+  ]
+ }
+}
