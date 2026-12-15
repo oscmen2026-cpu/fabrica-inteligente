@@ -9,9 +9,15 @@ import { Escape, EscapeProps, duracionEscape } from "./Escape";
 import EJEMPLO from "./escape-ejemplo.json";
 import { Historia, HistoriaProps, duracionHistoria } from "./Historia";
 import EJEMPLO_H from "./historia-ejemplo.json";
+import { Curioso, CuriosoProps, duracionCurioso } from "./curioso/Curioso";
+import EJEMPLO_C from "./curioso/ejemplo.json";
 
 export const RemotionRoot: React.FC = () => (
   <>
+    {/* Quiz Mundo Curioso: 8 preguntas (node motor/curioso.mjs) */}
+    <Composition id="Curioso" component={Curioso as unknown as React.FC<Record<string, unknown>>} durationInFrames={300} fps={30} width={1080} height={1920}
+      defaultProps={EJEMPLO_C as unknown as Record<string, unknown>}
+      calculateMetadata={({ props }) => ({ durationInFrames: duracionCurioso(props as unknown as CuriosoProps) })} />
     <Composition id="Episodio" component={Video} durationInFrames={TOTAL} fps={FPS} width={W} height={H} />
     {/* pegatinas PNG transparentes para el panel (node motor/stickers.mjs) */}
     <Composition id="Sticker" component={Sticker} durationInFrames={1} fps={FPS} width={900} height={1100} defaultProps={{ cual: "saluda" }} />
