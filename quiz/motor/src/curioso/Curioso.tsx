@@ -29,8 +29,10 @@ type Toma = React.FC<{ t: number; d: number }>;
 const TOMAS: Toma[][] = ((ACTUAL as unknown as { TOMAS?: Toma[][] }).TOMAS) || [];
 const SFX_TOMAS: { s: string; q: number; toma: number; t: number; v?: number }[] = ((ACTUAL as unknown as { SFX?: { s: string; q: number; toma: number; t: number; v?: number }[] }).SFX) || [];
 
-// fondos que cambian en cada pregunta: morado, rojo, turquesa, amarillo, azul
-const FONDOS: [string, string][] = [["#6A2FD6", "#7E45EA"], ["#E02E3E", "#F04B59"], ["#0FAE9F", "#22C6B6"], ["#F2A900", "#FFC21F"], ["#2563DB", "#3C7CF0"]];
+// fondos que cambian en cada pregunta: morado, azul, verde, naranja, rojo, turquesa, rosa, amarillo
+const FONDOS: [string, string][] = [["#6A2FD6", "#7E45EA"], ["#2563DB", "#3C7CF0"], ["#1FA84F", "#35C468"], ["#F26B00", "#FF8A2A"], ["#E02E3E", "#F04B59"], ["#0FAE9F", "#22C6B6"], ["#E84FA0", "#F573B8"], ["#F2A900", "#FFC21F"]];
+// la portada cambia de color en cada video según el tema y la primera pregunta
+const fondoPortada = (tema: string, primera?: string) => { const s = `${tema}|${primera || ""}`; let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return FONDOS[h % FONDOS.length]; };
 const BIG = "TnAnton, Impact, sans-serif", TXT = "TnInter, Arial, sans-serif";
 
 const useFuentes = () => {
@@ -64,7 +66,7 @@ const FondoRayos: React.FC<{ t: number; c: [string, string] }> = ({ t, c }) => (
 /** toma genérica (si falta una toma): signos de pregunta, brillo y el tema */
 const TomaGenerica: React.FC<{ t: number; d: number; tema: string; i: number }> = ({ t, tema, i }) => (
   <g>
-    <RayosToma t={t} c1={FONDOS[i % 5][0]} c2={FONDOS[i % 5][1]} />
+    <RayosToma t={t} c1={FONDOS[i % FONDOS.length][0]} c2={FONDOS[i % FONDOS.length][1]} />
     <circle cx={480} cy={300} r={150 + osc(t, 0.8) * 8} fill="#FFFFFF" stroke={INK} strokeWidth={8} />
     <Letrero x={480} y={370} texto="?" size={220} color={P.amarillo} rot={osc(t, 0.6) * 8} />
     <Signos t={t} x={480} y={280} n={4} r={230} />
@@ -98,7 +100,7 @@ const MiniVideo: React.FC<{ t: number; tema: string; q: number; s: number; e: nu
 
 const Intro: React.FC<{ t: number; tema: string }> = ({ t, tema }) => (
   <g>
-    <RayosToma t={t} c1="#3B1A8C" c2="#5228B8" />
+    <RayosToma t={t} c1={fondoPortada(tema)[0]} c2={fondoPortada(tema)[1]} />
     {Array.from({ length: 8 }, (_, i) => { const a = (i / 8) * Math.PI * 2 + t * 0.5, s = pop(t, 0.1 + i * 0.08); return <g key={i} transform={`translate(${480 + Math.cos(a) * 330} ${300 + Math.sin(a) * 210}) scale(${s}) rotate(${osc(t, 0.7, i * 0.1) * 15})`}><circle r={44} fill={[P.rojo, P.amarillo, P.turquesa, P.rosa][i % 4]} stroke={INK} strokeWidth={6} /><text y={24} textAnchor="middle" fontFamily={BIG} fontSize={64} fill="#FFFFFF" stroke={INK} strokeWidth={6} style={{ paintOrder: "stroke" }}>?</text></g>; })}
     <g transform={`translate(480 270) scale(${pop(t, 0, 0.45) * (1 + osc(t, 1.2) * 0.03)})`}>
       <circle r={150} fill={P.amarillo} stroke={INK} strokeWidth={10} />
@@ -147,7 +149,7 @@ export const Curioso: React.FC<CuriosoProps> = (props) => {
   const qi = T.preguntas.findIndex((p) => t >= p.s && t < p.e);
   const enCierre = t >= T.cierre.s;
   const modo: "gancho" | "pregunta" | "cierre" = qi >= 0 ? "pregunta" : enCierre ? "cierre" : "gancho";
-  const fondo = modo === "pregunta" ? FONDOS[qi % 5] : modo === "cierre" ? FONDOS[1] : FONDOS[0];
+  const fondo = modo === "pregunta" ? FONDOS[qi % FONDOS.length] : modo === "cierre" ? FONDOS[1] : fondoPortada(props.tema);
   const tramo = modo === "pregunta" ? T.preguntas[qi] : modo === "cierre" ? T.cierre : T.gancho;
 
   // boca: lo fuerte que suena la voz en este cuadro
