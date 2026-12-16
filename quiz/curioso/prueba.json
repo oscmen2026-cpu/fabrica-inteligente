@@ -1,0 +1,275 @@
+{
+ "tema": "Preguntas trampa",
+ "gancho": {
+  "txt": "8 preguntas trampa… ¡la última la fallan casi todos!",
+  "clave": "trampa"
+ },
+ "cierre": {
+  "txt": "¿En cuántas caíste? Escríbelo abajo",
+  "clave": "caíste"
+ },
+ "preguntas": [
+  {
+   "p": "¿Qué pesa más: un kilo de plumas o un kilo de fierro?",
+   "clave": "pesa más",
+   "opciones": [
+    "El fierro",
+    "Las plumas",
+    "Pesan igual"
+   ],
+   "ok": 2,
+   "explica": "Un kilo es un kilo, de lo que sea."
+  },
+  {
+   "p": "¿Cuántos animales de cada especie subió Moisés al arca?",
+   "clave": "Moisés",
+   "opciones": [
+    "Ninguno",
+    "Dos",
+    "Siete"
+   ],
+   "ok": 0,
+   "explica": "El del arca fue Noé, no Moisés."
+  },
+  {
+   "p": "Un gallo pone un huevo en el techo. ¿Hacia qué lado cae?",
+   "clave": "gallo",
+   "opciones": [
+    "A la izquierda",
+    "A la derecha",
+    "Los gallos no ponen"
+   ],
+   "ok": 2,
+   "explica": "Los huevos los ponen las gallinas."
+  },
+  {
+   "p": "¿Cuántos meses del año tienen 28 días?",
+   "clave": "28 días",
+   "opciones": [
+    "Solo febrero",
+    "Los doce",
+    "Seis"
+   ],
+   "ok": 1,
+   "explica": "Todos tienen al menos 28 días."
+  },
+  {
+   "p": "Un pastor tiene 15 ovejas y se le van todas menos 9. ¿Cuántas quedan?",
+   "clave": "menos 9",
+   "opciones": [
+    "6",
+    "15",
+    "9"
+   ],
+   "ok": 2,
+   "explica": "Todas menos 9: le quedan justo 9."
+  },
+  {
+   "p": "En una carrera rebasas al segundo lugar. ¿En qué lugar quedas?",
+   "clave": "segundo lugar",
+   "opciones": [
+    "Segundo",
+    "Primero",
+    "Tercero"
+   ],
+   "ok": 0,
+   "explica": "Tomas su lugar: quedas en segundo."
+  },
+  {
+   "p": "¿De qué color era el caballo blanco de Napoleón?",
+   "clave": "caballo blanco",
+   "opciones": [
+    "Café",
+    "Negro",
+    "Blanco"
+   ],
+   "ok": 2,
+   "explica": "Lo decía la pregunta: blanco."
+  },
+  {
+   "p": "¿Cuántas veces le puedes restar 1 al número 10?",
+   "clave": "restar 1",
+   "opciones": [
+    "Una sola vez",
+    "Diez veces",
+    "Nueve veces"
+   ],
+   "ok": 0,
+   "explica": "Después ya no es 10, es 9."
+  }
+ ],
+ "personaje": {
+  "nombre": "Chavo del 8",
+  "voz": "nino",
+  "piel": "#F3C9A2",
+  "cabello": {
+   "estilo": "corto",
+   "color": "#A0522D"
+  },
+  "cara": {
+   "pecas": true,
+   "chapetes": true,
+   "ojos": "#5A3A22",
+   "cejas": "#8A4422"
+  },
+  "gorro": {
+   "tipo": "orejeras",
+   "color": "#9C7A45",
+   "color2": "#5E7A3A",
+   "patron": "cuadros"
+  },
+  "ropa": {
+   "tipo": "playera",
+   "mangas": "largas",
+   "color": "#B8C98A",
+   "color2": "#E8E2C4",
+   "patron": "rayas",
+   "tirantes": "#7A5230",
+   "parche": "#C9A26A"
+  },
+  "pantalon": "#8A6A3E"
+ },
+ "tiempos": {
+  "total": 78.54175000000001,
+  "gancho": {
+   "s": 0,
+   "e": 3.377083333333333
+  },
+  "cierre": {
+   "s": 74.418,
+   "e": 78.54175000000001
+  },
+  "preguntas": [
+   {
+    "s": 3.377083333333333,
+    "e": 12.050833333333332,
+    "voz": {
+     "s": 3.677083333333333,
+     "e": 6.230458333333333
+    },
+    "cuenta": {
+     "s": 6.480458333333333,
+     "e": 8.580458333333333
+    },
+    "revela": {
+     "s": 8.580458333333333,
+     "e": 12.050833333333332
+    }
+   },
+   {
+    "s": 12.050833333333332,
+    "e": 20.740458333333333,
+    "voz": {
+     "s": 12.350833333333332,
+     "e": 14.790624999999999
+    },
+    "cuenta": {
+     "s": 15.040624999999999,
+     "e": 17.140625
+    },
+    "revela": {
+     "s": 17.140625,
+     "e": 20.740458333333333
+    }
+   },
+   {
+    "s": 20.740458333333333,
+    "e": 29.85279166666667,
+    "voz": {
+     "s": 21.040458333333333,
+     "e": 24.239708333333333
+    },
+    "cuenta": {
+     "s": 24.489708333333333,
+     "e": 26.589708333333334
+    },
+    "revela": {
+     "s": 26.589708333333334,
+     "e": 29.85279166666667
+    }
+   },
+   {
+    "s": 29.85279166666667,
+    "e": 38.06645833333334,
+    "voz": {
+     "s": 30.15279166666667,
+     "e": 32.201750000000004
+    },
+    "cuenta": {
+     "s": 32.451750000000004,
+     "e": 34.551750000000006
+    },
+    "revela": {
+     "s": 34.551750000000006,
+     "e": 38.06645833333334
+    }
+   },
+   {
+    "s": 38.06645833333334,
+    "e": 48.6775,
+    "voz": {
+     "s": 38.366458333333334,
+     "e": 42.539125
+    },
+    "cuenta": {
+     "s": 42.789125,
+     "e": 44.889125
+    },
+    "revela": {
+     "s": 44.889125,
+     "e": 48.6775
+    }
+   },
+   {
+    "s": 48.6775,
+    "e": 58.29333333333334,
+    "voz": {
+     "s": 48.9775,
+     "e": 52.51583333333333
+    },
+    "cuenta": {
+     "s": 52.76583333333333,
+     "e": 54.865833333333335
+    },
+    "revela": {
+     "s": 54.865833333333335,
+     "e": 58.29333333333334
+    }
+   },
+   {
+    "s": 58.29333333333334,
+    "e": 66.17804166666667,
+    "voz": {
+     "s": 58.593333333333334,
+     "e": 60.493375
+    },
+    "cuenta": {
+     "s": 60.743375,
+     "e": 62.843375
+    },
+    "revela": {
+     "s": 62.843375,
+     "e": 66.17804166666667
+    }
+   },
+   {
+    "s": 66.17804166666667,
+    "e": 74.418,
+    "voz": {
+     "s": 66.47804166666667,
+     "e": 68.594875
+    },
+    "cuenta": {
+     "s": 68.844875,
+     "e": 70.944875
+    },
+    "revela": {
+     "s": 70.944875,
+     "e": 74.418
+    }
+   }
+  ]
+ },
+ "audios": [],
+ "logo": ""
+}
