@@ -1,4 +1,4 @@
-// El personaje que presenta el quiz: medio cuerpo, hablando, señala la pregunta con una mano y mueve la otra.
+// El personaje que presenta el quiz: medio cuerpo, hablando, señala la pregunta con una mano; la otra descansa casi quieta.
 // Se arma con una ficha (JSON) que inventa la IA o que describe a un personaje famoso tal cual.
 import React from "react";
 import { INK, clamp, lerp, osc, tono, azar } from "./kit";
@@ -54,7 +54,7 @@ const Patron: React.FC<{ id: string; r: Ficha["ropa"] | { color: string; color2?
   return <pattern id={id} patternUnits="userSpaceOnUse" width={10} height={10}><rect width={10} height={10} fill={r.color} /></pattern>;
 };
 
-const Mano: React.FC<{ x: number; y: number; ang: number; color: string; senala?: boolean; abre?: number }> = ({ x, y, ang, color, senala, abre = 1 }) => (
+const Mano: React.FC<{ x: number; y: number; ang: number; color: string; senala?: boolean; abre?: number; relaja?: boolean }> = ({ x, y, ang, color, senala, abre = 1, relaja }) => (
   <g transform={`translate(${x} ${y}) rotate(${(ang * 180) / Math.PI}) scale(1.3)`}>
     {senala ? (
       <g>
@@ -62,6 +62,14 @@ const Mano: React.FC<{ x: number; y: number; ang: number; color: string; senala?
         <ellipse cx={0} cy={4} rx={34} ry={30} fill={color} stroke={INK} strokeWidth={6} />
         <path d="M -14 -14 Q 2 -24 16 -14" stroke={INK} strokeWidth={4} fill="none" strokeLinecap="round" />
         <path d="M 8 20 Q 0 30 -14 24" stroke={INK} strokeWidth={4} fill="none" strokeLinecap="round" />
+      </g>
+    ) : relaja ? (
+      // mano abierta y relajada (descansa frente al pecho): palma y encima los dedos separados, pulgar arriba
+      <g>
+        <ellipse cx={2} cy={2} rx={30} ry={27} fill={color} stroke={INK} strokeWidth={6} />
+        {[-0.3, -0.1, 0.1, 0.3].map((a, i) => <rect key={i} x={14} y={-8} width={[40, 47, 45, 37][i]} height={16} rx={8} fill={color} stroke={INK} strokeWidth={5} transform={`translate(0 ${(i - 1.5) * 13}) rotate(${a * abre * 40})`} />)}
+        <ellipse cx={4} cy={2} rx={22} ry={22} fill={color} />
+        <rect x={-4} y={-8} width={34} height={16} rx={8} fill={color} stroke={INK} strokeWidth={5} transform="translate(0 -18) rotate(-50)" />
       </g>
     ) : (
       <g>
@@ -74,16 +82,17 @@ const Mano: React.FC<{ x: number; y: number; ang: number; color: string; senala?
 );
 
 /** Brazo con manga; desde el hombro h hasta la mano m. */
-const Brazo: React.FC<{ h: Pt; m: Pt; lado: number; manga: string; manga2: string; corta: boolean; piel: string; mano: string; senala?: boolean; abre?: number }> = ({ h, m, lado, manga, manga2, corta, piel, mano, senala, abre }) => {
-  const e = codo(h, m, 150, 140, lado);
+const Brazo: React.FC<{ h: Pt; m: Pt; lado: number; manga: string; manga2: string; corta: boolean; piel: string; mano: string; senala?: boolean; abre?: number; codoFijo?: Pt }> = ({ h, m, lado, manga, manga2, corta, piel, mano, senala, abre, codoFijo }) => {
+  const e = codoFijo || codo(h, m, 150, 140, lado);
   const ang = Math.atan2(m[1] - e[1], m[0] - e[0]);
+  const relaja = !!codoFijo && !senala;
   return (
     <g strokeLinecap="round" strokeLinejoin="round" fill="none">
       <path d={`M ${h[0]} ${h[1]} L ${e[0]} ${e[1]} L ${m[0]} ${m[1]}`} stroke={INK} strokeWidth={68} />
       <path d={`M ${e[0]} ${e[1]} L ${m[0]} ${m[1]}`} stroke={corta ? piel : manga} strokeWidth={56} />
       <path d={`M ${h[0]} ${h[1]} L ${e[0]} ${e[1]}`} stroke={manga} strokeWidth={56} />
       {corta ? <path d={`M ${lerp(h[0], e[0], 0.78)} ${lerp(h[1], e[1], 0.78)} L ${e[0]} ${e[1]}`} stroke={manga2} strokeWidth={60} strokeLinecap="butt" /> : <path d={`M ${lerp(e[0], m[0], 0.8)} ${lerp(e[1], m[1], 0.8)} L ${lerp(e[0], m[0], 0.9)} ${lerp(e[1], m[1], 0.9)}`} stroke={manga2} strokeWidth={60} strokeLinecap="butt" />}
-      <Mano x={m[0]} y={m[1]} ang={ang} color={mano} senala={senala} abre={abre} />
+      <Mano x={m[0]} y={m[1]} ang={ang} color={mano} senala={senala} abre={abre} relaja={relaja} />
     </g>
   );
 };
@@ -105,7 +114,8 @@ const Ojo: React.FC<{ x: number; parp: number; mira: Pt; color: string; abre: nu
 };
 
 /** Personaje de medio cuerpo. (x, y) = centro de la cabeza. habla = 0..1 (apertura de boca), apunta = punto en pantalla al que señala. */
-export const Personaje: React.FC<{ f: Ficha; x: number; y: number; t: number; habla: number; apunta: Pt; s?: number; feliz?: number }> = ({ f, x, y, t, habla, apunta, s = 1, feliz = 0 }) => {
+/** pose = la mano libre: «pecho» (descansa frente al pecho), «saluda» (saluda junto a la cara), «arriba» (brazo arriba, festejando). */
+export const Personaje: React.FC<{ f: Ficha; x: number; y: number; t: number; habla: number; apunta: Pt; s?: number; feliz?: number; pose?: string }> = ({ f, x, y, t, habla, apunta, s = 1, feliz = 0, pose = "pecho" }) => {
   const piel = f.piel || "#F2C29B";
   const ropa = f.ropa || { tipo: "playera", color: "#2F7BEA" };
   const mano = f.guantes || piel;
@@ -127,10 +137,12 @@ export const Personaje: React.FC<{ f: Ficha; x: number; y: number; t: number; ha
 
   // hombros y manos (coordenadas relativas al centro de la cabeza)
   const hD: Pt = [128, 190], hI: Pt = [-128, 190];
-  const jab = Math.max(0, osc(t, 1.4)) * 14;
+  const jab = Math.max(0, osc(t, 1.4)) * 4; // la mano que señala apenas se mueve
   const mD: Pt = [clamp(ax, 150, 330) - (ax / dist) * jab * 0.3, clamp(ay, -60, 160) - jab];
   const g1 = osc(t, 0.8, 0.1), g2 = osc(t, 1.3, 0.4);
-  const mI: Pt = [-215 + g1 * 30, 120 - Math.max(0, habla) * 40 + g2 * 35];
+  // la otra mano descansa abierta frente al pecho: codo abajo al costado y antebrazo cruzando suave hacia el centro
+  const eI: Pt = pose === "saluda" ? [-232 + g1 * 3, 160 + g2 * 3] : pose === "arriba" ? [-222 + g1 * 3, 55 + g2 * 3] : [-200 + g1 * 3, 315 + g2 * 2];
+  const mI: Pt = pose === "saluda" ? [-200 + osc(t, 1.6) * 18, -10 + g2 * 4] : pose === "arriba" ? [-196 + g1 * 5, -150 + Math.max(0, osc(t, 1.1)) * -10] : [-62 + g1 * 4, 252 + g2 * 3 - Math.max(0, habla) * 3];
 
   const pelo = f.cabello?.color || "#3A2416";
   const est = f.cabello?.estilo || "corto";
@@ -184,7 +196,7 @@ export const Personaje: React.FC<{ f: Ficha; x: number; y: number; t: number; ha
       {f.accesorio === "panuelo" && <path d="M -55 128 Q 0 150 55 128 L 0 205 Z" fill={f.accesorioColor || "#F0364A"} stroke={INK} strokeWidth={5} strokeLinejoin="round" />}
 
       {/* brazo que se mueve (izquierda de la pantalla) */}
-      <Brazo h={hI} m={mI} lado={-1} manga={manga} manga2={manga2} corta={corta} piel={piel} mano={mano} abre={0.6 + 0.4 * osc(t, 1.1)} />
+      <Brazo h={hI} m={mI} codoFijo={eI} lado={-1} manga={manga} manga2={manga2} corta={corta} piel={piel} mano={mano} abre={0.55 + 0.05 * osc(t, 1.1)} />
 
       {/* cabeza */}
       <g transform={`rotate(${incl + mira[0] * 3})`}>

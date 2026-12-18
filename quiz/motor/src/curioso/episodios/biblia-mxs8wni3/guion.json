@@ -1,0 +1,150 @@
+{
+ "tema": "Biblia",
+ "gancho": {
+  "txt": "8 preguntas de Biblia… ¡la última la fallan casi todos!",
+  "clave": "Biblia"
+ },
+ "cierre": {
+  "txt": "¿En cuántas caíste? Escríbelo abajo",
+  "clave": "caíste"
+ },
+ "preguntas": [
+  {
+   "p": "¿Quién fue el hombre que vivió más años según la Biblia?",
+   "clave": "vivió más años",
+   "opciones": [
+    "Noé",
+    "Adán",
+    "Matusalén"
+   ],
+   "ok": 2,
+   "explica": "Matusalén alcanzó los 969 años de edad.",
+   "tomas": [
+    "Un anciano de barba larga marca un calendario en madera.",
+    "Sus manos arrugadas tiemblan al trazar una raya.",
+    "Un acercamiento muestra muchas marcas acumuladas durante años.",
+    "El anciano sopla el polvo acumulado sobre la madera."
+   ]
+  },
+  {
+   "p": "¿Qué animal habló con la profetisa Balaam en el camino?",
+   "clave": "habló con",
+   "opciones": [
+    "Un asno",
+    "Una serpiente",
+    "Un león"
+   ],
+   "ok": 0,
+   "explica": "Un asno habló milagrosamente para evitar una tragedia.",
+   "tomas": [
+    "Un hombre viaja sobre un asno por un camino estrecho.",
+    "El asno se detiene de golpe levantando mucho polvo.",
+    "El animal abre su boca como si estuviera gritando.",
+    "El hombre retrocede sorprendido cubriéndose con su túnica."
+   ]
+  },
+  {
+   "p": "¿Cuál es el libro más corto de todo el Nuevo Testamento?",
+   "clave": "libro más corto",
+   "opciones": [
+    "Filemón",
+    "2 Juan",
+    "Judas"
+   ],
+   "ok": 1,
+   "explica": "La segunda carta de Juan tiene solo trece versículos.",
+   "tomas": [
+    "Una mano antigua desenrolla un pergamino muy breve.",
+    "La pluma de ave termina de escribir la última palabra.",
+    "El pergamino se cierra con un sello de cera roja.",
+    "Un acercamiento al sello muestra un relieve de cruz."
+   ]
+  },
+  {
+   "p": "¿A qué ciudad intentaba huir Jonás para desobedecer a Dios?",
+   "clave": "intentaba huir",
+   "opciones": [
+    "Tarsis",
+    "Nínive",
+    "Jope"
+   ],
+   "ok": 0,
+   "explica": "Jonás tomó un barco hacia Tarsis pagando su pasaje.",
+   "tomas": [
+    "Un marino suelta una cuerda gruesa en el puerto.",
+    "El barco comienza a alejarse lentamente de la costa.",
+    "Un hombre mira al horizonte con expresión de miedo.",
+    "Las olas golpean rítmicamente el casco del navío: ¡splash!"
+   ]
+  },
+  {
+   "p": "¿Cómo se llamaba el lugar donde Jesús fue crucificado?",
+   "clave": "donde Jesús fue",
+   "opciones": [
+    "Getsemaní",
+    "Gólgota",
+    "Belén"
+   ],
+   "ok": 1,
+   "explica": "Gólgota significa lugar de la calavera en hebreo.",
+   "tomas": [
+    "Una colina árida bajo un cielo gris y tormentoso.",
+    "El viento levanta pequeñas piedras sobre la tierra seca.",
+    "Un acercamiento a una roca con forma peculiar.",
+    "La luz del sol se oculta tras nubes negras."
+   ]
+  },
+  {
+   "p": "¿Quién fue la esposa de Moisés según el libro de Éxodo?",
+   "clave": "esposa de Moisés",
+   "opciones": [
+    "Raquel",
+    "Séfora",
+    "Lea"
+   ],
+   "ok": 1,
+   "explica": "Séfora era la hija del sacerdote de Madián.",
+   "tomas": [
+    "Una mujer llena un cántaro de barro en un pozo.",
+    "El agua brilla intensamente bajo el sol del desierto.",
+    "Ella mira hacia el horizonte esperando a alguien.",
+    "El cántaro se apoya sobre el borde del pozo."
+   ]
+  },
+  {
+   "p": "¿Qué discípulo caminó sobre el agua junto a Jesús?",
+   "clave": "caminó sobre el",
+   "opciones": [
+    "Juan",
+    "Santiago",
+    "Pedro"
+   ],
+   "ok": 2,
+   "explica": "Pedro bajó de la barca y caminó unos pasos.",
+   "tomas": [
+    "Pies descalzos pisan la superficie inestable del mar.",
+    "El agua se ondula bajo el peso del hombre.",
+    "Un relámpago ilumina el rostro de asombro del discípulo.",
+    "Gotas de agua salpican al ritmo de: ¡plop! ¡plop!"
+   ]
+  },
+  {
+   "p": "¿Cuántos años vivió en total la esposa de Abraham, Sara?",
+   "clave": "esposa de Abraham",
+   "opciones": [
+    "100 años",
+    "130 años",
+    "127 años"
+   ],
+   "ok": 2,
+   "explica": "Sara murió a los 127 años en Hebrón.",
+   "tomas": [
+    "Una anciana teje una tela de lana muy fina.",
+    "El hilo se enreda ligeramente entre sus dedos.",
+    "Ella suspira mirando un atardecer naranja y profundo.",
+    "Las agujas de madera chocan suavemente: ¡tic, tac!"
+   ]
+  }
+ ],
+ "deBanco": true
+}
