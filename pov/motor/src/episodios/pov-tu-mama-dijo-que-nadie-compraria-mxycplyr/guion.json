@@ -1,0 +1,670 @@
+{
+ "titulo": "POV: Tu mamá dijo que nadie compraría tus muñecos cabezones… y se vendieron más de mil millones",
+ "premisa": "Un diseñador empieza a fabricar figuras en su cochera tras buscar una alcancía carísima; años después de vender la empresa, la marca se vuelve un fenómeno global gigantesco.",
+ "duracion": 480,
+ "personajes": [
+  {
+   "id": "tu",
+   "nombre": "Tú",
+   "sexo": "m",
+   "look": "30 años en 1998, playera holgada gris, gorra de béisbol azul, lentes de armazón negro, tenis desgastados."
+  },
+  {
+   "id": "rosa",
+   "nombre": "Rosa",
+   "sexo": "f",
+   "look": "58 años, chaleco tejido rojo, cabello canoso corto, lentes colgados al cuello con cadena dorada, postura firme."
+  },
+  {
+   "id": "beto",
+   "nombre": "Beto",
+   "sexo": "m",
+   "look": "40 años, camisa a cuadros verde, bigote espeso, chaleco de mezclilla y reloj digital sencillo."
+  }
+ ],
+ "ganchos": [
+  "Treinta millones de dólares en muñecos, directo a la basura. Y pensar que todo empezó en tu cochera… porque querías una alcancía.",
+  "Tu cochera se llenó de cajas que nadie quería. Años después, la empresa que fundaste tenía el mismo problema… pero de treinta millones de dólares.",
+  "Tu mamá juró que nadie compraría tus muñequitos de plástico. Hoy existen más de mil millones de ellos repartidos por todo el mundo."
+ ],
+ "escenas": [
+  {
+   "id": "s01",
+   "titulo": "GANCHO",
+   "set": "Cochera llena de cajas",
+   "imagen": "Mueves una caja de cartón pesada mientras esquivas cajas amontonadas hasta el techo.",
+   "lineas": [
+    {
+     "id": "s01a",
+     "quien": "nar",
+     "txt": "Treinta millones de dólares en muñecos, directo a la basura. Y pensar que todo empezó en tu cochera… porque querías una alcancía."
+    },
+    {
+     "id": "s01b",
+     "quien": "rosa",
+     "txt": "Están muy bonitos, mijo. Pero la verdad, nadie te va a comprar esas cosas cabezonas."
+    },
+    {
+     "id": "s01c",
+     "quien": "nar",
+     "txt": "Esta historia está inspirada en algo que pasó de verdad."
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "titulo": "QUIÉN ERES",
+   "set": "Taller de diseño",
+   "imagen": "Dibujas un boceto de playera con un lápiz mientras miras pantallas con juguetes vintage.",
+   "lineas": [
+    {
+     "id": "s02a",
+     "quien": "nar",
+     "txt": "Año 1998, en un pequeño pueblo del estado de Washington, Estados Unidos."
+    },
+    {
+     "id": "s02b",
+     "quien": "nar",
+     "txt": "Te dedicas a diseñar playeras de día y a juntar juguetes viejos de noche."
+    },
+    {
+     "id": "s02c",
+     "quien": "nar",
+     "txt": "Un día buscas en internet una alcancía antigua de la mascota de un famoso restaurante de hamburguesas."
+    },
+    {
+     "id": "s02d",
+     "quien": "nar",
+     "txt": "Está carísima. Piden una fortuna por un pedazo de plástico con cara de hamburguesero feliz."
+    },
+    {
+     "id": "s02e",
+     "quien": "rosa",
+     "txt": "Mijo, tienes treinta juguetes y un solo pantalón bueno. Algo estás haciendo mal."
+    },
+    {
+     "id": "s02f",
+     "quien": "nar",
+     "txt": "No te enojas. Porque tu mamá tiene razón: el pantalón también está roto."
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "titulo": "LA IDEA QUE NADIE ENTENDIÓ",
+   "set": "Comedor de la mamá",
+   "imagen": "Muestras un boceto en papel a tu mamá mientras ella sirve café de una cafetera de cristal.",
+   "lineas": [
+    {
+     "id": "s03a",
+     "quien": "tu",
+     "txt": "Si esa alcancía vieja cuesta tanto, mejor pago la licencia y mando a hacer las mías."
+    },
+    {
+     "id": "s03b",
+     "quien": "rosa",
+     "txt": "¿Pagar miles de dólares por fabricar juguetes que nadie pidió? Te pegó fuerte el sol, mijo."
+    },
+    {
+     "id": "s03c",
+     "quien": "tu",
+     "txt": "Van a ser muñecos cabezones, mamá. Van a sacudir la cabeza con el viento."
+    },
+    {
+     "id": "s03d",
+     "quien": "rosa",
+     "txt": "Ay, corazón. Parecen monos encajonados. Ojalá me equivoque."
+    },
+    {
+     "id": "s03e",
+     "quien": "nar",
+     "txt": "Tu mamá se persigna. Tú ya estás dibujando el primero en una servilleta, con la cabeza tan grande que no cabe en el papel."
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "titulo": "EL SALTO AL VACÍO",
+   "set": "Oficina vacía",
+   "imagen": "Firmas una carta de renuncia y la pones dentro de un sobre sobre un escritorio de madera.",
+   "lineas": [
+    {
+     "id": "s04a",
+     "quien": "nar",
+     "txt": "Renuncias a tu empleo seguro como diseñador sin dudarlo dos veces."
+    },
+    {
+     "id": "s04b",
+     "quien": "nar",
+     "txt": "Pones tus ahorros en la mesa, consigues la licencia de la mascota y mandas a hacer tus propios muñecos."
+    },
+    {
+     "id": "s04c",
+     "quien": "nar",
+     "txt": "Llegan las cajas con tu marca nueva: Cabezones."
+    },
+    {
+     "id": "s04d",
+     "quien": "nar",
+     "txt": "Tu cochera queda tan apretada que ni un gato encuentra espacio para pasar."
+    },
+    {
+     "id": "s04e",
+     "quien": "rosa",
+     "txt": "¿Y mi lavadora? ¿Dónde quedó mi lavadora?"
+    },
+    {
+     "id": "s04f",
+     "quien": "nar",
+     "txt": "Está ahí, mamá. Atrás de cuatro torres de cajas y de tu futuro entero."
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "titulo": "LOS PRIMEROS FRACASOS",
+   "set": "Cochera llena de cajas",
+   "imagen": "Cuentas facturas impresas mientras te apoyas en una pila alta de cajas de cartón.",
+   "lineas": [
+    {
+     "id": "s05a",
+     "quien": "nar",
+     "txt": "Pasan los meses y el entusiasmo inicial se empieza a enfriar por completo."
+    },
+    {
+     "id": "s05b",
+     "quien": "nar",
+     "txt": "Algunas tiendas te piden mercancía, la venden… y a la hora de pagarte, no contestan ni el teléfono."
+    },
+    {
+     "id": "s05c",
+     "quien": "tu",
+     "txt": "Tengo la cochera llena de plástico y la cuenta de banco vacía. Esto es una pesadilla."
+    },
+    {
+     "id": "s05d",
+     "quien": "rosa",
+     "txt": "Te lo dije con cariño, mijo. Ni vendiendo tamales en la esquina te quedas con tanto inventario."
+    },
+    {
+     "id": "s05e",
+     "quien": "nar",
+     "txt": "En las noches abres la cochera, prendes el foco y los ves ahí, todos moviendo la cabeza. Como si te dijeran que no."
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "titulo": "LA OPORTUNIDAD",
+   "set": "Cochera llena de cajas",
+   "imagen": "Lees un contrato en papel mientras sostienes un teléfono de cable contra tu oreja.",
+   "lineas": [
+    {
+     "id": "s06a",
+     "quien": "nar",
+     "txt": "De pronto, aparece una gran oportunidad: los derechos para una película de comedia de espías."
+    },
+    {
+     "id": "s06b",
+     "quien": "nar",
+     "txt": "Te piden cinco mil dólares de garantía inicial para dejarte fabricar las figuras."
+    },
+    {
+     "id": "s06c",
+     "quien": "tu",
+     "txt": "Cinco mil dólares es una locura absoluta. Si fallo aquí, me quedo en la calle."
+    },
+    {
+     "id": "s06d",
+     "quien": "nar",
+     "txt": "Firmas el contrato temblando, pero con el coraje de quien no tiene nada que perder."
+    },
+    {
+     "id": "s06e",
+     "quien": "rosa",
+     "txt": "Con eso arreglas el techo, cambias la estufa y todavía te sobra para un psicólogo."
+    },
+    {
+     "id": "s06f",
+     "quien": "nar",
+     "txt": "Lo piensas toda la noche. Y en la mañana llamas por teléfono."
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "titulo": "EL TRUCO QUE FUNCIONÓ",
+   "set": "Cochera llena de cajas",
+   "imagen": "Empacas muñecos en cajas pequeñas con cinta adhesiva a toda velocidad junto a un amigo.",
+   "lineas": [
+    {
+     "id": "s07a",
+     "quien": "nar",
+     "txt": "Lanzas la línea del agente secreto cabezón y el teléfono de la cochera no para de sonar."
+    },
+    {
+     "id": "s07b",
+     "quien": "nar",
+     "txt": "Vendes unos cien mil muñecos directo desde tu cochera, entre la lavadora y la bici sin llanta."
+    },
+    {
+     "id": "s07c",
+     "quien": "tu",
+     "txt": "¡Cien mil unidades! Ya no cabemos ni para cenar, mamá."
+    },
+    {
+     "id": "s07d",
+     "quien": "rosa",
+     "txt": "Sigo pensando que están feos, pero al menos la renta de este mes ya se pagó."
+    },
+    {
+     "id": "s07e",
+     "quien": "nar",
+     "txt": "Tu mamá termina pegando etiquetas en la mesa de la cocina. Cobra en café y en decir: esta caja va chueca."
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "titulo": "CRECE ESCALÓN UNO",
+   "set": "Taller amplio",
+   "imagen": "Colocas una figura de un taquero con bigote junto a una de un perro coleccionable.",
+   "lineas": [
+    {
+     "id": "s08a",
+     "quien": "nar",
+     "txt": "Diseñas tus propios personajes originales para no depender de licencias ajenas todo el tiempo."
+    },
+    {
+     "id": "s08b",
+     "quien": "nar",
+     "txt": "Creas un taquero con su trompo, un perro sonriente y hasta una abuelita con su rodillo."
+    },
+    {
+     "id": "s08c",
+     "quien": "tu",
+     "txt": "La gente adora estas figuras originales. Tienen corazón y humor."
+    },
+    {
+     "id": "s08d",
+     "quien": "nar",
+     "txt": "Las tiendas de regalos pequeñas empiezan a pedir surtidos completos cada tres semanas."
+    },
+    {
+     "id": "s08e",
+     "quien": "rosa",
+     "txt": "La abuelita del rodillo se parece a mí. ¿Me vas a pagar o nada más me vas a copiar la cara?"
+    },
+    {
+     "id": "s08f",
+     "quien": "nar",
+     "txt": "Le pagas con el primer muñeco de la caja. Lo pone junto a la televisión y le presume a todas las vecinas."
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "titulo": "EL CANSANCIO Y LA DECISIÓN",
+   "set": "Oficina pequeña",
+   "imagen": "Te tallas los ojos cansado frente a una montaña de cajas y planillas de envíos.",
+   "lineas": [
+    {
+     "id": "s09a",
+     "quien": "nar",
+     "txt": "Pasan los años. Para el dos mil cinco estás completamente agotado de lidiar con embarques y facturas."
+    },
+    {
+     "id": "s09b",
+     "quien": "nar",
+     "txt": "Beto, un conocido del sector con ganas de comerse al mundo, toca a tu puerta."
+    },
+    {
+     "id": "s09c",
+     "quien": "beto",
+     "txt": "Véndeme la marca Cabezones. Yo tengo los contactos para hacerla explotar a nivel mundial."
+    },
+    {
+     "id": "s09d",
+     "quien": "tu",
+     "txt": "Trato hecho. Me retiro contento, logré más de lo que jamás soñé en esa cochera."
+    },
+    {
+     "id": "s09e",
+     "quien": "nar",
+     "txt": "Esa tarde bajas la cortina de la cochera. Por primera vez en siete años, cabe el carro."
+    },
+    {
+     "id": "s09f",
+     "quien": "rosa",
+     "txt": "¿Y ahora qué vas a hacer, mijo? Porque la lavadora ya la recuperé y no la presto."
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "titulo": "DESDE AFUERA",
+   "set": "Porche de casa",
+   "imagen": "Tomas limonada en una mecedora mientras lees una revista de negocios con calma.",
+   "lineas": [
+    {
+     "id": "s10a",
+     "quien": "nar",
+     "txt": "A partir de dos mil cinco ves todo el partido sentado cómodamente desde las tribunas."
+    },
+    {
+     "id": "s10b",
+     "quien": "nar",
+     "txt": "Tu conocido Beto toma el mando de la empresa y decide cambiar la estrategia por completo."
+    },
+    {
+     "id": "s10c",
+     "quien": "rosa",
+     "txt": "Mira mijo, en las noticias dicen que ese muchacho Beto va a cambiar el diseño de tus monitos."
+    },
+    {
+     "id": "s10d",
+     "quien": "tu",
+     "txt": "A ver qué inventa. Ya no es mi barco, pero le deseo lo mejor."
+    },
+    {
+     "id": "s10e",
+     "quien": "nar",
+     "txt": "Cada vez que pasas por una juguetería te asomas al aparador. Nada más a ver si todavía mueven la cabeza."
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "titulo": "EL CAMBIO DE DISEÑO",
+   "set": "Porche de casa",
+   "imagen": "Miras la pantalla de una computadora portátil donde aparece un muñeco de vinil cabezón con ojos negros.",
+   "lineas": [
+    {
+     "id": "s11a",
+     "quien": "nar",
+     "txt": "En dos mil diez, Beto presenta un nuevo modelo: figuras de vinil, cabezonas, con ojos negros y redondos."
+    },
+    {
+     "id": "s11b",
+     "quien": "nar",
+     "txt": "Al principio los fans veteranos pegan el grito en el cielo y odian el rediseño radical."
+    },
+    {
+     "id": "s11c",
+     "quien": "rosa",
+     "txt": "¡Válgame Dios! Parecen lechuzas desveladas con esos ojotes negros."
+    },
+    {
+     "id": "s11d",
+     "quien": "tu",
+     "txt": "Está raro el diseño, pero tiene algo pegajoso. A ver cómo reacciona el mercado."
+    },
+    {
+     "id": "s11e",
+     "quien": "nar",
+     "txt": "En los foros escriben que es feo, que es una burla, que nadie lo va a comprar. Tú ya habías oído esa frase. En tu propia cochera."
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "titulo": "CRECE ESCALÓN DOS",
+   "set": "Porche de casa",
+   "imagen": "Observas un catálogo impreso lleno de licencias de cómics, cine y deportes.",
+   "lineas": [
+    {
+     "id": "s12a",
+     "quien": "nar",
+     "txt": "El odio inicial se convierte en una fiebre salvaje de coleccionistas en todo el planeta."
+    },
+    {
+     "id": "s12b",
+     "quien": "nar",
+     "txt": "El nuevo muñeco de ojos negros se transforma de la noche a la mañana en el producto más vendido."
+    },
+    {
+     "id": "s12c",
+     "quien": "nar",
+     "txt": "Las tiendas departamentales llenan pasillos enteros solo con estas figuras cuadradas."
+    },
+    {
+     "id": "s12d",
+     "quien": "nar",
+     "txt": "Lo que empezó en tu cochera ahora está en tiendas de medio mundo."
+    },
+    {
+     "id": "s12e",
+     "quien": "nar",
+     "txt": "Los mismos que juraron nunca comprar uno, ahora buscan el que les falta para completar la colección."
+    },
+    {
+     "id": "s12f",
+     "quien": "rosa",
+     "txt": "Tu primo se burlaba de ti. Hoy tiene cuarenta y no deja que nadie los desempolve."
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "titulo": "CRECE ESCALÓN TRES",
+   "set": "Porche de casa",
+   "imagen": "Lees un periódico financiero con el titular de ventas récord marcado en rojo.",
+   "lineas": [
+    {
+     "id": "s13a",
+     "quien": "nar",
+     "txt": "En el año dos mil veintiuno, todos quieren uno en su repisa, su oficina y hasta en su pastel de bodas."
+    },
+    {
+     "id": "s13b",
+     "quien": "nar",
+     "txt": "La empresa pasa de los mil millones de dólares en ventas en un solo año."
+    },
+    {
+     "id": "s13c",
+     "quien": "tu",
+     "txt": "¡Mil millones de dólares! Mamá, y tú decías que nadie los iba a querer."
+    },
+    {
+     "id": "s13d",
+     "quien": "rosa",
+     "txt": "Bueno mijo, la gente en este mundo está más loca de lo que yo pensaba."
+    },
+    {
+     "id": "s13e",
+     "quien": "nar",
+     "txt": "Tú sacas la calculadora del cajón. No le caben tantos ceros, así que la vuelves a guardar."
+    }
+   ]
+  },
+  {
+   "id": "s14",
+   "titulo": "EL GOLPE MÁS FUERTE",
+   "set": "Porche de casa",
+   "imagen": "Miras noticias en la televisión sobre contenedores marítimos amontonados en bodegas gigantes.",
+   "lineas": [
+    {
+     "id": "s14a",
+     "quien": "nar",
+     "txt": "Y justo cuando parecía que nada podía salir mal, a la empresa le pasó lo mismo que a tu cochera."
+    },
+    {
+     "id": "s14b",
+     "quien": "nar",
+     "txt": "En dos mil veintitrés tiene tantos muñecos guardados que ya no le caben en las bodegas."
+    },
+    {
+     "id": "s14c",
+     "quien": "nar",
+     "txt": "Tienen que rentar contenedores solo para meter lo que sobra."
+    },
+    {
+     "id": "s14d",
+     "quien": "nar",
+     "txt": "El costo de mantener almacenadas esas cajas empieza a comerse las ganancias de la compañía."
+    },
+    {
+     "id": "s14e",
+     "quien": "tu",
+     "txt": "Cajas hasta el techo y nadie que las saque. Yo ya viví esa película, mamá. Nada más que con menos ceros."
+    }
+   ]
+  },
+  {
+   "id": "s15",
+   "titulo": "LA DECISIÓN INSÓLITA",
+   "set": "Porche de casa",
+   "imagen": "Sostienes una taza de café mientras miras sorprendido un artículo de prensa en tu tableta.",
+   "lineas": [
+    {
+     "id": "s15a",
+     "quien": "nar",
+     "txt": "La empresa hace la cuenta y toma una decisión que deja a todos con la boca abierta."
+    },
+    {
+     "id": "s15b",
+     "quien": "nar",
+     "txt": "Deshacerse de entre treinta y treinta y seis millones de dólares en muñecos."
+    },
+    {
+     "id": "s15c",
+     "quien": "tu",
+     "txt": "Guardarlos costaba más caro que destruirlos. Es increíble la dimensión de esta locura."
+    },
+    {
+     "id": "s15d",
+     "quien": "rosa",
+     "txt": "Tirar millones a la basura... ni cuando tiraba la comida fea de tu papá vi algo semejante."
+    },
+    {
+     "id": "s15e",
+     "quien": "nar",
+     "txt": "Tú te quedas callado. Te acuerdas de aquellas cajas que nadie quería y que no tiraste, porque no te alcanzaba ni para el camión de la basura."
+    }
+   ]
+  },
+  {
+   "id": "s16",
+   "titulo": "EL RÉCORD HISTÓRICO",
+   "set": "Taller de diseño",
+   "imagen": "Limpias el polvo de una de las primeras figuras que fabricaste en 1998 en tu repisa.",
+   "lineas": [
+    {
+     "id": "s16a",
+     "quien": "nar",
+     "txt": "Cualquiera pensaría que ahí se acabó todo. Pues no."
+    },
+    {
+     "id": "s16b",
+     "quien": "nar",
+     "txt": "En el año dos mil veinticinco, la empresa supera la barrera de mil millones de figuras vendidas."
+    },
+    {
+     "id": "s16c",
+     "quien": "nar",
+     "txt": "Mil millones. Si cada uno saludara con la cabeza, se sentiría el aire hasta tu casa."
+    },
+    {
+     "id": "s16d",
+     "quien": "tu",
+     "txt": "Pensar que todo nació buscando una alcancía usada de hamburguesas en internet."
+    },
+    {
+     "id": "s16e",
+     "quien": "rosa",
+     "txt": "¿Mil millones? Entonces la que estaba mal era yo. Pero no lo vayas a andar contando."
+    }
+   ]
+  },
+  {
+   "id": "s17",
+   "titulo": "MIRANDO ATRÁS",
+   "set": "Comedor de la mamá",
+   "imagen": "Colocas una figura vieja del taquero al lado de una taza de té que sirve tu mamá.",
+   "lineas": [
+    {
+     "id": "s17a",
+     "quien": "nar",
+     "txt": "Miras el camino recorrido desde tu cochera apretada hasta las tiendas de todo el globo."
+    },
+    {
+     "id": "s17b",
+     "quien": "rosa",
+     "txt": "Tenías razón, mijo. No entendía nada, pero qué bueno que no me hiciste caso."
+    },
+    {
+     "id": "s17c",
+     "quien": "tu",
+     "txt": "El secreto fue arriesgarse cuando todos decían que era una pérdida de tiempo."
+    },
+    {
+     "id": "s17d",
+     "quien": "nar",
+     "txt": "Vendiste a tiempo, disfrutaste la travesía y dejaste una huella gigante en la cultura popular."
+    },
+    {
+     "id": "s17e",
+     "quien": "rosa",
+     "txt": "Nada más te digo una cosa: si hubieras guardado el pantalón bueno, también ya sería de colección."
+    }
+   ]
+  },
+  {
+   "id": "s18",
+   "titulo": "¿QUÉ SE APRENDE?",
+   "set": "Taller de diseño",
+   "imagen": "Acomodas tus bocetos originales en una carpeta de cuero sobre tu mesa de trabajo.",
+   "lineas": [
+    {
+     "id": "s18a",
+     "quien": "nar",
+     "txt": "Primero: la intuición personal vale más que la duda de diez expertos juntos."
+    },
+    {
+     "id": "s18b",
+     "quien": "nar",
+     "txt": "Segundo: saber retirarse cuando la chispa se apaga es tan vital como saber empezar."
+    },
+    {
+     "id": "s18c",
+     "quien": "nar",
+     "txt": "Y tercero: hasta las ideas que parecen chiste pueden mover miles de millones de dólares."
+    }
+   ]
+  },
+  {
+   "id": "s19",
+   "titulo": "EL FINAL",
+   "set": "Porche de casa",
+   "imagen": "Sonríes a la cámara sosteniendo el primer prototipo hecho a mano de tu cochera.",
+   "lineas": [
+    {
+     "id": "s19a",
+     "quien": "nar",
+     "txt": "Hoy tu primer muñeco cabezón descansa tranquilo en tu repisa como el mejor recuerdo."
+    },
+    {
+     "id": "s19b",
+     "quien": "tu",
+     "txt": "Valió cada caja cargada y cada noche sin dormir en esa pequeña cochera."
+    },
+    {
+     "id": "s19c",
+     "quien": "nar",
+     "txt": "Si pudieras crear una figura de vinil de algo absurdo de tu vida, ¿de qué la harías? Cuéntame en los comentarios."
+    }
+   ]
+  }
+ ],
+ "youtube": {
+  "titulo": "POV: Tu mamá dijo que nadie compraría tus muñecos cabezones… y se vendieron más de mil millones",
+  "descripcion": "Una historia inspirada en un caso real. Buscabas una alcancía vieja, estaba carísima y decidiste hacer la tuya en la cochera. Tu mamá dijo que nadie compraría esos muñecos cabezones. Lo que pasó después no lo vio venir nadie, ni ella.",
+  "hashtags": [
+   "#pov",
+   "#historias",
+   "#emprendimiento",
+   "#muñecos",
+   "#lavueltadetuvida"
+  ]
+ }
+}

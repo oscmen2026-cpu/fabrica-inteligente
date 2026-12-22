@@ -1,0 +1,616 @@
+{
+ "fps": 30,
+ "total": 17108,
+ "escenas": [
+  {
+   "id": "s01",
+   "s": 0,
+   "e": 17.3,
+   "a": 0.3,
+   "audio": "ep/pov-tu-mama-dijo-que-nadie-compraria-mxycplyr/voz/s01.wav"
+  },
+  {
+   "id": "s02",
+   "s": 17.3,
+   "e": 48.933,
+   "a": 17.6,
+   "audio": "ep/pov-tu-mama-dijo-que-nadie-compraria-mxycplyr/voz/s02.wav"
+  },
+  {
+   "id": "s03",
+   "s": 48.933,
+   "e": 74.067,
+   "a": 49.233,
+   "audio": "ep/pov-tu-mama-dijo-que-nadie-compraria-mxycplyr/voz/s03.wav"
+  },
+  {
+   "id": "s04",
+   "s": 74.067,
+   "e": 99.267,
+   "a": 74.367,
+   "audio": "ep/pov-tu-mama-dijo-que-nadie-compraria-mxycplyr/voz/s04.wav"
+  },
+  {
+   "id": "s05",
+   "s": 99.267,
+   "e": 129.067,
+   "a": 99.567,
+   "audio": "ep/pov-tu-mama-dijo-que-nadie-compraria-mxycplyr/voz/s05.wav"
+  },
+  {
+   "id": "s06",
+   "s": 129.067,
+   "e": 165.333,
+   "a": 129.367,
+   "audio": "ep/pov-tu-mama-dijo-que-nadie-compraria-mxycplyr/voz/s06.wav"
+  },
+  {
+   "id": "s07",
+   "s": 165.333,
+   "e": 197.833,
+   "a": 165.633,
+   "audio": "ep/pov-tu-mama-dijo-que-nadie-compraria-mxycplyr/voz/s07.wav"
+  },
+  {
+   "id": "s08",
+   "s": 197.833,
+   "e": 237.667,
+   "a": 198.133,
+   "audio": "ep/pov-tu-mama-dijo-que-nadie-compraria-mxycplyr/voz/s08.wav"
+  },
+  {
+   "id": "s09",
+   "s": 237.667,
+   "e": 277.8,
+   "a": 237.967,
+   "audio": "ep/pov-tu-mama-dijo-que-nadie-compraria-mxycplyr/voz/s09.wav"
+  },
+  {
+   "id": "s10",
+   "s": 277.8,
+   "e": 308.1,
+   "a": 278.1,
+   "audio": "ep/pov-tu-mama-dijo-que-nadie-compraria-mxycplyr/voz/s10.wav"
+  },
+  {
+   "id": "s11",
+   "s": 308.1,
+   "e": 345.533,
+   "a": 308.4,
+   "audio": "ep/pov-tu-mama-dijo-que-nadie-compraria-mxycplyr/voz/s11.wav"
+  },
+  {
+   "id": "s12",
+   "s": 345.533,
+   "e": 382.6,
+   "a": 345.833,
+   "audio": "ep/pov-tu-mama-dijo-que-nadie-compraria-mxycplyr/voz/s12.wav"
+  },
+  {
+   "id": "s13",
+   "s": 382.6,
+   "e": 414.667,
+   "a": 382.9,
+   "audio": "ep/pov-tu-mama-dijo-que-nadie-compraria-mxycplyr/voz/s13.wav"
+  },
+  {
+   "id": "s14",
+   "s": 414.667,
+   "e": 442.8,
+   "a": 414.967,
+   "audio": "ep/pov-tu-mama-dijo-que-nadie-compraria-mxycplyr/voz/s14.wav"
+  },
+  {
+   "id": "s15",
+   "s": 442.8,
+   "e": 477.7,
+   "a": 443.1,
+   "audio": "ep/pov-tu-mama-dijo-que-nadie-compraria-mxycplyr/voz/s15.wav"
+  },
+  {
+   "id": "s16",
+   "s": 477.7,
+   "e": 504.4,
+   "a": 478,
+   "audio": "ep/pov-tu-mama-dijo-que-nadie-compraria-mxycplyr/voz/s16.wav"
+  },
+  {
+   "id": "s17",
+   "s": 504.4,
+   "e": 533.267,
+   "a": 504.7,
+   "audio": "ep/pov-tu-mama-dijo-que-nadie-compraria-mxycplyr/voz/s17.wav"
+  },
+  {
+   "id": "s18",
+   "s": 533.267,
+   "e": 550.467,
+   "a": 533.567,
+   "audio": "ep/pov-tu-mama-dijo-que-nadie-compraria-mxycplyr/voz/s18.wav"
+  },
+  {
+   "id": "s19",
+   "s": 550.467,
+   "e": 570.267,
+   "a": 550.767,
+   "audio": "ep/pov-tu-mama-dijo-que-nadie-compraria-mxycplyr/voz/s19.wav"
+  }
+ ],
+ "voz": {
+  "s01a": {
+   "s": 0.3,
+   "e": 7.865,
+   "quien": "nar"
+  },
+  "s01b": {
+   "s": 7.965,
+   "e": 13.011,
+   "quien": "rosa"
+  },
+  "s01c": {
+   "s": 13.111,
+   "e": 16.592,
+   "quien": "nar"
+  },
+  "s02a": {
+   "s": 17.6,
+   "e": 22.071,
+   "quien": "nar"
+  },
+  "s02b": {
+   "s": 22.171,
+   "e": 26.7,
+   "quien": "nar"
+  },
+  "s02c": {
+   "s": 26.8,
+   "e": 32.985,
+   "quien": "nar"
+  },
+  "s02d": {
+   "s": 33.085,
+   "e": 38.642,
+   "quien": "nar"
+  },
+  "s02e": {
+   "s": 38.742,
+   "e": 43.671,
+   "quien": "rosa"
+  },
+  "s02f": {
+   "s": 43.771,
+   "e": 48.242,
+   "quien": "nar"
+  },
+  "s03a": {
+   "s": 49.233,
+   "e": 53.887,
+   "quien": "tu"
+  },
+  "s03b": {
+   "s": 53.987,
+   "e": 59.002,
+   "quien": "rosa"
+  },
+  "s03c": {
+   "s": 59.102,
+   "e": 63.187,
+   "quien": "tu"
+  },
+  "s03d": {
+   "s": 63.287,
+   "e": 66.649,
+   "quien": "rosa"
+  },
+  "s03e": {
+   "s": 66.749,
+   "e": 73.365,
+   "quien": "nar"
+  },
+  "s04a": {
+   "s": 74.367,
+   "e": 78.274,
+   "quien": "nar"
+  },
+  "s04b": {
+   "s": 78.374,
+   "e": 84.284,
+   "quien": "nar"
+  },
+  "s04c": {
+   "s": 84.384,
+   "e": 87.262,
+   "quien": "nar"
+  },
+  "s04d": {
+   "s": 87.362,
+   "e": 91.702,
+   "quien": "nar"
+  },
+  "s04e": {
+   "s": 91.802,
+   "e": 94.355,
+   "quien": "rosa"
+  },
+  "s04f": {
+   "s": 94.455,
+   "e": 98.579,
+   "quien": "nar"
+  },
+  "s05a": {
+   "s": 99.567,
+   "e": 104.13,
+   "quien": "nar"
+  },
+  "s05b": {
+   "s": 104.23,
+   "e": 110.216,
+   "quien": "nar"
+  },
+  "s05c": {
+   "s": 110.316,
+   "e": 115.505,
+   "quien": "tu"
+  },
+  "s05d": {
+   "s": 115.605,
+   "e": 121.363,
+   "quien": "rosa"
+  },
+  "s05e": {
+   "s": 121.463,
+   "e": 128.359,
+   "quien": "nar"
+  },
+  "s06a": {
+   "s": 129.367,
+   "e": 136.056,
+   "quien": "nar"
+  },
+  "s06b": {
+   "s": 136.156,
+   "e": 142.039,
+   "quien": "nar"
+  },
+  "s06c": {
+   "s": 142.139,
+   "e": 147.821,
+   "quien": "tu"
+  },
+  "s06d": {
+   "s": 147.921,
+   "e": 153.938,
+   "quien": "nar"
+  },
+  "s06e": {
+   "s": 154.038,
+   "e": 159.988,
+   "quien": "rosa"
+  },
+  "s06f": {
+   "s": 160.088,
+   "e": 164.627,
+   "quien": "nar"
+  },
+  "s07a": {
+   "s": 165.633,
+   "e": 172.171,
+   "quien": "nar"
+  },
+  "s07b": {
+   "s": 172.271,
+   "e": 179.224,
+   "quien": "nar"
+  },
+  "s07c": {
+   "s": 179.324,
+   "e": 183.511,
+   "quien": "tu"
+  },
+  "s07d": {
+   "s": 183.611,
+   "e": 189.32,
+   "quien": "rosa"
+  },
+  "s07e": {
+   "s": 189.42,
+   "e": 197.133,
+   "quien": "nar"
+  },
+  "s08a": {
+   "s": 198.133,
+   "e": 204.937,
+   "quien": "nar"
+  },
+  "s08b": {
+   "s": 205.037,
+   "e": 211.368,
+   "quien": "nar"
+  },
+  "s08c": {
+   "s": 211.468,
+   "e": 216.241,
+   "quien": "tu"
+  },
+  "s08d": {
+   "s": 216.341,
+   "e": 222.604,
+   "quien": "nar"
+  },
+  "s08e": {
+   "s": 222.704,
+   "e": 229.305,
+   "quien": "rosa"
+  },
+  "s08f": {
+   "s": 229.405,
+   "e": 236.953,
+   "quien": "nar"
+  },
+  "s09a": {
+   "s": 237.967,
+   "e": 245.477,
+   "quien": "nar"
+  },
+  "s09b": {
+   "s": 245.577,
+   "e": 251.412,
+   "quien": "nar"
+  },
+  "s09c": {
+   "s": 251.512,
+   "e": 258.185,
+   "quien": "beto"
+  },
+  "s09d": {
+   "s": 258.285,
+   "e": 264.259,
+   "quien": "tu"
+  },
+  "s09e": {
+   "s": 264.359,
+   "e": 270.893,
+   "quien": "nar"
+  },
+  "s09f": {
+   "s": 270.993,
+   "e": 277.107,
+   "quien": "rosa"
+  },
+  "s10a": {
+   "s": 278.1,
+   "e": 283.793,
+   "quien": "nar"
+  },
+  "s10b": {
+   "s": 283.893,
+   "e": 289.835,
+   "quien": "nar"
+  },
+  "s10c": {
+   "s": 289.935,
+   "e": 296.126,
+   "quien": "rosa"
+  },
+  "s10d": {
+   "s": 296.226,
+   "e": 300.424,
+   "quien": "tu"
+  },
+  "s10e": {
+   "s": 300.524,
+   "e": 307.4,
+   "quien": "nar"
+  },
+  "s11a": {
+   "s": 308.4,
+   "e": 316.399,
+   "quien": "nar"
+  },
+  "s11b": {
+   "s": 316.499,
+   "e": 323.27,
+   "quien": "nar"
+  },
+  "s11c": {
+   "s": 323.37,
+   "e": 328.621,
+   "quien": "rosa"
+  },
+  "s11d": {
+   "s": 328.721,
+   "e": 334.913,
+   "quien": "tu"
+  },
+  "s11e": {
+   "s": 335.013,
+   "e": 344.82,
+   "quien": "nar"
+  },
+  "s12a": {
+   "s": 345.833,
+   "e": 351.899,
+   "quien": "nar"
+  },
+  "s12b": {
+   "s": 351.999,
+   "e": 358.579,
+   "quien": "nar"
+  },
+  "s12c": {
+   "s": 358.679,
+   "e": 364.552,
+   "quien": "nar"
+  },
+  "s12d": {
+   "s": 364.652,
+   "e": 369.241,
+   "quien": "nar"
+  },
+  "s12e": {
+   "s": 369.341,
+   "e": 376.177,
+   "quien": "nar"
+  },
+  "s12f": {
+   "s": 376.277,
+   "e": 381.893,
+   "quien": "rosa"
+  },
+  "s13a": {
+   "s": 382.9,
+   "e": 390.502,
+   "quien": "nar"
+  },
+  "s13b": {
+   "s": 390.602,
+   "e": 396.104,
+   "quien": "nar"
+  },
+  "s13c": {
+   "s": 396.204,
+   "e": 401.636,
+   "quien": "tu"
+  },
+  "s13d": {
+   "s": 401.736,
+   "e": 407.098,
+   "quien": "rosa"
+  },
+  "s13e": {
+   "s": 407.198,
+   "e": 413.96,
+   "quien": "nar"
+  },
+  "s14a": {
+   "s": 414.967,
+   "e": 420.793,
+   "quien": "nar"
+  },
+  "s14b": {
+   "s": 420.893,
+   "e": 426.207,
+   "quien": "nar"
+  },
+  "s14c": {
+   "s": 426.307,
+   "e": 430.082,
+   "quien": "nar"
+  },
+  "s14d": {
+   "s": 430.182,
+   "e": 435.724,
+   "quien": "nar"
+  },
+  "s14e": {
+   "s": 435.824,
+   "e": 442.107,
+   "quien": "tu"
+  },
+  "s15a": {
+   "s": 443.1,
+   "e": 448.996,
+   "quien": "nar"
+  },
+  "s15b": {
+   "s": 449.096,
+   "e": 454.531,
+   "quien": "nar"
+  },
+  "s15c": {
+   "s": 454.631,
+   "e": 460.725,
+   "quien": "tu"
+  },
+  "s15d": {
+   "s": 460.825,
+   "e": 467.182,
+   "quien": "rosa"
+  },
+  "s15e": {
+   "s": 467.282,
+   "e": 477,
+   "quien": "nar"
+  },
+  "s16a": {
+   "s": 478,
+   "e": 481.416,
+   "quien": "nar"
+  },
+  "s16b": {
+   "s": 481.516,
+   "e": 487.613,
+   "quien": "nar"
+  },
+  "s16c": {
+   "s": 487.713,
+   "e": 493.095,
+   "quien": "nar"
+  },
+  "s16d": {
+   "s": 493.195,
+   "e": 498.22,
+   "quien": "tu"
+  },
+  "s16e": {
+   "s": 498.32,
+   "e": 503.702,
+   "quien": "rosa"
+  },
+  "s17a": {
+   "s": 504.7,
+   "e": 510.238,
+   "quien": "nar"
+  },
+  "s17b": {
+   "s": 510.338,
+   "e": 515.223,
+   "quien": "rosa"
+  },
+  "s17c": {
+   "s": 515.323,
+   "e": 520.267,
+   "quien": "tu"
+  },
+  "s17d": {
+   "s": 520.367,
+   "e": 526.321,
+   "quien": "nar"
+  },
+  "s17e": {
+   "s": 526.421,
+   "e": 532.552,
+   "quien": "rosa"
+  },
+  "s18a": {
+   "s": 533.567,
+   "e": 538.52,
+   "quien": "nar"
+  },
+  "s18b": {
+   "s": 538.62,
+   "e": 543.994,
+   "quien": "nar"
+  },
+  "s18c": {
+   "s": 544.094,
+   "e": 549.769,
+   "quien": "nar"
+  },
+  "s19a": {
+   "s": 550.767,
+   "e": 555.831,
+   "quien": "nar"
+  },
+  "s19b": {
+   "s": 555.931,
+   "e": 560.266,
+   "quien": "tu"
+  },
+  "s19c": {
+   "s": 560.366,
+   "e": 567.059,
+   "quien": "nar"
+  }
+ }
+}
