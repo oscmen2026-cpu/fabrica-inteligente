@@ -1,0 +1,673 @@
+{
+ "titulo": "POV: Los bancos se rieron de tus computadoras para jugar… y el gigante de Texas te las tuvo que comprar",
+ "premisa": "Dos amigos de Miami arman computadoras para jugadores con trece mil dólares; el gigante que quiso aplastarlos termina comprándolos.",
+ "duracion": 540,
+ "personajes": [
+  {
+   "id": "tu",
+   "nombre": "Tú",
+   "sexo": "m",
+   "look": "30 años, camiseta negra, pantalón gris, pelo castaño despeinado, lentes redondos y desarmador en el bolsillo"
+  },
+  {
+   "id": "chicho",
+   "nombre": "Chicho",
+   "sexo": "m",
+   "look": "30 años, robusto, camisa hawaiana amarilla con palmeras, bigote, gorra azul claro"
+  },
+  {
+   "id": "yadira",
+   "nombre": "Yadira",
+   "sexo": "f",
+   "look": "28 años, overol morado, pelo rizado recogido con paliacate naranja, guantes de trabajo"
+  },
+  {
+   "id": "banquero",
+   "nombre": "Banquero",
+   "sexo": "m",
+   "look": "60 años, calvo, traje café, moño rojo y lentes gruesos"
+  },
+  {
+   "id": "texano",
+   "nombre": "Ejecutivo de Texas",
+   "sexo": "m",
+   "look": "50 años, alto, traje azul marino, sombrero vaquero blanco y corbata de cordón"
+  },
+  {
+   "id": "cliente",
+   "nombre": "Jugador",
+   "sexo": "m",
+   "look": "19 años, flaco, sudadera verde con capucha, audífonos en el cuello"
+  }
+ ],
+ "ganchos": [
+  "El hombre que más computadoras vendía en el mundo no pudo ganarte. Así que sacó la chequera.",
+  "¿Cuántos bancos se tienen que reír de ti para que te des cuenta de que tu idea vale millones? En Miami, todos.",
+  "Pintaste las paredes de negro, conectaste los teléfonos… y no llamó nadie. Diez años después te llamó Texas."
+ ],
+ "escenas": [
+  {
+   "id": "s01",
+   "titulo": "GANCHO",
+   "set": "sala de juntas",
+   "imagen": "Un ejecutivo de traje desliza un cheque sobre una mesa larga; tú, con camiseta negra, lo detienes con un dedo.",
+   "lineas": [
+    {
+     "id": "s01a",
+     "quien": "nar",
+     "txt": "El hombre que más computadoras vendía en el mundo no pudo ganarte. Así que sacó la chequera."
+    },
+    {
+     "id": "s01b",
+     "quien": "texano",
+     "txt": "Póngale usted el precio. Nosotros ponemos la pluma."
+    },
+    {
+     "id": "s01c",
+     "quien": "nar",
+     "txt": "Diez años antes, en todos los bancos de Miami se habían reído de ti. En tu cara. Con café gratis, pero en tu cara."
+    },
+    {
+     "id": "s01d",
+     "quien": "nar",
+     "txt": "Esta historia está inspirada en algo que pasó de verdad."
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "titulo": "DOS NIÑOS Y UN CONTROL",
+   "set": "sala de casa antigua",
+   "imagen": "Dos niños pelean por un control frente a una tele de caja; uno jala el cable y el otro se cae del sillón.",
+   "lineas": [
+    {
+     "id": "s02a",
+     "quien": "nar",
+     "txt": "Creces en Miami con tu mejor amigo, Chicho. Los une lo más sagrado que existe: los videojuegos."
+    },
+    {
+     "id": "s02b",
+     "quien": "chicho",
+     "txt": "Me toca a mí. Tú llevas tres vidas y yo llevo tres horas mirando."
+    },
+    {
+     "id": "s02c",
+     "quien": "nar",
+     "txt": "Se pelean por el control, se dejan de hablar diez minutos y se vuelven a sentar. Así toda la infancia."
+    },
+    {
+     "id": "s02d",
+     "quien": "nar",
+     "txt": "Nadie imaginaba que esas peleas eran, en realidad, una junta de negocios."
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "titulo": "EL DE SISTEMAS",
+   "set": "oficina gris",
+   "imagen": "Desenredas un cable detrás de una impresora mientras sale humo; una compañera señala el botón de encendido.",
+   "lineas": [
+    {
+     "id": "s03a",
+     "quien": "nar",
+     "txt": "Año mil novecientos noventa y seis. Tienes treinta años y eres el encargado de sistemas de una empresa chica."
+    },
+    {
+     "id": "s03b",
+     "quien": "nar",
+     "txt": "O sea: conectas la impresora, desconectas la impresora y le pides perdón a la impresora."
+    },
+    {
+     "id": "s03c",
+     "quien": "nar",
+     "txt": "En las noches quieres jugar. Pero los juegos nuevos piden potencia, y las computadoras que venden son para hacer cartas y sumar facturas."
+    },
+    {
+     "id": "s03d",
+     "quien": "tu",
+     "txt": "Tiene que haber más gente como yo. Gente que quiera una máquina hecha para jugar."
+    },
+    {
+     "id": "s03e",
+     "quien": "nar",
+     "txt": "Tu jefe pasa y te dice que la computadora de él está lenta. Tiene abiertas cuarenta ventanas y un sándwich encima del teclado."
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "titulo": "LA IDEA",
+   "set": "cocina de noche",
+   "imagen": "Desarmas una computadora sobre la mesa de la cocina; Chicho sostiene una linterna con la boca y un tornillo en cada mano.",
+   "lineas": [
+    {
+     "id": "s04a",
+     "quien": "nar",
+     "txt": "Le cuentas la idea a Chicho: armar computadoras a mano, con las mejores piezas, solo para jugadores."
+    },
+    {
+     "id": "s04b",
+     "quien": "chicho",
+     "txt": "¿Y cuánta gente compraría eso?"
+    },
+    {
+     "id": "s04c",
+     "quien": "tu",
+     "txt": "Mucha."
+    },
+    {
+     "id": "s04d",
+     "quien": "chicho",
+     "txt": "¿Mucha como en un estadio… o mucha como en tu cumpleaños?"
+    },
+    {
+     "id": "s04e",
+     "quien": "nar",
+     "txt": "No sabes qué contestarle. En tu cumpleaños fueron cuatro, y uno era él."
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "titulo": "LOS BANCOS",
+   "set": "banco elegante",
+   "imagen": "Un banquero se ríe tanto que se le caen los lentes; tú guardas una carpeta y Chicho agarra dulces del escritorio.",
+   "lineas": [
+    {
+     "id": "s05a",
+     "quien": "nar",
+     "txt": "Van al primer banco con carpeta, corbata prestada y mucha fe."
+    },
+    {
+     "id": "s05b",
+     "quien": "banquero",
+     "txt": "A ver si entendí. ¿Computadoras carísimas… para jugar? Muchachos, esto es una locura."
+    },
+    {
+     "id": "s05c",
+     "quien": "nar",
+     "txt": "Van al segundo. Se ríen. Van al tercero. Se ríen antes de que se sienten."
+    },
+    {
+     "id": "s05d",
+     "quien": "chicho",
+     "txt": "Por lo menos en este había dulces. Traje para la semana."
+    },
+    {
+     "id": "s05e",
+     "quien": "nar",
+     "txt": "Esa noche entiendes algo: si nadie te presta, te toca apostar lo tuyo."
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "titulo": "TRECE MIL DÓLARES",
+   "set": "cocina de noche",
+   "imagen": "Vacías un frasco de monedas sobre la mesa; Chicho pone su tarjeta de crédito encima como si fuera un tesoro.",
+   "lineas": [
+    {
+     "id": "s06a",
+     "quien": "nar",
+     "txt": "Juntan ahorros y crédito personal. En total, unos trece mil dólares."
+    },
+    {
+     "id": "s06b",
+     "quien": "nar",
+     "txt": "Trece mil para competir contra empresas que gastan más que eso en plumas con su logotipo."
+    },
+    {
+     "id": "s06c",
+     "quien": "chicho",
+     "txt": "Si esto sale mal, voy a deber hasta la risa."
+    },
+    {
+     "id": "s06d",
+     "quien": "tu",
+     "txt": "Si sale mal, nos sentamos a jugar. Al fin que ya sabemos perder."
+    },
+    {
+     "id": "s06e",
+     "quien": "nar",
+     "txt": "Compran piezas para armar las primeras máquinas y les queda exactamente lo justo para una cena: una pizza chica, sin orilla de queso."
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "titulo": "PAREDES NEGRAS",
+   "set": "taller de paredes negras",
+   "imagen": "Pintas una pared de negro con rodillo; Chicho limpia un teléfono que no suena y se mancha la nariz de pintura.",
+   "lineas": [
+    {
+     "id": "s07a",
+     "quien": "nar",
+     "txt": "Rentan un local y pintan todas las paredes de negro, para que parezca el espacio."
+    },
+    {
+     "id": "s07b",
+     "quien": "nar",
+     "txt": "Ponen los teléfonos en fila. Nuevecitos. Listos para que llamen miles de clientes."
+    },
+    {
+     "id": "s07c",
+     "quien": "nar",
+     "txt": "Y no suena ninguno."
+    },
+    {
+     "id": "s07d",
+     "quien": "chicho",
+     "txt": "¿Qué hicimos?"
+    },
+    {
+     "id": "s07e",
+     "quien": "nar",
+     "txt": "Levantas la bocina para ver si tiene línea. Sí tiene. Lo que no tiene es a nadie del otro lado."
+    },
+    {
+     "id": "s07f",
+     "quien": "nar",
+     "txt": "Al tercer día le pides a Chicho que llame desde la tienda de enfrente, nada más para oír el timbre. Llama. Y pregunta por él mismo."
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "titulo": "EL NOMBRE",
+   "set": "taller de paredes negras",
+   "imagen": "Tachas nombres en un pizarrón; Chicho dibuja una nave con un número nueve y la pega en una caja.",
+   "lineas": [
+    {
+     "id": "s08a",
+     "quien": "nar",
+     "txt": "Uno de los problemas es el nombre. El primero no dice nada, y nadie lo sabe pronunciar."
+    },
+    {
+     "id": "s08b",
+     "quien": "nar",
+     "txt": "Pero a los dos les encantan los ovnis y las series de ciencia ficción. Y en mil novecientos noventa y siete se les prende el foco."
+    },
+    {
+     "id": "s08c",
+     "quien": "tu",
+     "txt": "¿Y si nuestras máquinas no parecieran de este planeta?"
+    },
+    {
+     "id": "s08d",
+     "quien": "chicho",
+     "txt": "Nave Nueve. Me gusta. Suena a que si la conectas, te vas."
+    },
+    {
+     "id": "s08e",
+     "quien": "nar",
+     "txt": "Mismo taller, mismos tornillos, mismas deudas. Nombre nuevo. Y entonces, por fin, suena un teléfono."
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "titulo": "LA PRIMERA LLAMADA",
+   "set": "taller de paredes negras",
+   "imagen": "Los dos brincan sobre el mismo teléfono; Chicho contesta al revés y tú le volteas la bocina.",
+   "lineas": [
+    {
+     "id": "s09a",
+     "quien": "cliente",
+     "txt": "Buenas. ¿Es cierto que hacen computadoras nada más para jugar?"
+    },
+    {
+     "id": "s09b",
+     "quien": "tu",
+     "txt": "Sí. Bueno… también sirven para hacer la tarea, pero no se lo diga a nadie."
+    },
+    {
+     "id": "s09c",
+     "quien": "cliente",
+     "txt": "Quiero la más potente que tengan."
+    },
+    {
+     "id": "s09d",
+     "quien": "nar",
+     "txt": "Cuelgas despacito. Chicho ya está bailando arriba de una caja. Y la caja, por cierto, era frágil."
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "titulo": "ARMADAS A MANO",
+   "set": "mesa de trabajo",
+   "imagen": "Atornillas una computadora con forma de nave; una ensambladora pinta el costado y Chicho sopla el polvo.",
+   "lineas": [
+    {
+     "id": "s10a",
+     "quien": "nar",
+     "txt": "Cada computadora se arma a mano, en Miami. Pieza por pieza, cable por cable."
+    },
+    {
+     "id": "s10b",
+     "quien": "nar",
+     "txt": "Por fuera no parecen de oficina. Parecen algo que se estacionó en tu cuarto sin pedir permiso."
+    },
+    {
+     "id": "s10c",
+     "quien": "yadira",
+     "txt": "A esta le falta un tornillo, jefe."
+    },
+    {
+     "id": "s10d",
+     "quien": "tu",
+     "txt": "Pues búscalo. Aquí nada sale con un tornillo menos."
+    },
+    {
+     "id": "s10e",
+     "quien": "chicho",
+     "txt": "Aquí los únicos con un tornillo menos somos nosotros."
+    },
+    {
+     "id": "s10f",
+     "quien": "nar",
+     "txt": "Antes de mandar cada una, la prueban jugando. Es el único taller del mundo donde te regañan por no jugar suficiente."
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "titulo": "EL PRECIO",
+   "set": "cuarto de jugador",
+   "imagen": "Un muchacho abre una caja enorme y abraza la computadora; su papá mira el recibo y se sienta en el piso.",
+   "lineas": [
+    {
+     "id": "s11a",
+     "quien": "nar",
+     "txt": "Una de las buenas cuesta más de cinco mil dólares. En esos años, con eso te compras un carro usado."
+    },
+    {
+     "id": "s11b",
+     "quien": "cliente",
+     "txt": "Papá, no es un gasto. Es una nave."
+    },
+    {
+     "id": "s11c",
+     "quien": "nar",
+     "txt": "Y aun así las piden. Hay gente que ahorra meses, porque no están comprando una computadora: están comprando la cara que van a poner sus amigos."
+    },
+    {
+     "id": "s11d",
+     "quien": "nar",
+     "txt": "Ese es el secreto que los bancos no vieron. Se rieron del juego, y el juego iba en serio."
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "titulo": "CRECE",
+   "set": "taller grande",
+   "imagen": "Una fila de ensambladores pasa computadoras de mano en mano; tú caminas con una lista y chocas con un carrito.",
+   "lineas": [
+    {
+     "id": "s12a",
+     "quien": "nar",
+     "txt": "El taller se queda chico. Contratan a uno, luego a diez, luego ya no te sabes los nombres."
+    },
+    {
+     "id": "s12b",
+     "quien": "nar",
+     "txt": "Las revistas de tecnología prueban las máquinas y las ponen por las nubes."
+    },
+    {
+     "id": "s12c",
+     "quien": "chicho",
+     "txt": "¿Te acuerdas cuando los teléfonos no sonaban?"
+    },
+    {
+     "id": "s12d",
+     "quien": "tu",
+     "txt": "Sí."
+    },
+    {
+     "id": "s12e",
+     "quien": "chicho",
+     "txt": "Pues lo extraño. Llevo tres días comiendo parado."
+    },
+    {
+     "id": "s12f",
+     "quien": "nar",
+     "txt": "Uno de los que entró a contestar teléfonos ahora dirige un área completa. Y tu mamá por fin deja de preguntarte cuándo vas a buscar trabajo."
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "titulo": "EL GIGANTE VOLTEA",
+   "set": "oficina de cristal",
+   "imagen": "El ejecutivo texano mira una computadora con forma de nave y le toca una aleta con desconfianza.",
+   "lineas": [
+    {
+     "id": "s13a",
+     "quien": "nar",
+     "txt": "En Texas hay un gigante. Vende computadoras de oficina por millones. Grises, serias, de las que usa tu contador."
+    },
+    {
+     "id": "s13b",
+     "quien": "texano",
+     "txt": "¿Quiénes son estos de Miami? ¿Y por qué mi sobrino no quiere una de las nuestras?"
+    },
+    {
+     "id": "s13c",
+     "quien": "nar",
+     "txt": "El gigante saca su propia línea para jugadores. Con más dinero, más fábricas y más anuncios."
+    },
+    {
+     "id": "s13d",
+     "quien": "chicho",
+     "txt": "Ya valimos. Nos van a aplastar."
+    },
+    {
+     "id": "s13e",
+     "quien": "tu",
+     "txt": "Al revés. Si el más grande del mundo nos está copiando, es que teníamos razón."
+    },
+    {
+     "id": "s13f",
+     "quien": "nar",
+     "txt": "En lugar de esconderse, brindan con refresco de naranja. Es la primera vez que alguien celebra que lo quieran aplastar."
+    }
+   ]
+  },
+  {
+   "id": "s14",
+   "titulo": "LA LLAMADA DE TEXAS",
+   "set": "taller grande",
+   "imagen": "Contestas un teléfono negro rodeado de cajas; Chicho pega la oreja a la bocina y tira una pila de manuales.",
+   "lineas": [
+    {
+     "id": "s14a",
+     "quien": "nar",
+     "txt": "Pasan los años. Ustedes ya venden unos ciento setenta y dos millones de dólares al año y son como ochocientas personas."
+    },
+    {
+     "id": "s14b",
+     "quien": "nar",
+     "txt": "Trece mil dólares, un local pintado de negro… y ahora ochocientas quincenas que dependen de ti."
+    },
+    {
+     "id": "s14c",
+     "quien": "nar",
+     "txt": "Pero para llegar a todo el mundo hacen falta fábricas, bodegas y piezas compradas por montones. Eso lo tiene el gigante. Tú no."
+    },
+    {
+     "id": "s14d",
+     "quien": "nar",
+     "txt": "Y un día suena el teléfono. No es un cliente. Es Texas."
+    }
+   ]
+  },
+  {
+   "id": "s15",
+   "titulo": "LA FIRMA",
+   "set": "sala de juntas",
+   "imagen": "Sostienes una pluma sobre un contrato gordo; Chicho se seca el sudor con la corbata y el ejecutivo sonríe.",
+   "lineas": [
+    {
+     "id": "s15a",
+     "quien": "nar",
+     "txt": "Marzo de dos mil seis. El gigante que no pudo ganarles quiere comprarlos. El precio nunca se hizo público."
+    },
+    {
+     "id": "s15b",
+     "quien": "texano",
+     "txt": "Ustedes seguirán aparte. Su marca, su diseño, su gente. Se los prometo."
+    },
+    {
+     "id": "s15c",
+     "quien": "chicho",
+     "txt": "Oye… si firmas, ya no es nuestra."
+    },
+    {
+     "id": "s15d",
+     "quien": "nar",
+     "txt": "Miras la pluma. Piensas en los bancos, en las paredes negras, en el teléfono mudo. Y firmas."
+    },
+    {
+     "id": "s15e",
+     "quien": "nar",
+     "txt": "Chicho no dice nada. Es la primera vez en treinta años que se queda callado."
+    }
+   ]
+  },
+  {
+   "id": "s16",
+   "titulo": "SE APAGA EL TALLER",
+   "set": "taller grande vacío",
+   "imagen": "Yadira guarda su desarmador en una caja; tú bajas un interruptor y se apaga una fila de luces.",
+   "lineas": [
+    {
+     "id": "s16a",
+     "quien": "nar",
+     "txt": "Al principio la promesa se cumple. Pero en dos mil nueve, el gigante decide fabricar las naves en sus propias plantas."
+    },
+    {
+     "id": "s16b",
+     "quien": "nar",
+     "txt": "El taller de Miami se cierra."
+    },
+    {
+     "id": "s16c",
+     "quien": "yadira",
+     "txt": "Me llevo este tornillo, jefe. El que faltaba. Apareció hoy, debajo de la mesa."
+    },
+    {
+     "id": "s16d",
+     "quien": "nar",
+     "txt": "Las paredes negras se quedan solas. Y los teléfonos, otra vez, no suenan."
+    },
+    {
+     "id": "s16e",
+     "quien": "nar",
+     "txt": "Te quedas un rato en la puerta. Todavía huele a pintura, a cartón nuevo y a pizza sin orilla de queso."
+    }
+   ]
+  },
+  {
+   "id": "s17",
+   "titulo": "LA VUELTA",
+   "set": "cuarto de jugador",
+   "imagen": "Un muchacho arma su computadora en el piso con un desarmador, piezas regadas y un video en el celular.",
+   "lineas": [
+    {
+     "id": "s17a",
+     "quien": "nar",
+     "txt": "La marca sigue viva y se vende en medio mundo. No quebró. Nada más que ya no es tuya."
+    },
+    {
+     "id": "s17b",
+     "quien": "nar",
+     "txt": "Con los años, muchos jugadores se quejan: algunas piezas son tan especiales que no puedes cambiarlas por otras."
+    },
+    {
+     "id": "s17c",
+     "quien": "cliente",
+     "txt": "Mejor me armo la mía. Pieza por pieza, en el piso de mi cuarto."
+    },
+    {
+     "id": "s17d",
+     "quien": "nar",
+     "txt": "Lo escuchas y te da risa. Porque así, exactamente así, empezaste tú."
+    },
+    {
+     "id": "s17e",
+     "quien": "nar",
+     "txt": "Quieres decirle que use una pulsera para no quemar las piezas. Pero te aguantas. Echarlo a perder una vez también es parte."
+    }
+   ]
+  },
+  {
+   "id": "s18",
+   "titulo": "LO QUE SE APRENDE",
+   "set": "playa de Miami",
+   "imagen": "Tú y Chicho caminan por la orilla con los zapatos en la mano; él patea una ola y se moja el pantalón.",
+   "lineas": [
+    {
+     "id": "s18a",
+     "quien": "tu",
+     "txt": "Aprendí tres cosas, Chicho. Uno: si todos se ríen de tu idea, a lo mejor es que nadie más la está haciendo."
+    },
+    {
+     "id": "s18b",
+     "quien": "tu",
+     "txt": "Dos: la gente no paga por la máquina. Paga por cómo se siente al tenerla."
+    },
+    {
+     "id": "s18c",
+     "quien": "tu",
+     "txt": "Y tres: cuando vendes tu sueño, te dan el dinero, pero se quedan con las llaves."
+    },
+    {
+     "id": "s18d",
+     "quien": "chicho",
+     "txt": "Yo aprendí otra. Que la corbata prestada nunca la devolvimos."
+    }
+   ]
+  },
+  {
+   "id": "s19",
+   "titulo": "EL FINAL",
+   "set": "sala de casa",
+   "imagen": "Los dos, ya con canas, juegan en un sillón viejo y se pelean por el control; sobre la tele hay una placa con un nueve.",
+   "lineas": [
+    {
+     "id": "s19a",
+     "quien": "nar",
+     "txt": "Hoy los dos están otra vez en un sillón, frente a una pantalla, peleando por el control."
+    },
+    {
+     "id": "s19b",
+     "quien": "chicho",
+     "txt": "Me toca a mí. Tú ya vendiste una empresa."
+    },
+    {
+     "id": "s19c",
+     "quien": "nar",
+     "txt": "Todo empezó por querer jugar un rato. Y resulta que esa era la parte que nadie les podía comprar."
+    },
+    {
+     "id": "s19d",
+     "quien": "nar",
+     "txt": "Y tú, si un gigante te ofreciera una fortuna por tu sueño, ¿se lo venderías? Dímelo en los comentarios."
+    }
+   ]
+  }
+ ],
+ "youtube": {
+  "titulo": "POV: Los bancos se rieron de tus computadoras para jugar… y el gigante de Texas te las tuvo que comprar",
+  "descripcion": "Una historia inspirada en un caso real. Dos amigos de Miami quisieron hacer computadoras solo para jugar. Los bancos se rieron, los teléfonos no sonaban y solo tenían unos trece mil dólares. Diez años después, el gigante que quiso aplastarlos los llamó por teléfono.",
+  "hashtags": [
+   "#pov",
+   "#historias",
+   "#videojuegos",
+   "#emprender",
+   "#lavueltadetuvida"
+  ]
+ }
+}

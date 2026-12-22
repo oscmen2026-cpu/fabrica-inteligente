@@ -1,0 +1,601 @@
+{
+ "fps": 30,
+ "total": 16190,
+ "escenas": [
+  {
+   "id": "s01",
+   "s": 0,
+   "e": 20.567,
+   "a": 0.3,
+   "audio": "ep/pov-los-bancos-se-rieron-de-tu-compu-mxydefhy/voz/s01.wav"
+  },
+  {
+   "id": "s02",
+   "s": 20.567,
+   "e": 43.167,
+   "a": 20.867,
+   "audio": "ep/pov-los-bancos-se-rieron-de-tu-compu-mxydefhy/voz/s02.wav"
+  },
+  {
+   "id": "s03",
+   "s": 43.167,
+   "e": 76.367,
+   "a": 43.467,
+   "audio": "ep/pov-los-bancos-se-rieron-de-tu-compu-mxydefhy/voz/s03.wav"
+  },
+  {
+   "id": "s04",
+   "s": 76.367,
+   "e": 93.333,
+   "a": 76.667,
+   "audio": "ep/pov-los-bancos-se-rieron-de-tu-compu-mxydefhy/voz/s04.wav"
+  },
+  {
+   "id": "s05",
+   "s": 93.333,
+   "e": 119.367,
+   "a": 93.633,
+   "audio": "ep/pov-los-bancos-se-rieron-de-tu-compu-mxydefhy/voz/s05.wav"
+  },
+  {
+   "id": "s06",
+   "s": 119.367,
+   "e": 152.167,
+   "a": 119.667,
+   "audio": "ep/pov-los-bancos-se-rieron-de-tu-compu-mxydefhy/voz/s06.wav"
+  },
+  {
+   "id": "s07",
+   "s": 152.167,
+   "e": 184.567,
+   "a": 152.467,
+   "audio": "ep/pov-los-bancos-se-rieron-de-tu-compu-mxydefhy/voz/s07.wav"
+  },
+  {
+   "id": "s08",
+   "s": 184.567,
+   "e": 216.533,
+   "a": 184.867,
+   "audio": "ep/pov-los-bancos-se-rieron-de-tu-compu-mxydefhy/voz/s08.wav"
+  },
+  {
+   "id": "s09",
+   "s": 216.533,
+   "e": 236.767,
+   "a": 216.833,
+   "audio": "ep/pov-los-bancos-se-rieron-de-tu-compu-mxydefhy/voz/s09.wav"
+  },
+  {
+   "id": "s10",
+   "s": 236.767,
+   "e": 268.6,
+   "a": 237.067,
+   "audio": "ep/pov-los-bancos-se-rieron-de-tu-compu-mxydefhy/voz/s10.wav"
+  },
+  {
+   "id": "s11",
+   "s": 268.6,
+   "e": 296.3,
+   "a": 268.9,
+   "audio": "ep/pov-los-bancos-se-rieron-de-tu-compu-mxydefhy/voz/s11.wav"
+  },
+  {
+   "id": "s12",
+   "s": 296.3,
+   "e": 326.067,
+   "a": 296.6,
+   "audio": "ep/pov-los-bancos-se-rieron-de-tu-compu-mxydefhy/voz/s12.wav"
+  },
+  {
+   "id": "s13",
+   "s": 326.067,
+   "e": 366.867,
+   "a": 326.367,
+   "audio": "ep/pov-los-bancos-se-rieron-de-tu-compu-mxydefhy/voz/s13.wav"
+  },
+  {
+   "id": "s14",
+   "s": 366.867,
+   "e": 395.633,
+   "a": 367.167,
+   "audio": "ep/pov-los-bancos-se-rieron-de-tu-compu-mxydefhy/voz/s14.wav"
+  },
+  {
+   "id": "s15",
+   "s": 395.633,
+   "e": 425.7,
+   "a": 395.933,
+   "audio": "ep/pov-los-bancos-se-rieron-de-tu-compu-mxydefhy/voz/s15.wav"
+  },
+  {
+   "id": "s16",
+   "s": 425.7,
+   "e": 451.8,
+   "a": 426,
+   "audio": "ep/pov-los-bancos-se-rieron-de-tu-compu-mxydefhy/voz/s16.wav"
+  },
+  {
+   "id": "s17",
+   "s": 451.8,
+   "e": 485.833,
+   "a": 452.1,
+   "audio": "ep/pov-los-bancos-se-rieron-de-tu-compu-mxydefhy/voz/s17.wav"
+  },
+  {
+   "id": "s18",
+   "s": 485.833,
+   "e": 511.8,
+   "a": 486.133,
+   "audio": "ep/pov-los-bancos-se-rieron-de-tu-compu-mxydefhy/voz/s18.wav"
+  },
+  {
+   "id": "s19",
+   "s": 511.8,
+   "e": 539.667,
+   "a": 512.1,
+   "audio": "ep/pov-los-bancos-se-rieron-de-tu-compu-mxydefhy/voz/s19.wav"
+  }
+ ],
+ "voz": {
+  "s01a": {
+   "s": 0.3,
+   "e": 5.905,
+   "quien": "nar"
+  },
+  "s01b": {
+   "s": 6.005,
+   "e": 9.271,
+   "quien": "texano"
+  },
+  "s01c": {
+   "s": 9.371,
+   "e": 16.231,
+   "quien": "nar"
+  },
+  "s01d": {
+   "s": 16.331,
+   "e": 19.882,
+   "quien": "nar"
+  },
+  "s02a": {
+   "s": 20.867,
+   "e": 26.86,
+   "quien": "nar"
+  },
+  "s02b": {
+   "s": 26.96,
+   "e": 31.179,
+   "quien": "chicho"
+  },
+  "s02c": {
+   "s": 31.279,
+   "e": 37.687,
+   "quien": "nar"
+  },
+  "s02d": {
+   "s": 37.787,
+   "e": 42.479,
+   "quien": "nar"
+  },
+  "s03a": {
+   "s": 43.467,
+   "e": 49.872,
+   "quien": "nar"
+  },
+  "s03b": {
+   "s": 49.972,
+   "e": 55.209,
+   "quien": "nar"
+  },
+  "s03c": {
+   "s": 55.309,
+   "e": 63.27,
+   "quien": "nar"
+  },
+  "s03d": {
+   "s": 63.37,
+   "e": 68.219,
+   "quien": "tu"
+  },
+  "s03e": {
+   "s": 68.319,
+   "e": 75.669,
+   "quien": "nar"
+  },
+  "s04a": {
+   "s": 76.667,
+   "e": 82.269,
+   "quien": "nar"
+  },
+  "s04b": {
+   "s": 82.369,
+   "e": 84.276,
+   "quien": "chicho"
+  },
+  "s04c": {
+   "s": 84.376,
+   "e": 85.015,
+   "quien": "tu"
+  },
+  "s04d": {
+   "s": 85.115,
+   "e": 88.447,
+   "quien": "chicho"
+  },
+  "s04e": {
+   "s": 88.547,
+   "e": 92.619,
+   "quien": "nar"
+  },
+  "s05a": {
+   "s": 93.633,
+   "e": 98.037,
+   "quien": "nar"
+  },
+  "s05b": {
+   "s": 98.137,
+   "e": 104.108,
+   "quien": "banquero"
+  },
+  "s05c": {
+   "s": 104.208,
+   "e": 109.395,
+   "quien": "nar"
+  },
+  "s05d": {
+   "s": 109.495,
+   "e": 113.573,
+   "quien": "chicho"
+  },
+  "s05e": {
+   "s": 113.673,
+   "e": 118.664,
+   "quien": "nar"
+  },
+  "s06a": {
+   "s": 119.667,
+   "e": 125.1,
+   "quien": "nar"
+  },
+  "s06b": {
+   "s": 125.2,
+   "e": 132.163,
+   "quien": "nar"
+  },
+  "s06c": {
+   "s": 132.263,
+   "e": 135.949,
+   "quien": "chicho"
+  },
+  "s06d": {
+   "s": 136.049,
+   "e": 141.191,
+   "quien": "tu"
+  },
+  "s06e": {
+   "s": 141.291,
+   "e": 151.458,
+   "quien": "nar"
+  },
+  "s07a": {
+   "s": 152.467,
+   "e": 158.343,
+   "quien": "nar"
+  },
+  "s07b": {
+   "s": 158.443,
+   "e": 164.386,
+   "quien": "nar"
+  },
+  "s07c": {
+   "s": 164.486,
+   "e": 166.199,
+   "quien": "nar"
+  },
+  "s07d": {
+   "s": 166.299,
+   "e": 167.609,
+   "quien": "chicho"
+  },
+  "s07e": {
+   "s": 167.709,
+   "e": 174.525,
+   "quien": "nar"
+  },
+  "s07f": {
+   "s": 174.625,
+   "e": 183.858,
+   "quien": "nar"
+  },
+  "s08a": {
+   "s": 184.867,
+   "e": 191.07,
+   "quien": "nar"
+  },
+  "s08b": {
+   "s": 191.17,
+   "e": 200.226,
+   "quien": "nar"
+  },
+  "s08c": {
+   "s": 200.326,
+   "e": 204.339,
+   "quien": "tu"
+  },
+  "s08d": {
+   "s": 204.439,
+   "e": 208.652,
+   "quien": "chicho"
+  },
+  "s08e": {
+   "s": 208.752,
+   "e": 215.818,
+   "quien": "nar"
+  },
+  "s09a": {
+   "s": 216.833,
+   "e": 221.274,
+   "quien": "cliente"
+  },
+  "s09b": {
+   "s": 221.374,
+   "e": 226.593,
+   "quien": "tu"
+  },
+  "s09c": {
+   "s": 226.693,
+   "e": 229.253,
+   "quien": "cliente"
+  },
+  "s09d": {
+   "s": 229.353,
+   "e": 236.064,
+   "quien": "nar"
+  },
+  "s10a": {
+   "s": 237.067,
+   "e": 242.471,
+   "quien": "nar"
+  },
+  "s10b": {
+   "s": 242.571,
+   "e": 249.156,
+   "quien": "nar"
+  },
+  "s10c": {
+   "s": 249.256,
+   "e": 251.908,
+   "quien": "yadira"
+  },
+  "s10d": {
+   "s": 252.008,
+   "e": 255.774,
+   "quien": "tu"
+  },
+  "s10e": {
+   "s": 255.874,
+   "e": 259.772,
+   "quien": "chicho"
+  },
+  "s10f": {
+   "s": 259.872,
+   "e": 267.898,
+   "quien": "nar"
+  },
+  "s11a": {
+   "s": 268.9,
+   "e": 276.026,
+   "quien": "nar"
+  },
+  "s11b": {
+   "s": 276.126,
+   "e": 278.863,
+   "quien": "cliente"
+  },
+  "s11c": {
+   "s": 278.963,
+   "e": 289.06,
+   "quien": "nar"
+  },
+  "s11d": {
+   "s": 289.16,
+   "e": 295.611,
+   "quien": "nar"
+  },
+  "s12a": {
+   "s": 296.6,
+   "e": 302.797,
+   "quien": "nar"
+  },
+  "s12b": {
+   "s": 302.897,
+   "e": 308.066,
+   "quien": "nar"
+  },
+  "s12c": {
+   "s": 308.166,
+   "e": 311.472,
+   "quien": "chicho"
+  },
+  "s12d": {
+   "s": 311.572,
+   "e": 312.178,
+   "quien": "tu"
+  },
+  "s12e": {
+   "s": 312.278,
+   "e": 315.841,
+   "quien": "chicho"
+  },
+  "s12f": {
+   "s": 315.941,
+   "e": 325.351,
+   "quien": "nar"
+  },
+  "s13a": {
+   "s": 326.367,
+   "e": 334.8,
+   "quien": "nar"
+  },
+  "s13b": {
+   "s": 334.9,
+   "e": 341.128,
+   "quien": "texano"
+  },
+  "s13c": {
+   "s": 341.228,
+   "e": 348.239,
+   "quien": "nar"
+  },
+  "s13d": {
+   "s": 348.339,
+   "e": 351.012,
+   "quien": "chicho"
+  },
+  "s13e": {
+   "s": 351.112,
+   "e": 357.127,
+   "quien": "tu"
+  },
+  "s13f": {
+   "s": 357.227,
+   "e": 366.158,
+   "quien": "nar"
+  },
+  "s14a": {
+   "s": 367.167,
+   "e": 375.331,
+   "quien": "nar"
+  },
+  "s14b": {
+   "s": 375.431,
+   "e": 382.033,
+   "quien": "nar"
+  },
+  "s14c": {
+   "s": 382.133,
+   "e": 390.818,
+   "quien": "nar"
+  },
+  "s14d": {
+   "s": 390.918,
+   "e": 394.918,
+   "quien": "nar"
+  },
+  "s15a": {
+   "s": 395.933,
+   "e": 403.784,
+   "quien": "nar"
+  },
+  "s15b": {
+   "s": 403.884,
+   "e": 409.293,
+   "quien": "texano"
+  },
+  "s15c": {
+   "s": 409.393,
+   "e": 412.153,
+   "quien": "chicho"
+  },
+  "s15d": {
+   "s": 412.253,
+   "e": 419.127,
+   "quien": "nar"
+  },
+  "s15e": {
+   "s": 419.227,
+   "e": 424.985,
+   "quien": "nar"
+  },
+  "s16a": {
+   "s": 426,
+   "e": 433.114,
+   "quien": "nar"
+  },
+  "s16b": {
+   "s": 433.214,
+   "e": 435.232,
+   "quien": "nar"
+  },
+  "s16c": {
+   "s": 435.332,
+   "e": 440.156,
+   "quien": "yadira"
+  },
+  "s16d": {
+   "s": 440.256,
+   "e": 444.794,
+   "quien": "nar"
+  },
+  "s16e": {
+   "s": 444.894,
+   "e": 451.092,
+   "quien": "nar"
+  },
+  "s17a": {
+   "s": 452.1,
+   "e": 458.286,
+   "quien": "nar"
+  },
+  "s17b": {
+   "s": 458.386,
+   "e": 466.329,
+   "quien": "nar"
+  },
+  "s17c": {
+   "s": 466.429,
+   "e": 471.128,
+   "quien": "cliente"
+  },
+  "s17d": {
+   "s": 471.228,
+   "e": 476.265,
+   "quien": "nar"
+  },
+  "s17e": {
+   "s": 476.365,
+   "e": 485.12,
+   "quien": "nar"
+  },
+  "s18a": {
+   "s": 486.133,
+   "e": 494.204,
+   "quien": "tu"
+  },
+  "s18b": {
+   "s": 494.304,
+   "e": 499.959,
+   "quien": "tu"
+  },
+  "s18c": {
+   "s": 500.059,
+   "e": 506.211,
+   "quien": "tu"
+  },
+  "s18d": {
+   "s": 506.311,
+   "e": 511.113,
+   "quien": "chicho"
+  },
+  "s19a": {
+   "s": 512.1,
+   "e": 518.51,
+   "quien": "nar"
+  },
+  "s19b": {
+   "s": 518.61,
+   "e": 521.833,
+   "quien": "chicho"
+  },
+  "s19c": {
+   "s": 521.933,
+   "e": 528.953,
+   "quien": "nar"
+  },
+  "s19d": {
+   "s": 529.053,
+   "e": 536.48,
+   "quien": "nar"
+  }
+ }
+}

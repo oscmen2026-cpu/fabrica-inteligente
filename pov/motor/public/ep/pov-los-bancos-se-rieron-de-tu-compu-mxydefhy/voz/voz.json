@@ -1,0 +1,80 @@
+{
+ "escenas": {
+  "s01": {
+   "archivo": "s01.wav",
+   "dur": 19.682
+  },
+  "s02": {
+   "archivo": "s02.wav",
+   "dur": 21.712
+  },
+  "s03": {
+   "archivo": "s03.wav",
+   "dur": 32.302
+  },
+  "s04": {
+   "archivo": "s04.wav",
+   "dur": 16.052
+  },
+  "s05": {
+   "archivo": "s05.wav",
+   "dur": 25.131
+  },
+  "s06": {
+   "archivo": "s06.wav",
+   "dur": 31.891
+  },
+  "s07": {
+   "archivo": "s07.wav",
+   "dur": 31.491
+  },
+  "s08": {
+   "archivo": "s08.wav",
+   "dur": 31.051
+  },
+  "s09": {
+   "archivo": "s09.wav",
+   "dur": 19.331
+  },
+  "s10": {
+   "archivo": "s10.wav",
+   "dur": 30.931
+  },
+  "s11": {
+   "archivo": "s11.wav",
+   "dur": 26.811
+  },
+  "s12": {
+   "archivo": "s12.wav",
+   "dur": 28.851
+  },
+  "s13": {
+   "archivo": "s13.wav",
+   "dur": 39.891
+  },
+  "s14": {
+   "archivo": "s14.wav",
+   "dur": 27.851
+  },
+  "s15": {
+   "archivo": "s15.wav",
+   "dur": 29.152
+  },
+  "s16": {
+   "archivo": "s16.wav",
+   "dur": 25.192
+  },
+  "s17": {
+   "archivo": "s17.wav",
+   "dur": 33.12
+  },
+  "s18": {
+   "archivo": "s18.wav",
+   "dur": 25.08
+  },
+  "s19": {
+   "archivo": "s19.wav",
+   "dur": 24.48
+  }
+ }
+}

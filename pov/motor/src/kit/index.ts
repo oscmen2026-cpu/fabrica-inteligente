@@ -7,3 +7,4 @@ export * from "./sets_a";
 export * from "./sets_b";
 export * from "./sets_c";
 export * from "./oficina";
+export * from "./animales";
