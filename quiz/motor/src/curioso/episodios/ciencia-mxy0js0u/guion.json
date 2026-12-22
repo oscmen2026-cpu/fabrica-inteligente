@@ -1,0 +1,150 @@
+{
+ "tema": "Ciencia",
+ "gancho": {
+  "txt": "8 preguntas de Ciencia… ¡la última la fallan casi todos!",
+  "clave": "Ciencia"
+ },
+ "cierre": {
+  "txt": "¿En cuántas caíste? Escríbelo abajo",
+  "clave": "caíste"
+ },
+ "preguntas": [
+  {
+   "p": "¿Cuál es la velocidad de la luz en el vacío?",
+   "clave": "velocidad de la luz",
+   "opciones": [
+    "150 000 km/s",
+    "300 000 km/s",
+    "1 080 000 km/h"
+   ],
+   "ok": 1,
+   "explica": "Exactamente 299 792 km/s, redondeado a 300 000",
+   "tomas": [
+    "Cámara en un desierto, sol intenso y sombra corta",
+    "Corte a rayo láser disparándose, sonido 'zap'",
+    "Zoom al medidor digital que muestra 300 000",
+    "Detalle del polvo levantándose al paso del rayo"
+   ]
+  },
+  {
+   "p": "¿Qué partícula lleva la carga negativa en el átomo?",
+   "clave": "carga negativa en el átomo",
+   "opciones": [
+    "Electrón",
+    "Protón",
+    "Neutrón"
+   ],
+   "ok": 0,
+   "explica": "Electrones orbitan y son negativos.",
+   "tomas": [
+    "Modelo atómico girando en pantalla.",
+    "Cámara enfoca la nube electrónica.",
+    "Se resaltan electrones con destellos azules.",
+    "Zoom al núcleo mientras los electrones giran."
+   ]
+  },
+  {
+   "p": "¿Cuál es la unidad básica de la vida?",
+   "clave": "unidad básica",
+   "opciones": [
+    "Átomo",
+    "Célula",
+    "Molécula"
+   ],
+   "ok": 1,
+   "explica": "Todas los organismos están formados por células",
+   "tomas": [
+    "Laboratorio con microscopio, luz tenue",
+    "Corte al objetivo acercándose a una muestra",
+    "Zoom a la imagen de una célula con núcleo visible",
+    "Detalle del dedo del científico ajustando enfoque"
+   ]
+  },
+  {
+   "p": "¿Qué gas constituye la mayor parte del aire terrestre?",
+   "clave": "mayor parte del aire",
+   "opciones": [
+    "Oxígeno",
+    "Nitrógeno",
+    "Dióxido de carbono"
+   ],
+   "ok": 1,
+   "explica": "Nitrógeno representa ~78% del aire.",
+   "tomas": [
+    "Bosque con árboles moviéndose al viento.",
+    "Cámara sigue una hoja que vibra.",
+    "Primer plano del aire visible con partículas.",
+    "Animación muestra moléculas N2 dominando."
+   ]
+  },
+  {
+   "p": "¿Qué gas constituye la mayor parte del aire?",
+   "clave": "gas constituye",
+   "opciones": [
+    "Oxígeno",
+    "Dióxido de carbono",
+    "Nitrógeno"
+   ],
+   "ok": 2,
+   "explica": "El nitrógeno es ~78% del aire",
+   "tomas": [
+    "Plano general de un bosque con cielo azul y viento moviendo hojas",
+    "Corte cercano a un árbol donde una rama suelta una hoja que cae lentamente",
+    "Zoom a una botella de gas con etiqueta N2 mientras suena un suave 'whoosh'",
+    "Plano detalle de una mano tomando la botella y mostrando la etiqueta"
+   ]
+  },
+  {
+   "p": "¿Qué fenómeno causa la aurora boreal?",
+   "clave": "aurora boreal",
+   "opciones": [
+    "Viento solar",
+    "Lluvia de meteoros",
+    "Eclipses"
+   ],
+   "ok": 0,
+   "explica": "Partículas solares chocan atmósfera polar",
+   "tomas": [
+    "Noche ártica con nieve y viento silbante",
+    "Corte al cielo donde aparecen luces verdes",
+    "Zoom a una ráfaga de partículas animada",
+    "Detalle de una cámara capturando destellos"
+   ]
+  },
+  {
+   "p": "¿Cuál es el metal más liviano?",
+   "clave": "metal más",
+   "opciones": [
+    "Aluminio",
+    "Magnesio",
+    "Litio"
+   ],
+   "ok": 2,
+   "explica": "El litio tiene menor densidad que otros metales",
+   "tomas": [
+    "Taller con herramientas, cámara sobre una balanza",
+    "Corte a mano colocando una barra de litio",
+    "Zoom al número de gramos mostrando su ligereza",
+    "Detalle de una pluma flotando junto al metal"
+   ]
+  },
+  {
+   "p": "¿Qué partícula subatómica tiene carga positiva?",
+   "clave": "carga positiva",
+   "opciones": [
+    "Neutrón",
+    "Protón",
+    "Electrón"
+   ],
+   "ok": 1,
+   "explica": "El protón lleva carga +1 en el núcleo",
+   "tomas": [
+    "Aula con pizarra, profesor dibuja átomo",
+    "Corte al modelo 3D girando del núcleo",
+    "Zoom al protón resaltado en rojo",
+    "Detalle del marcador subrayando la palabra 'protón'"
+   ]
+  }
+ ],
+ "deBanco": true
+}

@@ -22,6 +22,10 @@ export type CuriosoProps = {
   tiempos: TiemposC;
   audios: { src: string; s: number; env: number[] }[];
   logo?: string;
+  /** frase viral de la portada (primer cuadro del video) */
+  portada?: { txt: string; clave?: string };
+  /** composición propia de cada video (la elige la biblioteca): lado del personaje, pose, patrón del fondo y tamaño */
+  estilo?: { lado?: "izq" | "der"; pose?: string; fondo?: string; escala?: number };
 };
 export const duracionCurioso = (p: CuriosoProps) => Math.max(30, Math.ceil((p.tiempos?.total || 10) * FPS_C));
 
@@ -29,10 +33,19 @@ type Toma = React.FC<{ t: number; d: number }>;
 const TOMAS: Toma[][] = ((ACTUAL as unknown as { TOMAS?: Toma[][] }).TOMAS) || [];
 const SFX_TOMAS: { s: string; q: number; toma: number; t: number; v?: number }[] = ((ACTUAL as unknown as { SFX?: { s: string; q: number; toma: number; t: number; v?: number }[] }).SFX) || [];
 
-// fondos que cambian en cada pregunta: morado, azul, verde, naranja, rojo, turquesa, rosa, amarillo
-const FONDOS: [string, string][] = [["#6A2FD6", "#7E45EA"], ["#2563DB", "#3C7CF0"], ["#1FA84F", "#35C468"], ["#F26B00", "#FF8A2A"], ["#E02E3E", "#F04B59"], ["#0FAE9F", "#22C6B6"], ["#E84FA0", "#F573B8"], ["#F2A900", "#FFC21F"]];
-// la portada cambia de color en cada video según el tema y la primera pregunta
-const fondoPortada = (tema: string, primera?: string) => { const s = `${tema}|${primera || ""}`; let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return FONDOS[h % FONDOS.length]; };
+// fondos: morado, rojo, turquesa, amarillo, azul, verde, naranja, rosa. Cada video los baraja distinto (ver ordenFondos)
+const FONDOS: [string, string][] = [["#6A2FD6", "#7E45EA"], ["#E02E3E", "#F04B59"], ["#0FAE9F", "#22C6B6"], ["#F2A900", "#FFC21F"], ["#2563DB", "#3C7CF0"], ["#2E9E44", "#45B85A"], ["#EE6A12", "#FF8735"], ["#D9367F", "#EE5598"]];
+const AMARILLO = 3;
+/** orden de colores propio de cada video (semilla: tema + personaje + 1.ª pregunta). La portada y el cierre usan uno que no sea amarillo. */
+const ordenFondos = (semilla: string) => {
+  let h = 2166136261;
+  for (const ch of semilla) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; }
+  const sig = () => { h = (Math.imul(h ^ (h >>> 15), 2246822507) + 0x9e3779b9) >>> 0; return h / 4294967296; };
+  const orden = FONDOS.map((_, i) => i);
+  for (let i = orden.length - 1; i > 0; i--) { const j = Math.floor(sig() * (i + 1)); [orden[i], orden[j]] = [orden[j], orden[i]]; }
+  const portada = [...orden].reverse().find((i) => i !== AMARILLO)!;
+  return { preguntas: orden, portada };
+};
 const BIG = "TnAnton, Impact, sans-serif", TXT = "TnInter, Arial, sans-serif";
 
 const useFuentes = () => {
@@ -53,12 +66,31 @@ const ConClave: React.FC<{ txt: string; clave?: string }> = ({ txt, clave }) => 
   return <>{txt.slice(0, i)}<span style={{ color: P.amarillo }}>{txt.slice(i, i + clave.length)}</span>{txt.slice(i + clave.length)}</>;
 };
 
-const FondoRayos: React.FC<{ t: number; c: [string, string] }> = ({ t, c }) => (
+/** fondo animado; patron: rayos (el clásico), lunares, franjas, cuadros u ondas */
+const FondoRayos: React.FC<{ t: number; c: [string, string]; patron?: string }> = ({ t, c, patron = "rayos" }) => (
   <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
     <rect width={1080} height={1920} fill={c[0]} />
-    <g transform={`rotate(${t * 6} 540 760)`}>
-      {Array.from({ length: 20 }, (_, i) => { const a0 = (i / 20) * Math.PI * 2, a1 = a0 + Math.PI / 20; return <path key={i} d={`M 540 760 L ${540 + Math.cos(a0) * 2400} ${760 + Math.sin(a0) * 2400} L ${540 + Math.cos(a1) * 2400} ${760 + Math.sin(a1) * 2400} Z`} fill={c[1]} />; })}
-    </g>
+    {patron === "lunares" ? (
+      <g transform={`translate(${(t * 18) % 160} ${(t * 30) % 160})`}>
+        {Array.from({ length: 9 * 14 }, (_, i) => { const cx = (i % 9) * 160 - 160 + (Math.floor(i / 9) % 2) * 80, cy = Math.floor(i / 9) * 160 - 160; return <circle key={i} cx={cx} cy={cy} r={48 + osc(t, 0.5, i * 0.07) * 6} fill={c[1]} />; })}
+      </g>
+    ) : patron === "franjas" ? (
+      <g transform={`translate(${(t * 40) % 220} 0) rotate(-30 540 960)`}>
+        {Array.from({ length: 22 }, (_, i) => <rect key={i} x={-1400 + i * 220} y={-1200} width={110} height={4400} fill={c[1]} />)}
+      </g>
+    ) : patron === "cuadros" ? (
+      <g transform={`translate(${(t * 20) % 360} ${(t * 20) % 360})`}>
+        {Array.from({ length: 6 * 8 }, (_, i) => { const cx = (i % 6) * 360 - 360, cy = Math.floor(i / 6) * 360 - 360; return <g key={i}><rect x={cx} y={cy} width={180} height={180} fill={c[1]} /><rect x={cx + 180} y={cy + 180} width={180} height={180} fill={c[1]} /></g>; })}
+      </g>
+    ) : patron === "ondas" ? (
+      <g>
+        {Array.from({ length: 12 }, (_, i) => { const y0 = i * 190 - 100; let d = `M -20 ${y0}`; for (let x = 0; x <= 1100; x += 60) d += ` L ${x} ${y0 + Math.sin(x / 120 + t * 1.6 + i) * 34}`; d += ` L 1100 ${y0 + 95} L -20 ${y0 + 95} Z`; return <path key={i} d={d} fill={c[1]} />; })}
+      </g>
+    ) : (
+      <g transform={`rotate(${t * 6} 540 760)`}>
+        {Array.from({ length: 20 }, (_, i) => { const a0 = (i / 20) * Math.PI * 2, a1 = a0 + Math.PI / 20; return <path key={i} d={`M 540 760 L ${540 + Math.cos(a0) * 2400} ${760 + Math.sin(a0) * 2400} L ${540 + Math.cos(a1) * 2400} ${760 + Math.sin(a1) * 2400} Z`} fill={c[1]} />; })}
+      </g>
+    )}
     {Array.from({ length: 14 }, (_, i) => { const x = azar(i) * 1080, y = azar(i + 30) * 1920, s = 6 + azar(i + 7) * 8, b = 0.5 + 0.5 * osc(t, 0.6 + azar(i), azar(i + 2)); return <path key={i} d={`M ${x} ${y - s} L ${x + s * 0.3} ${y - s * 0.3} L ${x + s} ${y} L ${x + s * 0.3} ${y + s * 0.3} L ${x} ${y + s} L ${x - s * 0.3} ${y + s * 0.3} L ${x - s} ${y} L ${x - s * 0.3} ${y - s * 0.3} Z`} fill="#FFFFFF" opacity={0.25 + 0.35 * b} />; })}
   </svg>
 );
@@ -100,7 +132,7 @@ const MiniVideo: React.FC<{ t: number; tema: string; q: number; s: number; e: nu
 
 const Intro: React.FC<{ t: number; tema: string }> = ({ t, tema }) => (
   <g>
-    <RayosToma t={t} c1={fondoPortada(tema)[0]} c2={fondoPortada(tema)[1]} />
+    <RayosToma t={t} c1="#3B1A8C" c2="#5228B8" />
     {Array.from({ length: 8 }, (_, i) => { const a = (i / 8) * Math.PI * 2 + t * 0.5, s = pop(t, 0.1 + i * 0.08); return <g key={i} transform={`translate(${480 + Math.cos(a) * 330} ${300 + Math.sin(a) * 210}) scale(${s}) rotate(${osc(t, 0.7, i * 0.1) * 15})`}><circle r={44} fill={[P.rojo, P.amarillo, P.turquesa, P.rosa][i % 4]} stroke={INK} strokeWidth={6} /><text y={24} textAnchor="middle" fontFamily={BIG} fontSize={64} fill="#FFFFFF" stroke={INK} strokeWidth={6} style={{ paintOrder: "stroke" }}>?</text></g>; })}
     <g transform={`translate(480 270) scale(${pop(t, 0, 0.45) * (1 + osc(t, 1.2) * 0.03)})`}>
       <circle r={150} fill={P.amarillo} stroke={INK} strokeWidth={10} />
@@ -137,6 +169,54 @@ const Cabecera: React.FC<{ t: number; tema: string; n: number; total: number }> 
   </>
 );
 
+/** PORTADA: primer cuadro del video (sirve de miniatura) y se saca aparte como portada.jpg */
+const Portada: React.FC<{ tema: string; frase: { txt: string; clave?: string }; ficha: Ficha; n: number; fondo: [string, string]; estilo: NonNullable<CuriosoProps["estilo"]> }> = ({ tema, frase, ficha, n, fondo, estilo }) => {
+  const der = estilo.lado === "der";
+  const largo = frase.txt.length;
+  const fs = largo > 34 ? 104 : largo > 24 ? 122 : 142;
+  return (
+    <AbsoluteFill>
+      <FondoRayos t={0} c={[tono(fondo[0], 0.88), fondo[1]]} patron={estilo.fondo} />
+      <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
+        <defs><radialGradient id="pvin" cx="50%" cy="45%" r="70%"><stop offset="55%" stopColor="#000" stopOpacity={0} /><stop offset="100%" stopColor="#0B0620" stopOpacity={0.5} /></radialGradient></defs>
+        <rect width={1080} height={1920} fill="url(#pvin)" />
+        {/* signos de pregunta alrededor */}
+        {[[420, 330, -18, 0.8], [930, 420, 14, 0.9], [90, 1010, 10, 0.8], [960, 1060, -12, 1.1], [820, 250, 8, 0.7]].map(([x, y, r, e], i) => (
+          <g key={i} transform={`translate(${x} ${y}) rotate(${r}) scale(${e})`}>
+            <circle r={62} fill={[P.amarillo, P.turquesa, P.rosa, P.rojo, P.amarillo][i]} stroke={INK} strokeWidth={8} />
+            <text y={34} textAnchor="middle" fontFamily={BIG} fontSize={92} fill="#FFFFFF" stroke={INK} strokeWidth={8} style={{ paintOrder: "stroke" }}>?</text>
+          </g>
+        ))}
+        <Brillos t={0.6} x={540} y={720} r={430} n={10} />
+      </svg>
+      <Cabecera t={0} tema={tema} n={0} total={n} />
+      {/* sello de número de preguntas */}
+      <div style={{ position: "absolute", left: 70, top: 300, width: 250, height: 250, borderRadius: 125, background: P.amarillo, border: `10px solid ${INK}`, boxShadow: `0 12px 0 ${INK}`, transform: "rotate(-10deg)", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
+        <div style={{ ...trazo(14), fontSize: 150, lineHeight: 0.9 }}>{n}</div>
+        <div style={{ ...trazo(7), fontSize: 40, letterSpacing: 2 }}>PREGUNTAS</div>
+      </div>
+      {/* la frase gancho */}
+      <div style={{ position: "absolute", left: 60, width: 960, top: 560, height: 420, display: "flex", alignItems: "center", justifyContent: "center", textAlign: "center", transform: "rotate(-3deg)" }}>
+        <div style={{ ...trazo(18), fontSize: fs, lineHeight: 1.02, textTransform: "uppercase" }}><ConClave txt={frase.txt} clave={frase.clave} /></div>
+      </div>
+      {/* reto en cinta */}
+      <div style={{ position: "absolute", left: 300, top: 1010, background: P.rojo, border: `7px solid ${INK}`, borderRadius: 18, boxShadow: `0 10px 0 ${INK}`, padding: "10px 34px 16px", transform: "rotate(4deg)", ...trazo(9), fontSize: 62, whiteSpace: "nowrap" }}>¿CUÁNTAS ACIERTAS?</div>
+      {/* opciones de muestra */}
+      {["A", "B", "C"].map((l, i) => (
+        <div key={l} style={{ position: "absolute", left: der ? 85 : 715, top: 1190 + i * 112, width: 280, height: 88, background: "#FFFFFF", border: `6px solid ${INK}`, borderRadius: 22, boxShadow: `0 8px 0 ${INK}`, display: "flex", alignItems: "center", gap: 18, paddingLeft: 16, transform: `rotate(${[-2, 1.5, -1][i]}deg)` }}>
+          <div style={{ width: 58, height: 58, borderRadius: 29, background: [P.rojo, P.azul, P.naranja][i], border: `5px solid ${INK}`, ...trazo(6), fontSize: 40, display: "flex", alignItems: "center", justifyContent: "center" }}>{l}</div>
+          <div style={{ ...trazo(0, INK), fontSize: 52, letterSpacing: 4 }}>???</div>
+        </div>
+      ))}
+      <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
+        <g transform={der ? "translate(1080 0) scale(-1 1)" : undefined}>
+          <Personaje f={ficha} x={300} y={1400} t={0.4} habla={0.75} apunta={[620, 760]} feliz={1} s={1.12 * (estilo.escala || 1)} pose={estilo.pose} />
+        </g>
+      </svg>
+    </AbsoluteFill>
+  );
+};
+
 export const Curioso: React.FC<CuriosoProps> = (props) => {
   useFuentes();
   LOGO = props.logo || "";
@@ -144,12 +224,16 @@ export const Curioso: React.FC<CuriosoProps> = (props) => {
   const t = frame / FPS_C;
   const { tiempos: T, preguntas: Q } = props;
   const ficha = props.personaje?.ropa ? props.personaje : FICHA_EJEMPLO;
+  const estilo = props.estilo || {};
+  const der = estilo.lado === "der";
 
   // ¿en qué parte vamos?
   const qi = T.preguntas.findIndex((p) => t >= p.s && t < p.e);
   const enCierre = t >= T.cierre.s;
   const modo: "gancho" | "pregunta" | "cierre" = qi >= 0 ? "pregunta" : enCierre ? "cierre" : "gancho";
-  const fondo = modo === "pregunta" ? FONDOS[qi % FONDOS.length] : modo === "cierre" ? FONDOS[1] : fondoPortada(props.tema);
+  const colores = ordenFondos(`${props.tema}|${ficha.nombre || ""}|${Q[0]?.p || ""}`);
+  const fondoPortada = FONDOS[colores.portada];
+  const fondo = modo === "pregunta" ? FONDOS[colores.preguntas[qi % FONDOS.length]] : fondoPortada;
   const tramo = modo === "pregunta" ? T.preguntas[qi] : modo === "cierre" ? T.cierre : T.gancho;
 
   // boca: lo fuerte que suena la voz en este cuadro
@@ -209,9 +293,14 @@ export const Curioso: React.FC<CuriosoProps> = (props) => {
     if (rev) {
       const pe = pop(t, tq.revela.s + 0.3, 0.35);
       explica = (
-        <div style={{ position: "absolute", left: 520, width: 500, top: 1440, minHeight: 150, transform: `scale(${pe})`, transformOrigin: "0% 50%", background: "#FFFFFF", border: `7px solid ${INK}`, borderRadius: 30, boxShadow: `0 9px 0 ${INK}`, padding: "18px 24px", boxSizing: "border-box", fontFamily: TXT, fontWeight: 800, fontSize: q.explica.length > 70 ? 31 : 36, color: INK, lineHeight: 1.18 }}>
-          <div style={{ position: "absolute", left: -38, top: 46, width: 0, height: 0, borderTop: "24px solid transparent", borderBottom: "24px solid transparent", borderRight: `38px solid ${INK}` }} />
-          <div style={{ position: "absolute", left: -26, top: 54, width: 0, height: 0, borderTop: "16px solid transparent", borderBottom: "16px solid transparent", borderRight: "28px solid #FFFFFF" }} />
+        <div style={{ position: "absolute", left: der ? 60 : 520, width: 500, top: 1440, minHeight: 150, transform: `scale(${pe})`, transformOrigin: der ? "100% 50%" : "0% 50%", background: "#FFFFFF", border: `7px solid ${INK}`, borderRadius: 30, boxShadow: `0 9px 0 ${INK}`, padding: "18px 24px", boxSizing: "border-box", fontFamily: TXT, fontWeight: 800, fontSize: q.explica.length > 70 ? 31 : 36, color: INK, lineHeight: 1.18 }}>
+          {der ? <>
+            <div style={{ position: "absolute", right: -38, top: 46, width: 0, height: 0, borderTop: "24px solid transparent", borderBottom: "24px solid transparent", borderLeft: `38px solid ${INK}` }} />
+            <div style={{ position: "absolute", right: -26, top: 54, width: 0, height: 0, borderTop: "16px solid transparent", borderBottom: "16px solid transparent", borderLeft: "28px solid #FFFFFF" }} />
+          </> : <>
+            <div style={{ position: "absolute", left: -38, top: 46, width: 0, height: 0, borderTop: "24px solid transparent", borderBottom: "24px solid transparent", borderRight: `38px solid ${INK}` }} />
+            <div style={{ position: "absolute", left: -26, top: 54, width: 0, height: 0, borderTop: "16px solid transparent", borderBottom: "16px solid transparent", borderRight: "28px solid #FFFFFF" }} />
+          </>}
           <span style={{ color: P.verdeOsc, fontFamily: BIG, fontWeight: 400, fontSize: 40 }}>¡{"ABC"[q.ok]}! </span>{q.explica}
         </div>
       );
@@ -232,14 +321,17 @@ export const Curioso: React.FC<CuriosoProps> = (props) => {
 
   return (
     <AbsoluteFill style={{ background: fondo[0] }}>
-      <FondoRayos t={t} c={fondo} />
+      <FondoRayos t={t} c={fondo} patron={estilo.fondo} />
       <Cabecera t={t} tema={props.tema} n={modo === "pregunta" ? qi + 1 : 0} total={Q.length} />
       <MiniVideo t={t} tema={props.tema} q={Math.max(0, qi)} s={tramo.s} e={tramo.e} modo={modo} />
       {centro}
       <svg width={1080} height={1920} style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
-        <Personaje f={ficha} x={265} y={1610} t={t} habla={habla} apunta={apunta} feliz={feliz} s={1} />
+        <g transform={der ? "translate(1080 0) scale(-1 1)" : undefined}>
+          <Personaje f={ficha} x={265} y={1610} t={t} habla={habla} apunta={apunta} feliz={feliz} s={estilo.escala || 1} pose={estilo.pose} />
+        </g>
       </svg>
       {explica}
+      {frame < 2 && <Portada tema={props.tema} frase={props.portada?.txt ? props.portada : { txt: props.gancho?.txt || "¿Puedes con las 8?", clave: props.gancho?.clave }} ficha={ficha} n={Q.length} fondo={fondoPortada} estilo={estilo} />}
 
       {/* sonido */}
       <Audio src={staticFile("sfx/musica.wav")} loop volume={0.06} />
