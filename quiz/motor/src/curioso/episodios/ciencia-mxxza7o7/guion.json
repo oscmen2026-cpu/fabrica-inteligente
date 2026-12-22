@@ -1,0 +1,150 @@
+{
+ "tema": "Ciencia",
+ "gancho": {
+  "txt": "8 preguntas de Ciencia… ¡la última la fallan casi todos!",
+  "clave": "Ciencia"
+ },
+ "cierre": {
+  "txt": "¿En cuántas caíste? Escríbelo abajo",
+  "clave": "caíste"
+ },
+ "preguntas": [
+  {
+   "p": "¿Qué planeta es el más cercano al Sol?",
+   "clave": "más cercano al Sol",
+   "opciones": [
+    "Venus",
+    "Marte",
+    "Mercurio"
+   ],
+   "ok": 2,
+   "explica": "Mercurio orbita a 58 millones km.",
+   "tomas": [
+    "Plano general del sistema solar con el Sol brillante.",
+    "Cámara se acerca al planeta más interno.",
+    "Primer plano del cráter grisáceo del planeta.",
+    "Zoom rápido al nombre flotante \"Mercurio\"."
+   ]
+  },
+  {
+   "p": "¿Qué fenómeno explica la inclinación del eje terrestre?",
+   "clave": "inclinación del eje terrestre",
+   "opciones": [
+    "Rotación",
+    "Nutación",
+    "Precesión"
+   ],
+   "ok": 2,
+   "explica": "Precesión es el bamboleo lento del eje.",
+   "tomas": [
+    "Globo terráqueo girando lentamente.",
+    "Ángulo del eje se muestra con marcador.",
+    "Cámara gira alrededor del globo resaltando la inclinación.",
+    "Se proyecta sombra simulando estaciones."
+   ]
+  },
+  {
+   "p": "¿Cuál es el metal más liviano?",
+   "clave": "metal más",
+   "opciones": [
+    "Aluminio",
+    "Magnesio",
+    "Litio"
+   ],
+   "ok": 2,
+   "explica": "El litio tiene menor densidad que otros metales",
+   "tomas": [
+    "Taller con herramientas, cámara sobre una balanza",
+    "Corte a mano colocando una barra de litio",
+    "Zoom al número de gramos mostrando su ligereza",
+    "Detalle de una pluma flotando junto al metal"
+   ]
+  },
+  {
+   "p": "¿Cuál es la velocidad de la luz en el vacío?",
+   "clave": "velocidad de la luz",
+   "opciones": [
+    "150 000 km/s",
+    "300 000 km/s",
+    "1 080 000 km/h"
+   ],
+   "ok": 1,
+   "explica": "Exactamente 299 792 km/s, redondeado a 300 000",
+   "tomas": [
+    "Cámara en un desierto, sol intenso y sombra corta",
+    "Corte a rayo láser disparándose, sonido 'zap'",
+    "Zoom al medidor digital que muestra 300 000",
+    "Detalle del polvo levantándose al paso del rayo"
+   ]
+  },
+  {
+   "p": "¿Qué partícula subatómica tiene carga positiva?",
+   "clave": "carga positiva",
+   "opciones": [
+    "Neutrón",
+    "Protón",
+    "Electrón"
+   ],
+   "ok": 1,
+   "explica": "El protón lleva carga +1 en el núcleo",
+   "tomas": [
+    "Aula con pizarra, profesor dibuja átomo",
+    "Corte al modelo 3D girando del núcleo",
+    "Zoom al protón resaltado en rojo",
+    "Detalle del marcador subrayando la palabra 'protón'"
+   ]
+  },
+  {
+   "p": "¿Cuál es la unidad básica de la vida?",
+   "clave": "unidad básica",
+   "opciones": [
+    "Átomo",
+    "Célula",
+    "Molécula"
+   ],
+   "ok": 1,
+   "explica": "Todas los organismos están formados por células",
+   "tomas": [
+    "Laboratorio con microscopio, luz tenue",
+    "Corte al objetivo acercándose a una muestra",
+    "Zoom a la imagen de una célula con núcleo visible",
+    "Detalle del dedo del científico ajustando enfoque"
+   ]
+  },
+  {
+   "p": "¿Cuál es el estado del agua a 0°C bajo presión atmosférica?",
+   "clave": "0°C bajo presión atmosférica",
+   "opciones": [
+    "Sólido",
+    "Vapor",
+    "Líquido"
+   ],
+   "ok": 2,
+   "explica": "Congela justo a cero grados.",
+   "tomas": [
+    "Taza de agua sobre mesa, termómetro marcando 0°C.",
+    "Cámara baja y muestra cristales formándose.",
+    "Primer plano de hielo desprendiéndose.",
+    "Mano agita la taza, suena crujido."
+   ]
+  },
+  {
+   "p": "¿Cuál es la única letra que no aparece en la tabla periódica?",
+   "clave": "letra que no aparece",
+   "opciones": [
+    "Q",
+    "J",
+    "W"
+   ],
+   "ok": 1,
+   "explica": "Ningún elemento tiene símbolo con J.",
+   "tomas": [
+    "Mesa con tabla periódica impresa.",
+    "Cámara recorre fila tras fila buscando letras.",
+    "Primer plano de símbolos resaltando ausencia de J.",
+    "Mano señala rápidamente letras Q y W, luego se detiene."
+   ]
+  }
+ ],
+ "deBanco": true
+}
