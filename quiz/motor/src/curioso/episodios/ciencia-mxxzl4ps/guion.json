@@ -1,0 +1,150 @@
+{
+ "tema": "Ciencia",
+ "gancho": {
+  "txt": "8 preguntas de Ciencia… ¡la última la fallan casi todos!",
+  "clave": "Ciencia"
+ },
+ "cierre": {
+  "txt": "¿En cuántas caíste? Escríbelo abajo",
+  "clave": "caíste"
+ },
+ "preguntas": [
+  {
+   "p": "¿Qué planeta es el más cercano al Sol?",
+   "clave": "más cercano al Sol",
+   "opciones": [
+    "Venus",
+    "Marte",
+    "Mercurio"
+   ],
+   "ok": 2,
+   "explica": "Mercurio orbita a 58 millones km.",
+   "tomas": [
+    "Plano general del sistema solar con el Sol brillante.",
+    "Cámara se acerca al planeta más interno.",
+    "Primer plano del cráter grisáceo del planeta.",
+    "Zoom rápido al nombre flotante \"Mercurio\"."
+   ]
+  },
+  {
+   "p": "¿Qué fenómeno explica la inclinación del eje terrestre?",
+   "clave": "inclinación del eje terrestre",
+   "opciones": [
+    "Rotación",
+    "Nutación",
+    "Precesión"
+   ],
+   "ok": 2,
+   "explica": "Precesión es el bamboleo lento del eje.",
+   "tomas": [
+    "Globo terráqueo girando lentamente.",
+    "Ángulo del eje se muestra con marcador.",
+    "Cámara gira alrededor del globo resaltando la inclinación.",
+    "Se proyecta sombra simulando estaciones."
+   ]
+  },
+  {
+   "p": "¿Qué gas constituye la mayor parte del aire terrestre?",
+   "clave": "mayor parte del aire",
+   "opciones": [
+    "Oxígeno",
+    "Nitrógeno",
+    "Dióxido de carbono"
+   ],
+   "ok": 1,
+   "explica": "Nitrógeno representa ~78% del aire.",
+   "tomas": [
+    "Bosque con árboles moviéndose al viento.",
+    "Cámara sigue una hoja que vibra.",
+    "Primer plano del aire visible con partículas.",
+    "Animación muestra moléculas N2 dominando."
+   ]
+  },
+  {
+   "p": "¿Qué fenómeno causa la aurora boreal?",
+   "clave": "aurora boreal",
+   "opciones": [
+    "Viento solar",
+    "Lluvia de meteoros",
+    "Eclipses"
+   ],
+   "ok": 0,
+   "explica": "Partículas solares chocan atmósfera polar",
+   "tomas": [
+    "Noche ártica con nieve y viento silbante",
+    "Corte al cielo donde aparecen luces verdes",
+    "Zoom a una ráfaga de partículas animada",
+    "Detalle de una cámara capturando destellos"
+   ]
+  },
+  {
+   "p": "¿Cuál es la unidad básica de la vida?",
+   "clave": "unidad básica",
+   "opciones": [
+    "Átomo",
+    "Célula",
+    "Molécula"
+   ],
+   "ok": 1,
+   "explica": "Todas los organismos están formados por células",
+   "tomas": [
+    "Laboratorio con microscopio, luz tenue",
+    "Corte al objetivo acercándose a una muestra",
+    "Zoom a la imagen de una célula con núcleo visible",
+    "Detalle del dedo del científico ajustando enfoque"
+   ]
+  },
+  {
+   "p": "¿Cuál es la única letra que no aparece en la tabla periódica?",
+   "clave": "letra que no aparece",
+   "opciones": [
+    "Q",
+    "J",
+    "W"
+   ],
+   "ok": 1,
+   "explica": "Ningún elemento tiene símbolo con J.",
+   "tomas": [
+    "Mesa con tabla periódica impresa.",
+    "Cámara recorre fila tras fila buscando letras.",
+    "Primer plano de símbolos resaltando ausencia de J.",
+    "Mano señala rápidamente letras Q y W, luego se detiene."
+   ]
+  },
+  {
+   "p": "¿Qué órgano produce la insulina?",
+   "clave": "produce la insulina",
+   "opciones": [
+    "Páncreas",
+    "Hígado",
+    "Riñón"
+   ],
+   "ok": 0,
+   "explica": "El páncreas libera insulina al sangre",
+   "tomas": [
+    "Cocina con chef preparando pastel, cámara enfoca su mano",
+    "Corte a primer plano del cuchillo cortando una fruta, chisporroteo",
+    "Zoom al interior del cuerpo animado mostrando páncreas iluminado",
+    "Plano detalle de una gota de sangre cayendo en tira reactiva"
+   ]
+  },
+  {
+   "p": "¿Cuál es el planeta más cercano al Sol?",
+   "clave": "planeta más",
+   "opciones": [
+    "Venus",
+    "Marte",
+    "Mercurio"
+   ],
+   "ok": 2,
+   "explica": "Mercurio orbita a 0.39 UA",
+   "tomas": [
+    "Vista panorámica del espacio con el Sol brillante",
+    "Corte al modelo del sistema solar girando, enfocando Mercurio",
+    "Zoom al planeta rojo que se aleja, luego vuelve a Mercurio",
+    "Detalle del reloj solar marcando la hora"
+   ]
+  }
+ ],
+ "deBanco": true
+}
