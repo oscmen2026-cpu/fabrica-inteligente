@@ -1,264 +1,138 @@
-// Video del quiz de KUK ART: 8 preguntas, fondo de rayos de color, mini video arriba, pregunta y opciones en medio
-// y el personaje de medio cuerpo abajo. Los datos llegan por inputProps (motor/curioso.mjs); las tomas, de ./actual.
+// MUNDO CURIOSO: el mismo estilo de los 26 videos de Oscar (Frutinovelas/proyecto/src/Curioso01-26): pantalla completa, sus personajes, sus calcomanías y sus letras.
+// En la rama de GitHub ocupa el lugar de Curioso.tsx. Los datos llegan por inputProps (NODRIZA/mundo/obra.mjs).
 import React, { useEffect, useState } from "react";
-import { AbsoluteFill, Audio, Img, Sequence, continueRender, delayRender, staticFile, useCurrentFrame } from "remotion";
-import { INK, P, k, pop, osc, clamp, outC, io, azar, tono, RayosToma, Signos, Brillos, Confeti, Letrero } from "./kit";
-import { Personaje, Ficha, FICHA_EJEMPLO } from "./Personaje";
-import * as ACTUAL from "./actual";
+import { AbsoluteFill, Audio, Sequence, continueRender, delayRender, staticFile, useCurrentFrame } from "remotion";
+import { Actor, FichaF } from "./Actor";
+import { Cosa, Escenario, Piezas } from "./Escenas";
+import { AMA, BanderaMX, CalleMX, Celular, FONT, Laptop, O, OjoGrande, Oslo, Preguntas, Rayos, Sello, Sticker, cl, ease, lerp, pop } from "./Dibujos";
 
-export const FPS_C = 30;
-/** la marca del canal; el logo vive en motor/public/marca/logo.png (si existe, el servidor pasa logo en las props) */
-export const MARCA = "KUK ART";
-let LOGO = "";
-type Tramo = { s: number; e: number };
-export type PreguntaC = { p: string; clave?: string; opciones: string[]; ok: number; explica: string };
-export type TiemposC = { total: number; gancho: Tramo; cierre: Tramo; preguntas: { s: number; e: number; voz: Tramo; cuenta: Tramo; revela: Tramo }[] };
-export type CuriosoProps = {
-  tema: string;
-  gancho: { txt: string; clave?: string };
-  cierre: { txt: string; clave?: string };
-  preguntas: PreguntaC[];
-  personaje: Ficha;
-  tiempos: TiemposC;
-  audios: { src: string; s: number; env: number[] }[];
-  logo?: string;
-};
-export const duracionCurioso = (p: CuriosoProps) => Math.max(30, Math.ceil((p.tiempos?.total || 10) * FPS_C));
-
-type Toma = React.FC<{ t: number; d: number }>;
-const TOMAS: Toma[][] = ((ACTUAL as unknown as { TOMAS?: Toma[][] }).TOMAS) || [];
-const SFX_TOMAS: { s: string; q: number; toma: number; t: number; v?: number }[] = ((ACTUAL as unknown as { SFX?: { s: string; q: number; toma: number; t: number; v?: number }[] }).SFX) || [];
-
-// fondos que cambian en cada pregunta: morado, azul, verde, naranja, rojo, turquesa, rosa, amarillo
-const FONDOS: [string, string][] = [["#6A2FD6", "#7E45EA"], ["#2563DB", "#3C7CF0"], ["#1FA84F", "#35C468"], ["#F26B00", "#FF8A2A"], ["#E02E3E", "#F04B59"], ["#0FAE9F", "#22C6B6"], ["#E84FA0", "#F573B8"], ["#F2A900", "#FFC21F"]];
-// la portada cambia de color en cada video según el tema y la primera pregunta
-const fondoPortada = (tema: string, primera?: string) => { const s = `${tema}|${primera || ""}`; let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return FONDOS[h % FONDOS.length]; };
-const BIG = "TnAnton, Impact, sans-serif", TXT = "TnInter, Arial, sans-serif";
-
+type Palabra = { text: string; start: number; end: number; frase: number; clave: boolean };
+export type TomaM = { ini: number; vista: string; lugar: string; quien: number[]; cara: string; pose: string; accion: string; dibujos: string[]; cinta: string; cintaT: number; sello: string; titulo: string; filas: [string, string][]; decorado?: string[]; pais?: { d: string; n: string; x: number; y: number; r: number; bandera: string }; semilla: number };
+export type CuriosoProps = { titulo: string; portada: [string, string, string]; elenco: FichaF[]; gente?: FichaF[]; piezas?: Record<string, string>; tomas: TomaM[]; palabras: Palabra[]; total: number; mundo: string; audios: { src: string; s: number; env: number[] }[]; musica?: string; paleta: number; preguntas?: unknown };
+const FPS = 30;
+export const duracionCurioso = (p: CuriosoProps) => Math.max(30, Math.ceil((p.total || 10) * FPS));
 const useFuentes = () => {
   const [h] = useState(() => delayRender("fuentes"));
-  useEffect(() => {
-    const fs = [new FontFace("TnAnton", `url(${staticFile("fuentes/Anton-Regular.ttf")})`), new FontFace("TnInter", `url(${staticFile("fuentes/Inter.ttf")})`, { weight: "100 900" })];
-    Promise.all(fs.map((x) => x.load())).then((l) => { l.forEach((x) => (document.fonts as unknown as { add: (f: FontFace) => void }).add(x)); continueRender(h); }).catch(() => continueRender(h));
-  }, [h]);
+  useEffect(() => { const x = new FontFace("TnInter", `url(${staticFile("fuentes/Inter.ttf")})`, { weight: "100 900" }); x.load().then((l) => { (document.fonts as unknown as { add: (f: FontFace) => void }).add(l); continueRender(h); }).catch(() => continueRender(h)); }, [h]);
 };
+const az = (i: number) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+const de = <X,>(l: X[], n: number): X => l[((Math.floor(n) % l.length) + l.length) % l.length];
 
-const trazo = (px: number, color = "#FFFFFF"): React.CSSProperties => ({ fontFamily: BIG, color, WebkitTextStroke: `${px}px ${INK}`, paintOrder: "stroke fill" });
-
-/** pinta en amarillo la palabra clave dentro del texto */
-const ConClave: React.FC<{ txt: string; clave?: string }> = ({ txt, clave }) => {
-  if (!clave) return <>{txt}</>;
-  const i = txt.toLowerCase().indexOf(clave.toLowerCase());
-  if (i < 0) return <>{txt}</>;
-  return <>{txt.slice(0, i)}<span style={{ color: P.amarillo }}>{txt.slice(i, i + clave.length)}</span>{txt.slice(i + clave.length)}</>;
-};
-
-const FondoRayos: React.FC<{ t: number; c: [string, string] }> = ({ t, c }) => (
-  <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
-    <rect width={1080} height={1920} fill={c[0]} />
-    <g transform={`rotate(${t * 6} 540 760)`}>
-      {Array.from({ length: 20 }, (_, i) => { const a0 = (i / 20) * Math.PI * 2, a1 = a0 + Math.PI / 20; return <path key={i} d={`M 540 760 L ${540 + Math.cos(a0) * 2400} ${760 + Math.sin(a0) * 2400} L ${540 + Math.cos(a1) * 2400} ${760 + Math.sin(a1) * 2400} Z`} fill={c[1]} />; })}
-    </g>
-    {Array.from({ length: 14 }, (_, i) => { const x = azar(i) * 1080, y = azar(i + 30) * 1920, s = 6 + azar(i + 7) * 8, b = 0.5 + 0.5 * osc(t, 0.6 + azar(i), azar(i + 2)); return <path key={i} d={`M ${x} ${y - s} L ${x + s * 0.3} ${y - s * 0.3} L ${x + s} ${y} L ${x + s * 0.3} ${y + s * 0.3} L ${x} ${y + s} L ${x - s * 0.3} ${y + s * 0.3} L ${x - s} ${y} L ${x - s * 0.3} ${y - s * 0.3} Z`} fill="#FFFFFF" opacity={0.25 + 0.35 * b} />; })}
-  </svg>
+/** pieza de la Fábrica con contorno grueso, centrada; `m` = tamaño en px */
+const Pieza: React.FC<{ h: string; x: number; y: number; m: number; r?: number; k?: number }> = ({ h, x, y, m, r = 0, k = 1 }) => k <= 0 || !h ? null : (
+  <g transform={`translate(${x} ${y}) rotate(${r}) scale(${(m / 32) * k}) translate(-16 -16)`}><g stroke={O} strokeWidth={Math.min(1.8, 520 / m)} strokeLinejoin="round" dangerouslySetInnerHTML={{ __html: h }} /><g dangerouslySetInnerHTML={{ __html: h }} /></g>
 );
+const Bandera: React.FC<{ x: number; y: number; w: number; t: number; b: string }> = ({ x, y, w, t, b }) => { const h = w * 0.68; return <g transform={`translate(${x - w / 2} ${y + Math.sin(t * 5) * 5}) skewY(${Math.sin(t * 3) * 1.5})`}><rect x={-5} y={-5} width={w + 10} height={h + 10} rx={8} fill={O} /><svg width={w} height={h} viewBox="0 0 640 480" preserveAspectRatio="none" dangerouslySetInnerHTML={{ __html: b }} /></g>; };
+/** calcomanía que siempre cabe en la pantalla */
+const Cinta: React.FC<{ y: number; txt: string; t: number; bg?: string; max?: number; x?: number }> = ({ y, txt, t, bg, max = 92, x = 540 }) => (txt ? <Sticker x={x} y={y} txt={txt.toUpperCase()} t={t} bg={bg} size={Math.min(max, 960 / (txt.length * 0.7 + 0.9))} rot={-4} /> : null);
+const Marca: React.FC<{ y: number; txt: string; t: number; c?: string }> = ({ y, txt, t, c = "#E8323A" }) => (txt ? <Sello x={540} y={y} txt={txt.toUpperCase()} t={t} size={Math.min(100, 900 / (txt.length * 0.72 + 1))} color={c} rot={-8} /> : null);
 
-/** toma genérica (si falta una toma): signos de pregunta, brillo y el tema */
-const TomaGenerica: React.FC<{ t: number; d: number; tema: string; i: number }> = ({ t, tema, i }) => (
-  <g>
-    <RayosToma t={t} c1={FONDOS[i % FONDOS.length][0]} c2={FONDOS[i % FONDOS.length][1]} />
-    <circle cx={480} cy={300} r={150 + osc(t, 0.8) * 8} fill="#FFFFFF" stroke={INK} strokeWidth={8} />
-    <Letrero x={480} y={370} texto="?" size={220} color={P.amarillo} rot={osc(t, 0.6) * 8} />
-    <Signos t={t} x={480} y={280} n={4} r={230} />
-    <Brillos t={t} x={480} y={300} r={190} />
-    <Letrero x={480} y={560} texto={tema.toUpperCase()} size={54} />
-  </g>
-);
+// ---------- lugares, planos como los de sus videos ----------
+const PARES: [string, string][] = [["#FFC933", "#FFDD7A"], ["#1FA8A0", "#2BBDB4"], ["#F58A2A", "#F9A04E"], ["#3F6FC4", "#5583D6"], ["#4A2A86", "#5C38A0"], ["#C8E8D8", "#DCF3E8"], ["#D9304A", "#E44C63"], ["#F2B33A", "#F8CE78"], ["#E8629A", "#F07FB0"], ["#3E9E5A", "#56B472"]];
+const Lugar: React.FC<{ l: string; t: number; n: number }> = ({ l, t, n }) => l === "rayos" ? (() => { const [a, b] = de(PARES, n); return <Rayos c1={a} c2={b} t={t} />; })() : <Escenario l={l} t={t} T={t} n={n} />;
 
-/** el mini video de arriba: 4 tomas que cambian como cortes de cámara */
-const MiniVideo: React.FC<{ t: number; tema: string; q: number; s: number; e: number; modo: "pregunta" | "gancho" | "cierre" }> = ({ t, tema, q, s, e, modo }) => {
-  const d = (e - s) / 4;
-  const i = clamp(Math.floor((t - s) / d), 0, 3);
-  const tt = t - s - i * d;
-  const corte = k(tt, 0, 0.12);
-  const Tm = modo === "pregunta" ? TOMAS[q]?.[i] : undefined;
-  return (
-    <div style={{ position: "absolute", left: 60, top: 205, width: 960, height: 600, borderRadius: 36, overflow: "hidden", border: `10px solid ${INK}`, boxShadow: `0 14px 0 ${INK}`, boxSizing: "content-box", background: "#000" }}>
-      <svg width={960} height={600} viewBox="0 0 960 600" style={{ display: "block", transform: `scale(${1 + (1 - outC(corte)) * 0.06})` }}>
-        {modo === "gancho" ? <Intro t={t - s} tema={tema} /> : modo === "cierre" ? <Final t={t - s} /> : Tm ? <Tm t={tt} d={d} /> : <TomaGenerica t={tt} d={d} tema={tema} i={q + i} />}
-      </svg>
-      {/* destello del corte */}
-      <div style={{ position: "absolute", inset: 0, background: "#FFFFFF", opacity: modo === "pregunta" ? (1 - corte) * 0.55 : 0 }} />
-      {/* marco de «grabando» */}
-      <div style={{ position: "absolute", left: 22, top: 18, display: "flex", alignItems: "center", gap: 10, fontFamily: BIG, fontSize: 30, color: "#FFFFFF", WebkitTextStroke: `5px ${INK}`, paintOrder: "stroke fill" }}>
-        <div style={{ width: 22, height: 22, borderRadius: 11, background: P.rojo, border: `4px solid ${INK}`, opacity: osc(t, 1) > -0.3 ? 1 : 0.2 }} />
-        {modo === "pregunta" ? `TOMA ${i + 1}` : "EN VIVO"}
-      </div>
-    </div>
-  );
-};
-
-const Intro: React.FC<{ t: number; tema: string }> = ({ t, tema }) => (
-  <g>
-    <RayosToma t={t} c1={fondoPortada(tema)[0]} c2={fondoPortada(tema)[1]} />
-    {Array.from({ length: 8 }, (_, i) => { const a = (i / 8) * Math.PI * 2 + t * 0.5, s = pop(t, 0.1 + i * 0.08); return <g key={i} transform={`translate(${480 + Math.cos(a) * 330} ${300 + Math.sin(a) * 210}) scale(${s}) rotate(${osc(t, 0.7, i * 0.1) * 15})`}><circle r={44} fill={[P.rojo, P.amarillo, P.turquesa, P.rosa][i % 4]} stroke={INK} strokeWidth={6} /><text y={24} textAnchor="middle" fontFamily={BIG} fontSize={64} fill="#FFFFFF" stroke={INK} strokeWidth={6} style={{ paintOrder: "stroke" }}>?</text></g>; })}
-    <g transform={`translate(480 270) scale(${pop(t, 0, 0.45) * (1 + osc(t, 1.2) * 0.03)})`}>
-      <circle r={150} fill={P.amarillo} stroke={INK} strokeWidth={10} />
-      <text y={90} textAnchor="middle" fontFamily={BIG} fontSize={250} fill="#FFFFFF" stroke={INK} strokeWidth={16} style={{ paintOrder: "stroke" }}>8</text>
-    </g>
-    <Letrero x={480} y={545} texto={tema.toUpperCase()} size={62} s={pop(t, 0.4)} />
-    <Brillos t={t} x={480} y={270} r={190} n={8} />
-  </g>
-);
-
-const Final: React.FC<{ t: number }> = ({ t }) => (
-  <g>
-    <RayosToma t={t} c1="#D42A3A" c2="#EE4655" />
-    <Confeti t={t} n={60} />
-    <g transform={`translate(480 300) scale(${pop(t, 0.1, 0.45)}) rotate(${osc(t, 0.7) * 6})`}>
-      <circle r={170} fill="#FFFFFF" stroke={INK} strokeWidth={10} />
-      <text y={100} textAnchor="middle" fontFamily={BIG} fontSize={280} fill={P.rojo} stroke={INK} strokeWidth={14} style={{ paintOrder: "stroke" }}>?</text>
-    </g>
-    <Brillos t={t} x={480} y={300} r={220} n={10} />
-  </g>
-);
-
-const Cabecera: React.FC<{ t: number; tema: string; n: number; total: number }> = ({ t, tema, n, total }) => (
-  <>
-    <div style={{ position: "absolute", left: 60, top: 70, background: "#0E1B30", color: "#FFFFFF", borderRadius: 40, padding: "12px 30px 14px", fontFamily: BIG, fontSize: 46, letterSpacing: 3, border: "5px solid #FFFFFF", boxShadow: `0 8px 0 ${INK}`, display: "flex", alignItems: "center", gap: 14 }}>
-      {LOGO ? <Img src={staticFile(LOGO)} style={{ height: 70, width: 70, objectFit: "cover", borderRadius: 35, border: "3px solid #2BC4D6", margin: "-12px 0 -12px -20px" }} /> : <div style={{ width: 20, height: 20, borderRadius: 10, background: P.amarillo }} />}{MARCA}
-    </div>
-    <div style={{ position: "absolute", left: 500, top: 64, transform: `rotate(${-7 + osc(t, 0.4) * 1.5}deg) scale(${1 + osc(t, 0.9) * 0.02})`, background: P.rojo, border: `6px solid ${INK}`, borderRadius: 14, padding: "6px 22px 10px", boxShadow: `0 8px 0 ${INK}`, maxWidth: 300, ...trazo(7), fontSize: tema.length > 14 ? 36 : 46, lineHeight: 1.05, textAlign: "center", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "clip" }}>
-      {tema.toUpperCase()}
-    </div>
-    {n > 0 && <div style={{ position: "absolute", left: 818, top: 62, width: 170, height: 92, borderRadius: 46, background: "#FFFFFF", border: `6px solid ${INK}`, boxShadow: `0 8px 0 ${INK}`, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: BIG, fontSize: 56, color: INK }}>
-      {n}<span style={{ color: "#8A84A0", fontSize: 40, marginLeft: 4 }}>/{total}</span>
-    </div>}
-  </>
-);
-
-export const Curioso: React.FC<CuriosoProps> = (props) => {
-  useFuentes();
-  LOGO = props.logo || "";
-  const frame = useCurrentFrame();
-  const t = frame / FPS_C;
-  const { tiempos: T, preguntas: Q } = props;
-  const ficha = props.personaje?.ropa ? props.personaje : FICHA_EJEMPLO;
-
-  // ¿en qué parte vamos?
-  const qi = T.preguntas.findIndex((p) => t >= p.s && t < p.e);
-  const enCierre = t >= T.cierre.s;
-  const modo: "gancho" | "pregunta" | "cierre" = qi >= 0 ? "pregunta" : enCierre ? "cierre" : "gancho";
-  const fondo = modo === "pregunta" ? FONDOS[qi % FONDOS.length] : modo === "cierre" ? FONDOS[1] : fondoPortada(props.tema);
-  const tramo = modo === "pregunta" ? T.preguntas[qi] : modo === "cierre" ? T.cierre : T.gancho;
-
-  // boca: lo fuerte que suena la voz en este cuadro
-  let habla = 0;
-  for (const a of props.audios) { const f = frame - Math.round(a.s * FPS_C); if (f >= 0 && f < a.env.length) habla = Math.max(habla, a.env[f]); }
-
-  // golpe de entrada en cada pregunta
-  const entra = modo === "pregunta" ? pop(t, tramo.s, 0.35) : 1;
-
-  let centro: React.ReactNode = null;
-  let apunta: [number, number] = [560, 1150];
-  let feliz = 0;
-  let explica: React.ReactNode = null;
-  if (modo === "pregunta") {
-    const q = Q[qi], tq = T.preguntas[qi];
-    const rev = t >= tq.revela.s;
-    const pr = pop(t, tq.revela.s, 0.35);
-    feliz = rev ? 1 : 0;
-    centro = (
-      <>
-        <div style={{ position: "absolute", left: 50, width: 980, top: 838, height: 200, display: "flex", alignItems: "center", justifyContent: "center", textAlign: "center", ...trazo(11), fontSize: q.p.length > 70 ? 54 : q.p.length > 48 ? 62 : 72, lineHeight: 1.08, transform: `scale(${entra})` }}>
-          <span><ConClave txt={q.p} clave={q.clave} /></span>
-        </div>
-        {q.opciones.map((o, i) => {
-          const aparece = outC(k(t, tq.voz.s + 0.35 + i * 0.28, tq.voz.s + 0.65 + i * 0.28));
-          const esOk = i === q.ok;
-          const bg = rev && esOk ? P.verde : "#FFFFFF";
-          const ap = rev && !esOk ? 0.38 : 1;
-          const sc = rev && esOk ? 1 + 0.08 * Math.sin(Math.PI * clamp((t - tq.revela.s) / 0.35)) : 1;
-          return (
-            <div key={i} style={{ position: "absolute", left: 90, width: 900, top: 1060 + i * 116, height: 96, borderRadius: 24, background: bg, border: `7px solid ${INK}`, boxShadow: `0 9px 0 ${INK}`, opacity: aparece * ap, transform: `translateX(${(1 - aparece) * 300}px) scale(${sc})`, filter: rev && !esOk ? "grayscale(1)" : "none", display: "flex", alignItems: "center", boxSizing: "border-box" }}>
-              <div style={{ width: 74, height: 74, marginLeft: 10, borderRadius: 37, background: rev && esOk ? "#FFFFFF" : [P.rojo, P.azul, P.naranja][i], border: `6px solid ${INK}`, display: "flex", alignItems: "center", justifyContent: "center", ...trazo(rev && esOk ? 0 : 6), color: rev && esOk ? P.verdeOsc : "#FFFFFF", fontSize: 46, boxSizing: "border-box" }}>{rev && esOk ? "✓" : "ABC"[i]}</div>
-              <div style={{ flex: 1, paddingLeft: 22, paddingRight: 20, fontFamily: TXT, fontWeight: 900, fontSize: o.length > 30 ? 36 : 44, color: rev && esOk ? "#FFFFFF" : INK, lineHeight: 1.05, WebkitTextStroke: rev && esOk ? `5px ${INK}` : "0px", paintOrder: "stroke fill" }}>{o}</div>
-            </div>
-          );
-        })}
-        {/* cuenta regresiva de 3 */}
-        {t >= tq.cuenta.s - 0.2 && t < tq.revela.s + 0.25 && (() => {
-          const pc = k(t, tq.cuenta.s, tq.cuenta.e);
-          const n = Math.max(1, 3 - Math.floor(pc * 3));
-          const pn = k(t, tq.cuenta.s + (3 - n) * ((tq.cuenta.e - tq.cuenta.s) / 3), tq.cuenta.s + (3 - n) * ((tq.cuenta.e - tq.cuenta.s) / 3) + 0.22);
-          const s = pop(t, tq.cuenta.s - 0.2) * (1 - k(t, tq.revela.s, tq.revela.s + 0.25));
-          const ang = pc * 360;
-          return (
-            <div style={{ position: "absolute", left: 846, top: 708, width: 170, height: 170, transform: `scale(${s})` }}>
-              <svg width={170} height={170} style={{ position: "absolute", inset: 0 }}>
-                <circle cx={85} cy={85} r={76} fill="#FFFFFF" stroke={INK} strokeWidth={9} />
-                <path d={`M 85 85 L 85 15 A 70 70 0 ${ang > 180 ? 1 : 0} 1 ${85 + Math.sin((ang * Math.PI) / 180) * 70} ${85 - Math.cos((ang * Math.PI) / 180) * 70} Z`} fill={P.rojo} opacity={0.25} />
-              </svg>
-              <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", ...trazo(8, n === 1 ? P.rojo : P.amarillo), fontSize: 112, transform: `scale(${0.6 + 0.4 * outC(pn) + (1 - pn) * 0.4})` }}>{n}</div>
-            </div>
-          );
-        })()}
-      </>
-    );
-    apunta = rev ? [760, 1540] : t < tq.voz.e ? [540, 920] : [540, 1180];
-    if (rev) {
-      const pe = pop(t, tq.revela.s + 0.3, 0.35);
-      explica = (
-        <div style={{ position: "absolute", left: 520, width: 500, top: 1440, minHeight: 150, transform: `scale(${pe})`, transformOrigin: "0% 50%", background: "#FFFFFF", border: `7px solid ${INK}`, borderRadius: 30, boxShadow: `0 9px 0 ${INK}`, padding: "18px 24px", boxSizing: "border-box", fontFamily: TXT, fontWeight: 800, fontSize: q.explica.length > 70 ? 31 : 36, color: INK, lineHeight: 1.18 }}>
-          <div style={{ position: "absolute", left: -38, top: 46, width: 0, height: 0, borderTop: "24px solid transparent", borderBottom: "24px solid transparent", borderRight: `38px solid ${INK}` }} />
-          <div style={{ position: "absolute", left: -26, top: 54, width: 0, height: 0, borderTop: "16px solid transparent", borderBottom: "16px solid transparent", borderRight: "28px solid #FFFFFF" }} />
-          <span style={{ color: P.verdeOsc, fontFamily: BIG, fontWeight: 400, fontSize: 40 }}>¡{"ABC"[q.ok]}! </span>{q.explica}
-        </div>
-      );
-      void pr;
-    }
-  } else {
-    const g = modo === "gancho" ? props.gancho : props.cierre;
-    const s = pop(t, tramo.s + 0.1, 0.4);
-    centro = (
-      <div style={{ position: "absolute", left: 50, width: 980, top: 860, height: 520, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", textAlign: "center", ...trazo(13), fontSize: g.txt.length > 60 ? 76 : 88, lineHeight: 1.08, transform: `scale(${s}) rotate(${osc(t, 0.5) * 1.2}deg)` }}>
-        <span><ConClave txt={g.txt} clave={g.clave} /></span>
-        {modo === "cierre" && <div style={{ marginTop: 30, ...trazo(8, "#FFFFFF"), fontSize: 90, transform: `translateY(${Math.abs(osc(t, 1.4)) * 20}px)` }}>▼</div>}
-      </div>
-    );
-    apunta = [560, 1060];
-    feliz = modo === "cierre" ? 1 : 0.4;
+// ---------- personajes de la Fábrica que actúan ----------
+const YS = 1735; // piso de los actores
+type GP = { G?: FichaF[];  x: TomaM; E: FichaF[]; t: number; T: number; d: number; habla: number };
+const Onda: React.FC<{ x: number; y: number; t: number; txt: string }> = ({ x, y, t, txt }) => { const k = pop(t, 0.2); return k <= 0 || t > 1.3 ? null : <g transform={`translate(${x} ${y}) scale(${k}) rotate(-8)`}><path d={Array.from({ length: 24 }, (_, i) => { const a = (i / 24) * Math.PI * 2, q = i % 2 ? 1 : 0.74; return `${i ? "L" : "M"} ${Math.cos(a) * q * (90 + txt.length * 32)} ${Math.sin(a) * q * 118}`; }).join(" ") + " Z"} fill="#FFFFFF" stroke={O} strokeWidth={10} strokeLinejoin="round" /><text y={26} textAnchor="middle" fontFamily={FONT} fontSize={74} fill="#E8323A">{txt}</text></g>; };
+/** lo que hacen: una escena corta con principio, golpe y reacción */
+const Gente: React.FC<GP> = ({ x, E, G = [], t, T, d }) => {
+  if (!E.length) return null; const q = x.quien.length ? x.quien : [0], F = (i: number): FichaF => i < q.length ? E[q[i] % E.length] : G.length ? G[(i + x.semilla) % G.length] : E[(q[0] + i) % E.length], turno = Math.floor(T / 0.95) % 2, habla = turno === 0 ? Math.abs(Math.sin(T * 13)) * 0.7 : 0, habla2 = turno === 1 ? Math.abs(Math.sin(T * 12)) * 0.7 : 0, L = x.semilla % 2 === 1, pc = x.pose || "normal", c = x.cara, D = x.dibujos[0], ob = (px: number, py: number, m = 230, g = 0) => D ? <Pieza h={D} x={px} y={py} m={m} r={g} /> : null, m2 = Math.min(1.5, d * 0.45);
+  const ent = ease(t / 0.45);
+  switch (x.accion) {
+    case "junta": { const gr = t > m2, X = [40, 330, 750, 1040]; return <g>{X.map((px, i) => <Actor key={i} f={F(i)} x={px} y={YS - 40} s={0.86} t={T} i={i} g={gr ? ["enojo", "arriba", "senala", "asombro"][(i + x.semilla) % 4] : ["senala", "piensa", "cruzados", "piensa"][(i + turno) % 4]} cara={gr ? ["grito", "sonrie", "serio", "sorpresa"][(i + x.semilla) % 4] : "serio"} habla={i === (turno ? 2 : 1) ? 0.6 * Math.abs(Math.sin(T * 13)) : 0} flip={i > 1} />)}<path d="M 170 1440 H 910 L 970 1520 H 110 Z" fill="#C98F56" stroke={O} strokeWidth={10} strokeLinejoin="round" /><path d="M 110 1520 H 970 V 1560 H 110 Z M 170 1560 h 44 v 190 h -44 Z M 866 1560 h 44 v 190 h -44 Z" fill="#9A5F34" stroke={O} strokeWidth={9} />{D ? ob(540, 1360 - (gr ? Math.abs(Math.sin(T * 9)) * 22 : 0), 210) : <Cosa n="pergamino" x={540} y={1470} m={180} />}<Globo x={turno ? 760 : 320} y={690} t={T % 0.95} h={D} txt={gr ? "¡NO!" : "?"} v={turno} /></g>; }
+    case "navegan": { const px = lerp(-420, 540, ease(t / 1.3)), oy = Math.sin(T * 2.2) * 24, ro = Math.sin(T * 2.2 + 1) * 5; return <g><g transform={`translate(${px} ${1590 + oy}) rotate(${ro})`}><path d="M 0 -60 V -900" stroke={O} strokeWidth={32} strokeLinecap="round" /><path d="M 0 -60 V -900" stroke="#A8703C" strokeWidth={17} strokeLinecap="round" /><path d={`M 14 -880 Q ${330 + Math.sin(T * 2) * 22} -700 300 -430 L 14 -410 Z`} fill="#FFFFFF" stroke={O} strokeWidth={10} strokeLinejoin="round" />{D && <Pieza h={D} x={140} y={-590} m={170} />}{[-250, -90, 210].map((ax, i) => <Actor key={i} f={F(i)} x={ax} y={10} s={0.7} t={T} i={i} g={t > m2 ? ["arriba", "senala", "asombro"][i] : ["busca", "normal", "senala"][i]} cara={t > m2 ? "sorpresa" : "sonrie"} flip={i === 1} />)}<path d="M -420 -120 H 430 Q 400 110 270 130 H -270 Q -400 100 -420 -120 Z" fill="#C0563A" stroke={O} strokeWidth={11} strokeLinejoin="round" /><path d="M -410 -66 H 418" stroke="#FFFFFF" strokeWidth={22} /></g>{[0, 1].map((i) => <path key={i} d={`M ${-420 + ((T * (90 + i * 60)) % 240)} ${1660 + i * 80} ${"q 60 -46 120 0 t 120 0 ".repeat(8)} V 2400 H -420 Z`} fill={i ? "#1C78B4" : "#2F9AD6"} stroke={O} strokeWidth={9} />)}</g>; }
+    case "viajan": { const px = lerp(-600, 520, ease(t / 0.9)) + c01((t - d + 0.7) / 0.7) * 1100, bo = Math.abs(Math.sin(T * 11)) * 14; return <g>{[0, 1, 2, 3].map((i) => <path key={i} d={`M ${px - 560 - i * 40} ${1180 + i * 130} h -${190 + i * 40}`} stroke="#FFFFFF" strokeWidth={15} strokeLinecap="round" opacity={0.8} />)}<g transform={`translate(${px} ${1650 - bo})`}>{[-250, -70, 130].map((ax, i) => <Actor key={i} f={F(i)} x={ax} y={12} s={0.7} t={T} i={i} g={i === 2 ? "empuja" : t > m2 ? "arriba" : "saluda"} cara={i === 2 ? "serio" : t > m2 ? "grito" : "sonrie"} />)}{D && <Pieza h={D} x={-330} y={-330} m={200} r={Math.sin(T * 11) * 6} />}<path d="M -450 -240 H 200 L 250 -190 H 420 Q 470 -180 470 -110 V 10 H -450 Z" fill={de(["#E8323A", "#2BB3A3", "#F0B34C", "#3E7CB1"], x.semilla)} stroke={O} strokeWidth={11} strokeLinejoin="round" /><path d="M -450 -170 H 200" stroke="#FFFFFF" strokeWidth={18} /><circle cx={440} cy={-110} r={26} fill="#FFF3B0" stroke={O} strokeWidth={8} />{[-280, 290].map((w) => <g key={w} transform={`translate(${w} ${20 + bo}) rotate(${T * 520})`}><circle r={88} fill="#3A3A48" stroke={O} strokeWidth={10} /><circle r={40} fill="#DCE3EA" stroke={O} strokeWidth={8} /><path d="M -36 0 H 36 M 0 -36 V 36" stroke={O} strokeWidth={8} /></g>)}</g></g>; }
+    case "construyen": { const p = c01((t - 0.2) / Math.max(1, d - 0.8)), go = Math.abs(Math.sin(T * 7)); return <g><path d="M 330 1730 V 980 M 750 1730 V 980 M 300 1330 H 780 M 300 1000 H 780 M 330 1330 L 750 1000 M 330 1700 L 750 1330" stroke={O} strokeWidth={32} strokeLinecap="round" /><path d="M 330 1730 V 980 M 750 1730 V 980 M 300 1330 H 780 M 300 1000 H 780 M 330 1330 L 750 1000 M 330 1700 L 750 1330" stroke="#D9A25E" strokeWidth={17} strokeLinecap="round" />{D ? <g transform={`translate(540 1700) scale(${0.35 + p * 0.65})`}><Pieza h={D} x={0} y={-290} m={560} r={Math.sin(T * 20) * (1 - p) * 3} /></g> : [0, 1, 2, 3, 4, 5].map((i) => p * 6 > i && <rect key={i} x={390 + (i % 2) * 150} y={1600 - Math.floor(i / 2) * 105} width={150} height={104} fill="#C8604A" stroke={O} strokeWidth={9} />)}{[110, 970].map((ax, i) => <Actor key={i} f={F(i)} x={ax} y={YS} s={0.92} t={T} i={i} g={Math.sin(T * 7 + i * 1.6) > 0 ? "arriba" : "empuja"} cara={i ? "serio" : "sonrie"} flip={i === 1} mano={<g transform={`rotate(${i ? -20 : 20}) scale(5) translate(-6 -26)`}><rect x={4} y={4} width={4} height={26} fill="#A8703C" stroke={O} strokeWidth={1.6} /><rect x={-2} y={0} width={16} height={9} rx={2} fill="#8794A6" stroke={O} strokeWidth={1.6} /></g>} />)}<Actor f={F(2)} x={620} y={990} s={0.55} t={T} i={4} g={p > 0.85 ? "arriba" : "carga"} cara="sonrie" />{go > 0.85 && <Destello x={230} y={1240} t={0.2} />}<Onda x={820} y={760} t={t - m2} txt="¡CLANG!" /></g>; }
+    case "compran": { const da = ease((t - m2) / 0.4); return <g><Actor f={F(1)} x={850} y={YS - 60} t={T} i={2} g={t > m2 ? "entrega" : "saluda"} cara="sonrie" habla={habla2} flip /><path d="M 560 1420 H 1130 V 1500 H 560 Z" fill="#E0A55E" stroke={O} strokeWidth={10} /><path d="M 590 1500 H 1110 V 1750 H 590 Z" fill="#B8743A" stroke={O} strokeWidth={10} />{[620, 740, 860, 980].map((v) => <path key={v} d={`M ${v} 1510 V 1740`} stroke={O} strokeWidth={6} opacity={0.5} />)}<path d="M 520 760 H 1160 L 1110 640 H 570 Z" fill="#E8323A" stroke={O} strokeWidth={10} />{[0, 1, 2, 3, 4].map((i) => <path key={i} d={`M ${520 + i * 128} 760 h 64 v 40 q -32 34 -64 0 Z`} fill="#FFFFFF" stroke={O} strokeWidth={7} />)}{D && ob(lerp(900, 330, da), 1320 - Math.sin(Math.PI * da) * 260, 200)}<Actor f={F(0)} x={lerp(-260, 380, ent)} y={YS} t={T} g={da > 0.9 ? "arriba" : "entrega"} cara={da > 0.9 ? "sonrie" : c} habla={habla} />{da < 0.9 && <Cosa n="billete-de-dolar" x={lerp(520, 760, ease((t - 0.7) / 0.4))} y={1380} m={120} />}<Actor f={F(2)} x={lerp(-500, 90, ease((t - 0.3) / 0.5))} y={YS + 30} s={0.86} t={T} i={5} g={t > m2 ? "asombro" : "cruzados"} cara={t > m2 ? "sorpresa" : "serio"} /></g>; }
+    case "fila": return <g>{[0, 1, 2, 3, 4].map((i) => <Actor key={i} f={F(i + 1)} x={790 - i * 215 - (t > m2 && i ? 20 : 0)} y={YS - (i % 2) * 24} s={0.8} t={T} i={i} g={t > m2 ? ["asombro", "enojo", "senala", "enojo", "cruzados"][i] : ["normal", "cruzados", "piensa", "busca", "cruzados"][i]} cara={t > m2 ? "grito" : "serio"} />)}{D && ob(1010, 1120 + Math.sin(T * 3) * 10, 300)}<Actor f={F(0)} x={lerp(-500, 960, ease((t - m2 * 0.7) / 0.6))} y={YS + 50} s={0.95} t={T} i={7} g={t < m2 * 0.7 + 0.6 ? "corre" : "arriba"} cara="sonrie" /><Onda x={300} y={600} t={t - m2} txt="¡OIGA!" /></g>;
+    case "protestan": return <g>{[0, 1, 2, 3, 4].map((i) => <g key={i}><g transform={`translate(${60 + i * 240 + 54} ${YS - 720 - Math.abs(Math.sin(T * 5 + i)) * 60}) rotate(${Math.sin(T * 5 + i) * 9})`}>{i % 2 === 0 && <><path d="M 0 300 V -60" stroke={O} strokeWidth={24} /><path d="M 0 300 V -60" stroke="#C98F56" strokeWidth={11} /><rect x={-135} y={-260} width={270} height={210} rx={12} fill={["#FFFFFF", "", "#FFD93B", "", "#FFFFFF"][i]} stroke={O} strokeWidth={10} />{D && i !== 2 ? <Pieza h={D} x={0} y={-155} m={160} /> : <text y={-118} textAnchor="middle" fontFamily={FONT} fontSize={100} fill="#E8323A">¡NO!</text>}</>}</g><Actor f={F(i)} x={60 + i * 240} y={YS - (i % 2) * 50} s={0.84} t={T} i={i} g={i % 2 ? "enojo" : "arriba"} cara="grito" /></g>)}</g>;
+    case "coronan": { const ya = t > m2, cy = lerp(300, 815, ease((t - m2 * 0.5) / Math.max(0.3, m2 * 0.5))); return <g><path d="M 240 1740 V 1600 H 400 V 1520 H 680 V 1600 H 840 V 1740 Z" fill="#D9304A" stroke={O} strokeWidth={10} /><Actor f={F(0)} x={540} y={1530} s={0.9} t={T} g={ya ? "arriba" : "abraza"} cara={ya ? "sonrie" : "normal"} />{(!ya || !D) && <Cosa n="corona" x={540} y={ya ? 725 - Math.abs(Math.sin(T * 4.7)) * 30 : cy - 100} m={200} />}{D && ob(540, ya ? 480 + Math.sin(T * 3) * 12 : cy - 330, 220)}{[70, 1010].map((ax, i) => <Actor key={i} f={F(i + 1)} x={ax} y={YS} s={0.88} t={T} i={i} g={ya ? (i ? "salta" : "arriba") : "senala"} cara={ya ? "sonrie" : "sorpresa"} flip={i === 1} />)}{ya && <Papelitos T={T} />}</g>; }
+    case "reganan": return <g><path d="M 640 1740 V 1590 H 1080 V 1740 Z" fill="#8F6238" stroke={O} strokeWidth={10} /><Actor f={F(0)} x={860} y={1600} s={0.98} t={T} g={turno ? "enojo" : "senala"} cara="grito" habla={0.6} flip />{[380, 110].map((ax, i) => <Actor key={i} f={F(i + 1)} x={ax - Math.min(60, t * 22)} y={YS} s={0.88} t={T} i={i} g={i ? "miedo" : t > m2 ? "llora" : "cruzados"} cara={i ? "miedo" : "triste"} />)}<Globo x={500} y={560} t={T % 0.95} h={D} txt="¡NO!" v={1} grande /></g>;
+    case "descubren": { const ab = ease((t - m2 * 0.6) / 0.35), su = ease((t - m2 * 0.75) / 0.5); return <g>{ab > 0.2 && <g transform={`translate(560 1420) rotate(${T * 20})`} opacity={0.75}>{Array.from({ length: 12 }, (_, i) => <path key={i} d="M 0 0 L 640 -70 L 640 70 Z" fill="#FFF3B0" transform={`rotate(${i * 30})`} />)}</g>}<path d="M 360 1430 H 760 V 1740 H 360 Z" fill="#6E3F1E" stroke={O} strokeWidth={10} /><g transform={`translate(560 1430) scale(1 ${1 - ab * 1.9})`}><path d="M -215 0 Q -215 -150 -100 -150 H 100 Q 215 -150 215 0 Z" fill="#B8743A" stroke={O} strokeWidth={10} /></g>{D ? <Pieza h={D} x={560} y={lerp(1500, 990, su) + Math.sin(T * 3) * 10} m={400 * Math.max(0.05, su)} r={Math.sin(T * 2) * 6} /> : null}<path d="M 345 1500 H 775 V 1750 H 345 Z" fill="#9A5A2A" stroke={O} strokeWidth={11} /><path d="M 415 1500 V 1750 M 705 1500 V 1750" stroke="#F1C40F" strokeWidth={34} /><rect x={515} y={1470} width={90} height={100} rx={12} fill="#F1C40F" stroke={O} strokeWidth={9} />{[130, 940, -60].map((ax, i) => <Actor key={i} f={F(i)} x={i === 0 ? lerp(-260, ax, ent) : ax} y={YS - (i === 2 ? 50 : 0)} s={i === 2 ? 0.78 : 0.95} t={T} i={i} g={ab > 0.5 ? ["asombro", "salta", "arriba"][i] : ["empuja", "busca", "piensa"][i]} cara={ab > 0.5 ? "sorpresa" : "serio"} flip={i === 1} />)}<Onda x={210} y={640} t={t - m2 * 0.8} txt="¡OOOH!" /></g>; }
+    case "escalan": { const p = c01(t / Math.max(1.5, d * 0.85)), yy = lerp(YS - 60, 960, p); return <g><path d="M 420 1760 V 560 M 640 1760 V 560" stroke={O} strokeWidth={36} strokeLinecap="round" /><path d="M 420 1760 V 560 M 640 1760 V 560" stroke="#C98F56" strokeWidth={20} strokeLinecap="round" />{Array.from({ length: 12 }, (_, i) => <path key={i} d={`M 420 ${1690 - i * 95} H 640`} stroke={O} strokeWidth={26} />)}{Array.from({ length: 12 }, (_, i) => <path key={`p${i}`} d={`M 432 ${1690 - i * 95} H 628`} stroke="#E8B878" strokeWidth={11} />)}{D && ob(530, 480 + Math.sin(T * 3) * 10, 280)}<Actor f={F(0)} x={530} y={yy + Math.abs(Math.sin(T * 6)) * 16} s={0.72} t={T} g={Math.sin(T * 6) > 0 ? "arriba" : "corre"} cara="serio" /><Actor f={F(1)} x={150} y={YS} s={0.9} t={T} i={2} g={t > m2 ? "asombro" : "empuja"} cara={t > m2 ? "miedo" : "serio"} /><Actor f={F(2)} x={930} y={YS} s={0.9} t={T} i={3} g={t > m2 ? "arriba" : "senala"} cara={t > m2 ? "grito" : "sorpresa"} flip /></g>; }
+    case "discuten": return <g><Actor f={F(0)} x={lerp(-200, 290 + Math.max(0, Math.sin(T * 5)) * 26, ent)} y={YS} t={T} g={Math.sin(T * 2.4) > 0 ? "enojo" : "senala"} cara={Math.sin(T * 2.4) > 0 ? "grito" : "serio"} habla={habla} /><Actor f={F(1)} x={lerp(1280, 790 - Math.max(0, -Math.sin(T * 5)) * 26, ent)} y={YS} t={T} i={2} g={Math.sin(T * 2.4) > 0 ? "cruzados" : "enojo"} cara={Math.sin(T * 2.4) > 0 ? "serio" : "grito"} habla={habla2} flip /><Globo x={turno ? 760 : 320} y={560} t={T % 0.95} h={D} txt={turno ? "¡NO!" : "¡SÍ!"} v={turno} /></g>;
+    case "persigue": { const v = (t / Math.max(1.6, d)) * 1700 - 420; return <g>{D && ob(v + 560, YS - 110 - Math.abs(Math.sin(T * 9)) * 60, 250, Math.sin(T * 9) * 10)}<Actor f={F(0)} x={v + (D ? 60 : 420)} y={YS} s={0.95} t={T} g="corre" cara={D ? "serio" : "miedo"} />{q.length > 1 && <Actor f={F(1)} x={v - (D ? 330 : 80)} y={YS} s={0.95} t={T} i={3} g="corre" cara={D ? "sorpresa" : "serio"} />}</g>; }
+    case "huyen": { const v = c01((t - m2 * 0.7) / Math.max(1.4, d - m2 * 0.7)); return <g>{D && <Pieza h={D} x={lerp(1300, 760, ease((t - 0.25) / 0.5)) - v * 420} y={820 + Math.sin(T * 14) * 8} m={460} />}{[0, 1, 2].slice(0, Math.max(2, q.length)).map((i) => <Actor key={i} f={F(i)} x={[430, 230, 620][i] - v * 760} y={YS - (i === 2 ? 40 : 0)} s={0.86} t={T} i={i} g={t < m2 * 0.7 ? "asombro" : "corre"} cara={t < 0.5 ? "sorpresa" : "grito"} flip={t >= m2 * 0.7} />)}<Onda x={330} y={560} t={t - m2 * 0.55} txt="¡AAAH!" /></g>; }
+    case "entrega": { const p = ease((t - 0.55) / 0.5), y2 = 1200; return <g><Actor f={F(0)} x={lerp(-200, 250, ent)} y={YS} t={t} g="entrega" cara="sonrie" habla={habla} /><Actor f={F(1)} x={810} y={YS} t={t} i={2} g={t > m2 + 0.5 ? "salta" : "recibe"} cara={t > m2 + 0.3 ? (c === "normal" ? "sonrie" : c) : "sorpresa"} flip />{D && ob(lerp(lerp(-60, 400, ent), 660, ease((t - m2) / 0.35)), lerp(y2, y2 - 20, p) - Math.sin(Math.PI * cl(0, 1, (t - m2) / 0.35)) * 90, 190)}</g>; }
+    case "mano": return <g><Actor f={F(0)} x={lerp(-200, 318, ent)} y={YS} t={t} g="entrega" cara="sonrie" habla={habla} /><Actor f={F(1)} x={lerp(1280, 762, ent)} y={YS} t={t} i={2} g="entrega" cara="sonrie" flip />{D && ob(540, 620, 280)}{t > 0.9 && <Destello x={540} y={1200} t={t - 0.9} />}</g>;
+    case "burla": return <g><Actor f={F(0)} x={lerp(-200, 290, ent)} y={YS} t={T} g={t < m2 ? "senala" : "rie"} cara="sonrie" habla={habla} /><Actor f={F(1)} x={790} y={YS} t={T} i={2} g={t < m2 ? "cruzados" : "llora"} cara={t < m2 ? "serio" : "triste"} flip />{D && ob(790, 520 + Math.sin(T * 2) * 10, 220)}</g>;
+    case "empujan": { const v = lerp(0, 150, ease((t - 0.5) / Math.max(1, d - 0.6))); return <g>{D && <Pieza h={D} x={740 + v + Math.sin(T * 30) * 3} y={1430} m={560} r={Math.sin(T * 12) * 1.2} />}<Actor f={F(0)} x={330 + v} y={YS} t={T} g="empuja" cara={t > d * 0.6 ? "grito" : "serio"} />{q.length > 1 && <Actor f={F(1)} x={120 + v} y={YS} t={T} i={2} g="empuja" cara="serio" />}<Onda x={330} y={620} t={t - d * 0.55} txt="¡UFF!" /></g>; }
+    case "tropieza": return <g>{D && ob(640, YS - 80, 200)}<Actor f={F(0)} x={t < 0.75 ? lerp(-200, 720, t / 0.75) : 720} y={YS} t={t < 0.75 ? T : t - 0.4} g={t < 0.75 ? "corre" : "cae"} cara={t < 0.75 ? "sonrie" : "grito"} />{q.length > 1 && <Actor f={F(1)} x={890} y={YS} s={0.92} t={T} i={2} g={t < 1.3 ? "asombro" : "rie"} cara={t < 1.3 ? "sorpresa" : "sonrie"} flip />}<Onda x={460} y={700} t={t - 1.25} txt="¡PUM!" /></g>;
+    case "celebran": return <g>{D && ob(540, 500 + Math.sin(T * 3) * 14, 330, Math.sin(T * 2) * 8)}{[0, 1, 2].map((i) => <Actor key={i} f={F(i)} x={[210, 540, 870][i]} y={YS - (i === 1 ? 50 : 0) + (1 - ease((t - i * 0.1) / 0.4)) * 900} s={0.88} t={T} i={i} g={["arriba", "salta", "baila"][(i + x.semilla) % 3]} cara="sonrie" />)}{Array.from({ length: 34 }, (_, i) => <rect key={i} x={az(i) * 1080} y={((az(i + 40) * 1700 + T * (320 + az(i) * 260)) % 1900) - 40} width={20} height={32} rx={4} fill={de(["#E8323A", AMA, "#2BB3A3", "#3E7CB1", "#E85D9A"], i)} stroke={O} strokeWidth={4} transform={`rotate(${T * 200 + i * 40} ${az(i) * 1080} 400)`} opacity={i < 0 ? 0 : 1} />)}</g>;
+    case "espian": return <g><Actor f={F(0)} x={lerp(1280, 760, ent)} y={YS} t={T} g={pc === "normal" ? "carga" : pc} cara="normal" habla={habla} flip />{D && ob(560, 1165, 180)}<Actor f={F(1)} x={lerp(-300, 170, ease((t - 0.5) / 0.5))} y={YS} t={T} i={2} g={t > d * 0.62 ? "asombro" : "busca"} cara={t > d * 0.62 ? "sorpresa" : "malvado"} /></g>;
+    case "llega": return <g>{D && ob(L ? 250 : 830, 620 + Math.sin(T * 2.6) * 14, 300, Math.sin(T * 1.8) * 6)}<Actor f={F(0)} x={lerp(L ? 1300 : -220, 540, c01(t / 1.1))} y={YS} s={1.08} t={T} g={t < 1.1 ? "camina" : pc === "normal" ? "senala" : pc} cara={t < 1.1 ? "normal" : c} habla={habla} flip={L && t < 1.1} />{[90, 990].map((ax, i) => <Actor key={i} f={F(i + 1)} x={ax} y={YS - 36} s={0.84} t={T} i={i + 2} g={t < 0.9 ? ["busca", "carga"][i] : ["asombro", "senala"][(i + x.semilla) % 2]} cara={t < 0.9 ? "normal" : "sorpresa"} habla={i ? habla2 : 0} flip={i === 1} />)}</g>;
+    default: { const n = 3 as number, X = [160, 540, 920], alt = ["normal", "piensa", "cruzados"]; return <g>{D && ob(n === 1 ? (L ? 820 : 250) : 540, (n === 1 ? 620 : 480) + Math.sin(T * 2.6) * 14, n === 1 ? 310 : 260, Math.sin(T * 1.8) * 6)}{[0, 1, 2].map((i) => <Actor key={i} f={F(i)} x={pc === "corre" || pc === "camina" ? ((T * (pc === "corre" ? 520 : 240) + i * 330) % 1640) - 280 : lerp(i % 2 ? 1300 : -220, X[i], ease((t - i * 0.12) / 0.45))} y={YS} s={n === 1 ? 1.1 : n === 2 ? 1 : 0.88} t={pc === "cae" ? t : T} i={i} g={i === 0 || /corre|camina|salta|arriba|baila|miedo|asombro|rie/.test(pc) ? pc : alt[(i + x.semilla) % 3]} cara={c} habla={i ? 0 : habla} flip={i > 0 && i === n - 1 && !/corre|camina/.test(pc)} />)}</g>; }
   }
+};
+const c01 = (v: number) => cl(0, 1, v);
+/** globo de diálogo: lo que se dicen, con el dibujo de lo que pelean o piden */
+const Globo: React.FC<{ x: number; y: number; t: number; h?: string; txt?: string; v?: number; grande?: boolean }> = ({ x, y, t, h, txt = "", v = 0, grande }) => { const k = pop(t, 0.18) * (grande ? 1.25 : 1); return k <= 0 ? null : <g transform={`translate(${x} ${y}) scale(${k})`}><path d={`M ${v ? 40 : -90} 84 L ${v ? 110 : -120} 190 L ${v ? 110 : -30} 84 Z`} fill="#FFFFFF" stroke={O} strokeWidth={10} strokeLinejoin="round" /><ellipse rx={176} ry={112} fill="#FFFFFF" stroke={O} strokeWidth={10} /><path d={`M ${v ? 44 : -86} 82 h ${v ? 62 : 52}`} stroke="#FFFFFF" strokeWidth={16} />{h ? <><Pieza h={h} x={-58} y={0} m={130} /><text x={82} y={26} textAnchor="middle" fontFamily={FONT} fontSize={txt.length > 2 ? 50 : 96} fill="#E8323A">{txt}</text></> : <text y={32} textAnchor="middle" fontFamily={FONT} fontSize={92} fill="#E8323A">{txt}</text>}</g>; };
+const Papelitos: React.FC<{ T: number }> = ({ T }) => <g>{Array.from({ length: 34 }, (_, i) => <rect key={i} x={-120 + az(i) * 1320} y={((az(i + 40) * 1700 + T * (320 + az(i) * 260)) % 1900) - 40} width={22} height={34} rx={4} fill={de(["#E8323A", AMA, "#2BB3A3", "#3E7CB1", "#E85D9A"], i)} stroke={O} strokeWidth={4} />)}</g>;
+const Destello: React.FC<{ x: number; y: number; t: number }> = ({ x, y, t }) => <g>{Array.from({ length: 10 }, (_, i) => { const a = (i / 10) * Math.PI * 2, r0 = 50 + ease(t / 0.4) * 60, r1 = r0 + 60 * (1 - c01(t / 0.7)); return <line key={i} x1={x + Math.cos(a) * r0} y1={y + Math.sin(a) * r0} x2={x + Math.cos(a) * r1} y2={y + Math.sin(a) * r1} stroke={AMA} strokeWidth={14} strokeLinecap="round" />; })}</g>;
 
+type VP = { x: TomaM; t: number; T: number; d: number; habla: number; P: CuriosoProps };
+const flota = (T: number, i: number) => Math.sin(T * 2.6 + i * 1.9) * 16;
+/** los actores van más chicos y más arriba para que se vea el lugar completo; las letras quedan abajo, sin tapar a nadie */
+const TABLA = "translate(108 -98) scale(.8)", REAC: Record<string, string> = { huyen: "corre", tropieza: "rie", celebran: "arriba", discuten: "asombro", empujan: "asombro", burla: "rie", persigue: "asombro", junta: "asombro", protestan: "arriba", coronan: "arriba", reganan: "miedo", descubren: "asombro", fila: "enojo", escalan: "asombro", navegan: "saluda", viajan: "saluda", construyen: "arriba" };
+const Actua: React.FC<VP> = ({ x, t, T, d, habla, P }) => {
+  const m2 = Math.min(1.5, d * 0.45), l = x.accion === "navegan" && !/^(mar|puerto|torre|fondoMar)$/.test(x.lugar) ? "mar" : x.lugar === "rayos" || x.lugar === "liso" || !x.lugar ? de(["ciudad", "pueblo", "parque", "calle"], x.semilla) : x.lugar;
+  // tres encuadres: abre con todo el lugar, en el golpe se acerca con sacudida y al final vuelve a abrir
+  const cerca = d > 2.2 && t > m2 && t < m2 + Math.max(0.9, d * 0.34), fijo = /persigue|huyen|viajan|escalan/.test(x.accion), sac = t > m2 && t < m2 + 0.3 ? Math.sin(t * 90) * 13 * (1 - (t - m2) / 0.3) : 0, z = cerca && !fijo ? 1.2 + (t - m2) * 0.04 : 1 + t * 0.012, cx = cerca && !fijo ? (x.semilla % 2 ? 490 : 590) : 540;
+  return <g transform={`translate(${540 + sac} ${sac * 0.6 + 950}) scale(${z}) translate(${-cx} -860)`}><Escenario l={l} t={t} T={T} n={x.semilla} G={P.gente} deco={x.decorado} susto={m2} reac={REAC[x.accion] || ""} /><g transform={TABLA}><Gente x={x} E={P.elenco} G={P.gente} t={t} T={T} d={d} habla={habla} /></g></g>;
+};
+/** lo que se enseña (mapa, papel, cifra, objeto) cuelga dentro del mismo lugar y los personajes lo pelean, lo cargan o reaccionan */
+const Muestra: React.FC<VP & { children: React.ReactNode; e?: number; cy?: number }> = ({ x, t, T, P, children, e = 0.66, cy = 700 }) => { const E = P.elenco, G = P.gente || [], F = (i: number) => i < x.quien.length ? E[x.quien[i] % E.length] : G.length && i > 0 ? G[(i + x.semilla) % G.length] : E[i % E.length], g = de([["senala", "asombro", "salta"], ["enojo", "piensa", "senala"], ["asombro", "rie", "arriba"], ["busca", "senala", "miedo"]], x.semilla), l = x.lugar === "rayos" || x.lugar === "liso" || !x.lugar ? de(["oficina", "ciudad", "escuela", "pueblo"], x.semilla) : x.lugar, baja = lerp(-900, 0, ease(t / 0.35)); return <g transform="translate(0 90)"><Escenario l={l} t={t} T={T} n={x.semilla} G={G} susto={0.5} reac="asombro" /><rect x={-60} y={-60} width={1200} height={1100} fill="#000" opacity={0.12} /><g transform={`translate(0 ${baja})`}><path d="M 300 -900 V 330 M 780 -900 V 330" stroke={O} strokeWidth={15} /><path d="M 300 -900 V 330 M 780 -900 V 330" stroke="#D9A25E" strokeWidth={7} /><g transform={`translate(540 520) rotate(${Math.sin(T * 1.8) * 1.2}) scale(${e}) translate(-540 ${-cy})`}>{children}</g></g>{[[165, 0.62], [915, 0.62], [540, 0.4]].map(([ax, s], i) => <Actor key={i} f={F(i)} x={lerp(i === 1 ? 1300 : -220, ax, ease((t - i * 0.12) / 0.4))} y={1290 + (i === 2 ? 14 : 0)} s={s} t={T} i={i} g={t < 0.4 ? "corre" : g[i]} cara={["sorpresa", "serio", "sonrie"][(i + x.semilla) % 3]} habla={Math.floor(T / 0.9) % 3 === i ? Math.abs(Math.sin(T * 13)) * 0.7 : 0} flip={i === 1} />)}</g>; };
+const Objeto: React.FC<VP> = (v) => { const { x, T } = v; return <Muestra {...v} e={0.72} cy={760}><g transform={`translate(540 760) rotate(${T * 12})`}>{Array.from({ length: 12 }, (_, i) => <path key={i} d="M 0 0 L 520 -62 L 520 62 Z" fill="#FFF3B0" opacity={0.7} transform={`rotate(${i * 30})`} />)}</g><Pieza h={x.dibujos[0]} x={540} y={760 + flota(T, 0)} m={640} r={Math.sin(T * 1.7) * 4} /></Muestra>; };
+const Compara: React.FC<VP> = (v) => { const { x, t, T } = v; const [a] = de(PARES, x.semilla), [b] = de(PARES, x.semilla + 3), f = x.filas; return <Muestra {...v} e={0.82} cy={760}><rect x={20} y={380} width={1040} height={760} rx={40} fill={a} stroke={O} strokeWidth={14} /><path d="M 585 387 H 1020 Q 1053 387 1053 420 V 1100 Q 1053 1133 1020 1133 H 495 Z" fill={b} /><path d="M 585 387 L 495 1133" stroke="#FFFFFF" strokeWidth={18} />{[0, 1].map((i) => <g key={i}><Pieza h={x.dibujos[i]} x={i ? 815 : 265} y={770 + flota(T, i)} m={360} k={pop(t - i * 0.5)} r={Math.sin(T * 2 + i) * 5} />{f[i] && <Cinta x={i ? 805 : 275} y={470} txt={f[i][1] || f[i][0]} t={t - 0.2 - i * 0.5} max={Math.min(84, 440 / ((f[i][1] || f[i][0]).length * 0.7 + 0.9))} bg={i ? "#FFFFFF" : undefined} />}{f[i] && f[i][1] && <Cinta x={i ? 805 : 275} y={1050} txt={f[i][0]} t={t - 0.4 - i * 0.5} max={Math.min(64, 440 / (f[i][0].length * 0.7 + 0.9))} bg="#FFFFFF" />}</g>)}</Muestra>; };
+const MapaV: React.FC<VP> = ({ x, t, T, d, habla, P }) => {
+  const m = x.pais; if (!m) return <Actua {...{ x, t, T, d, habla, P }} />; const ci = "#E8323A";
+  const p = ease(cl(0, 1, (t - 0.1) / Math.min(1.5, d * 0.5))), fin = Math.min(30, Math.max(2, 560 / Math.max(14, m.r))), z = Math.exp(lerp(Math.log(2), Math.log(fin), p)), cx = lerp(500, m.x, Math.min(1, p * 1.2)), cy = lerp(200, m.y, Math.min(1, p * 1.2));
+  return <g><rect width={1080} height={1920} fill="#6CC0E6" />{Array.from({ length: 14 }, (_, i) => <path key={i} d={`M ${-120 + ((T * 30 + i * 60) % 240)} ${90 + i * 140} q 60 -24 120 0 t 120 0 M ${480 + ((T * 30 + i * 90) % 240)} ${150 + i * 140} q 60 -24 120 0 t 120 0`} fill="none" stroke="#FFFFFF" strokeWidth={8} opacity={0.4} />)}
+    <g transform={`translate(540 800) scale(${z}) translate(${-cx} ${-cy})`}><path d={P.mundo} fill="#F3E6BE" stroke={O} strokeWidth={4 / z} strokeLinejoin="round" /><path d={m.d} fill={ci} stroke={O} strokeWidth={9 / z} strokeLinejoin="round" /></g>
+    {m.bandera && <g transform={`translate(${x.semilla % 2 ? 800 : 280} 420) scale(${Math.max(0.01, pop(t - Math.min(1, d * 0.4)))})`}><Bandera x={0} y={-90} w={300} t={T} b={m.bandera} /></g>}
+    {[[170, 0.62], [900, 0.62], [560, 0.42]].map(([ax, s], i) => <Actor key={i} f={(i < 2 || !P.gente?.length ? P.elenco : P.gente)[(x.quien[i] ?? i) % (i < 2 || !P.gente?.length ? P.elenco : P.gente).length]} x={lerp(i === 1 ? 1300 : -220, ax, c01((t - i * 0.15) / 0.7))} y={1380} s={s} t={T} i={i} g={t < 0.75 ? "corre" : ["senala", "asombro", "salta"][(i + x.semilla) % 3]} cara={["sonrie", "sorpresa", "sonrie"][i]} flip={i === 1} />)}</g>; };
+const BanderaV: React.FC<VP> = (v) => { const { x, T } = v; return <Muestra {...v} e={0.9} cy={500}>{x.pais?.bandera && <Bandera x={540} y={320} w={620} t={T} b={x.pais.bandera} />}</Muestra>; };
+/** hoja, celular o computadora con renglones que van apareciendo */
+const Renglones: React.FC<{ x: TomaM; t: number; w: number; z: number }> = ({ x, t, w, z }) => <g>{([...x.filas, ["", ""], ["", ""], ["", ""]] as [string, string][]).slice(0, Math.max(3, Math.min(4, x.filas.length))).map(([a, b], i) => { const k = ease((t - 0.35 - i * 0.45) / 0.3), v = b || a; return <g key={i} transform={`translate(${(1 - k) * 60} ${i * z * 2.6})`} opacity={k}>{v ? <><rect x={0} y={0} width={w} height={z * 2.3} rx={16} fill={i % 2 ? "#EAF2FF" : "#EAF9EE"} stroke={de(["#2E9E5A", "#3E7CB1", "#E08A1E", "#C8323A"], i)} strokeWidth={6} />{b && <text x={24} y={z * 0.85} fontFamily={FONT} fontSize={z * 0.6} fill="#6A6E78">{a}</text>}<text x={24} y={b ? z * 1.85 : z * 1.45} fontFamily={FONT} fontSize={Math.min(z, (w - 48) / (v.length * 0.62))} fill={O}>{v}</text></> : [0.5, 1.2, 1.9].map((q, j) => <rect key={q} y={z * q} width={w * [0.95, 0.72, 0.86][(i + j) % 3]} height={16} rx={8} fill="#C9CCD0" />)}</g>; })}</g>;
+const Hoja: React.FC<VP> = (v) => { const { x, t, T } = v, ti = (x.titulo || "AVISO").toUpperCase(); return <Muestra {...v} e={0.74} cy={670}><g transform={`translate(540 650) scale(1) rotate(${-3 + Math.sin(T) * 1})`}><rect x={-318} y={-398} width={660} height={860} fill={O} opacity={0.3} /><rect x={-330} y={-410} width={660} height={860} fill="#FFFFFF" stroke={O} strokeWidth={9} /><rect x={-330} y={-410} width={660} height={130} fill={de(["#2F6FB0", "#C8323A", "#2E9E5A"], x.semilla)} stroke={O} strokeWidth={9} /><text y={-324} textAnchor="middle" fontFamily={FONT} fontSize={Math.min(64, 600 / (ti.length * 0.66))} fill="#FFFFFF">{ti}</text><g transform="translate(-280 -240)"><Renglones x={x} t={t} w={560} z={58} /></g></g></Muestra>; };
+const Pantalla: React.FC<VP> = (v) => { const { x, t, T } = v, ti = (x.titulo || "BUSCAR").toUpperCase(), c = de(["#00205B", "#8A1C3A", "#14614A"], x.semilla), cel = x.vista === "celular"; return <Muestra {...v} e={cel ? 0.7 : 0.84} cy={cel ? 690 : 720}><g>{cel ? <Celular x={540} y={690} w={440} rot={Math.sin(T * 1.2) * 1.5}><rect width={440} height={130} rx={34} fill={c} /><text x={220} y={92} textAnchor="middle" fontFamily={FONT} fontSize={Math.min(44, 400 / (ti.length * 0.66))} fill="#FFFFFF">{ti}</text><g transform="translate(24 170)"><Renglones x={x} t={t} w={392} z={50} /></g></Celular> : <Laptop x={540} y={1010} w={860}><rect width={860} height={110} fill={c} /><text x={40} y={74} fontFamily={FONT} fontSize={Math.min(48, 780 / (ti.length * 0.66))} fill="#FFFFFF">{ti}</text><g transform="translate(40 140)"><Renglones x={{ ...x, filas: x.filas.slice(0, 3) }} t={t} w={780} z={46} /></g></Laptop>}</g></Muestra>; };
+const num = (s: string) => { const m = String(s).replace(/,/g, "").match(/\d+(\.\d+)?/); return m ? Number(m[0]) : NaN; };
+const cuenta = (s: string, p: number) => { const v = num(s); if (!Number.isFinite(v) || v < 10 || /^(1\d|20)\d\d$/.test(s.trim())) return s; const dec = (s.match(/\d\.(\d+)/)?.[1] || "").length, q = (v * p).toFixed(dec); return s.replace(/[\d.,]*\d/, /,/.test(s) ? q.replace(/\B(?=(\d{3})+(?!\d))/g, ",") : q); };
+const Grafica: React.FC<VP> = (v0) => { const { x, t } = v0, f = x.filas.filter(([, v]) => Number.isFinite(num(v))).slice(0, 3); if (f.length < 2) return <Numero {...v0} />; const mx = Math.max(...f.map(([, v]) => num(v))) || 1, w = f.length === 2 ? 260 : 210, g = 900 / f.length; return <Muestra {...v0} e={0.8} cy={780}><rect x={20} y={380} width={1040} height={770} rx={30} fill="#F1F5FA" stroke={O} strokeWidth={14} />{Array.from({ length: 8 }, (_, i) => <rect key={i} x={70} y={420 + i * 86} width={940} height={5} fill="#D7DEE8" />)}{f.map(([n, v], i) => { const p = ease((t - 0.2 - i * 0.55) / 0.9), h = Math.max(24, (num(v) / mx) * 470) * p, X = 90 + g * (i + 0.5); return <g key={i}><rect x={X - w / 2} y={1022 - h} width={w} height={h} rx={16} fill={de(["#3E7CB1", "#E8323A", "#2E9E5A"], i)} stroke={O} strokeWidth={9} /><text x={X} y={990 - h} textAnchor="middle" fontFamily={FONT} fontSize={Math.min(80, (g - 10) / (v.length * 0.62))} fill={de(["#3E7CB1", "#E8323A", "#2E9E5A"], i)} stroke="#FFFFFF" strokeWidth={14} paintOrder="stroke" opacity={p}>{cuenta(v, p)}</text><text x={X} y={1100} textAnchor="middle" fontFamily={FONT} fontSize={Math.min(56, (g - 10) / (n.length * 0.64))} fill={O}>{n.toUpperCase()}</text></g>; })}<rect x={70} y={1022} width={940} height={10} fill={O} /></Muestra>; };
+const Numero: React.FC<VP> = (w) => { const { x, t } = w, [a] = de(PARES, x.semilla + 1), [n, v0] = x.filas[0] || ["", ""], v = v0 || n, u = v0 ? n : "", p = ease(cl(0, 1, (t - 0.15) / 1.1)); return <Muestra {...w} e={0.86} cy={660}><rect x={90} y={420} width={900} height={480} rx={50} fill={a} stroke={O} strokeWidth={14} />{Array.from({ length: 22 }, (_, i) => <circle key={i} cx={130 + (i % 11) * 82} cy={i < 11 ? 452 : 868} r={14} fill={(i + Math.floor(t * 6)) % 2 ? AMA : "#FFFFFF"} stroke={O} strokeWidth={5} />)}<g transform={`translate(540 660) scale(${Math.max(0.01, pop(t, 0.35))})`}><rect x={-388} y={-168} width={800} height={360} rx={44} fill={O} /><rect x={-400} y={-180} width={800} height={360} rx={44} fill="#FFFFFF" stroke={O} strokeWidth={11} /><text y={u ? 46 : 74} textAnchor="middle" fontFamily={FONT} fontSize={Math.min(210, 740 / (v.length * 0.66))} fill={O}>{cuenta(v, p)}</text>{u && <text y={134} textAnchor="middle" fontFamily={FONT} fontSize={Math.min(58, 720 / (u.length * 0.62))} fill="#6A6E78">{u}</text>}</g></Muestra>; };
+const Letrero: React.FC<VP> = (v) => { const { x, t, T, d, P } = v, n = (x.titulo || x.pais?.n || "").toUpperCase(), z = Math.min(120, 860 / (n.length * 0.66)), w = n.length * z * 0.66 + 110; return <g><Actua {...{ ...v, x: { ...x, accion: x.accion || "llega" } }} /><g transform={`translate(540 ${lerp(-500, 0, ease(t / 0.35))}) rotate(${Math.sin(T * 1.5) * 1.4} 0 0)`}><path d={`M ${-w * 0.35} -100 V 250 M ${w * 0.35} -100 V 250`} stroke={O} strokeWidth={14} /><rect x={-w / 2} y={235} width={w} height={180} rx={18} fill="#1F7A4D" stroke={O} strokeWidth={12} /><rect x={-w / 2 + 16} y={251} width={w - 32} height={148} rx={10} fill="none" stroke="#FFFFFF" strokeWidth={7} /><text y={325 + z * 0.36} textAnchor="middle" fontFamily={FONT} fontSize={z} fill="#FFFFFF">{n}</text></g>{void [d, P]}</g>; };
+const Ojo: React.FC<VP> = (v) => { const { t, T } = v; return <Muestra {...v} e={0.9} cy={650}><OjoGrande x={540} y={650} r={230} abre={cl(0.04, 1, ease(t / 0.4)) * (Math.sin(T * 1.7) > 0.97 ? 0.1 : 1)} mira={Math.sin(T * 1.6)} /></Muestra>; };
+const Mexico: React.FC<VP> = (v) => <g><Actua {...{ ...v, x: { ...v.x, lugar: "mexico" } }} /><BanderaMX x={v.x.semilla % 2 ? 60 : 800} y={210} w={210} t={v.T} /></g>;
+const Corte: React.FC<VP> = (v) => <g><Actua {...{ ...v, x: { ...v.x, lugar: /^(rayos|liso|)$/.test(v.x.lugar) ? "noche" : v.x.lugar, accion: v.x.accion || "descubren" } }} /><rect width={1080} height={1920} fill="#0E1433" opacity={0.42 * ease(v.t / 0.6)} /><Preguntas t={v.t} x={540} y={400} /></g>;
+const VISTAS: Record<string, React.FC<VP>> = { actua: Actua, objeto: Objeto, compara: Compara, mapa: MapaV, bandera: BanderaV, hoja: Hoja, celular: Pantalla, laptop: Pantalla, grafica: Grafica, numero: Numero, letrero: Letrero, ojo: Ojo, mexico: Mexico, corte: Corte };
+
+// ---------- subtítulos (iguales a los de los 26 videos) ----------
+const bloques = (P: Palabra[]) => { const out: Palabra[][] = []; let cur: Palabra[] = []; P.forEach((w, i) => { const a = P[i - 1], largo = cur.reduce((s, x) => s + x.text.length + 1, 0); if (cur.length && a && (a.frase !== w.frase || /[.,:;?¿!…]$/.test(a.text) || cur.length >= 3 || largo + w.text.length > 16)) { out.push(cur); cur = []; } cur.push(w); }); if (cur.length) out.push(cur); return out; };
+const Subtitulos: React.FC<{ T: number; B: Palabra[][] }> = ({ T, B }) => {
+  const i = B.findIndex((b, j) => T >= b[0].start - 0.05 && T < Math.min(B[j + 1] ? B[j + 1][0].start - 0.05 : 999, b[b.length - 1].end + 0.7)); if (i < 0) return null;
+  const b = B[i], k = pop(T - b[0].start + 0.05, 0.18), largo = Math.max(...b.map((w) => w.text.length));
+  return <div style={{ position: "absolute", left: 40, right: 40, top: 1440, height: 220, display: "flex", alignItems: "center", justifyContent: "center", transform: `scale(${0.85 + 0.15 * k})` }}><div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "0 50px", textAlign: "center" }}>{b.map((w, j) => { const ya = T >= w.start - 0.03, activa = ya && T < (b[j + 1]?.start ?? w.end + 0.7); return <span key={j} style={{ fontFamily: FONT, fontWeight: 900, fontSize: Math.min(116, 850 / (largo * 0.68)), lineHeight: 1.08, color: w.clave ? AMA : "#FFFFFF", WebkitTextStroke: "20px #000", paintOrder: "stroke fill", display: "inline-block", transform: `scale(${activa ? 1.12 : 1}) rotate(${activa ? -2 : 0}deg)`, opacity: ya ? 1 : 0 }}>{w.text.toUpperCase().replace(/[.,:;…]+$/, "")}</span>; })}</div></div>;
+};
+
+const Letras: React.FC<{ P: CuriosoProps; k?: number }> = ({ P, k = 1 }) => { const [a, b, c] = P.portada, m = (s: string, z: number) => Math.min(z, 1000 / (s.length * 0.68)); return <g transform={`translate(540 330) scale(${k}) translate(-540 -330)`}><text x={540} y={265} textAnchor="middle" fontFamily={FONT} fontSize={m(a, 104)} fill="#FFFFFF" stroke={O} strokeWidth={28} paintOrder="stroke">{a.toUpperCase()}</text><text x={540} y={405} textAnchor="middle" fontFamily={FONT} fontSize={m(b, 150)} fill={AMA} stroke={O} strokeWidth={32} paintOrder="stroke">{b.toUpperCase()}</text><Cinta y={510} txt={c} t={1} max={58} bg="#FFFFFF" /></g>; };
+
+export const Curioso: React.FC<CuriosoProps> = (P) => {
+  useFuentes(); const f = useCurrentFrame(), T = f / FPS, B = React.useMemo(() => bloques(P.palabras || []), [P.palabras]), X = P.tomas || [];
+  if (!X.length) return <AbsoluteFill style={{ background: "#BFE3F2" }} />;
+  let i = X.length - 1; while (i > 0 && T < X[i].ini) i--; const x = X[i], t0 = T - x.ini, t = i ? t0 : t0 + 0.55, d = (X[i + 1]?.ini ?? P.total) - x.ini, V = VISTAS[x.vista] || Actua;
+  let habla = 0; for (const a of P.audios) { const q = f - Math.round(a.s * FPS); if (q >= 0 && q < a.env.length) habla = Math.max(habla, a.env[q]); }
+  const z = 1.07 - 0.07 * ease(t / 0.22) + t * 0.012, flash = i > 0 && t < 0.07 ? 0.5 * (1 - t / 0.07) : 0;
   return (
-    <AbsoluteFill style={{ background: fondo[0] }}>
-      <FondoRayos t={t} c={fondo} />
-      <Cabecera t={t} tema={props.tema} n={modo === "pregunta" ? qi + 1 : 0} total={Q.length} />
-      <MiniVideo t={t} tema={props.tema} q={Math.max(0, qi)} s={tramo.s} e={tramo.e} modo={modo} />
-      {centro}
-      <svg width={1080} height={1920} style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
-        <Personaje f={ficha} x={265} y={1610} t={t} habla={habla} apunta={apunta} feliz={feliz} s={1} />
+    <Piezas.Provider value={P.piezas || {}}><AbsoluteFill style={{ background: "#000", overflow: "hidden" }}>
+      <svg viewBox="0 0 1080 1920" width={1080} height={1920} style={{ position: "absolute", inset: 0, fontWeight: 900 }}>
+        {<><g transform={`translate(540 960) scale(${z}) translate(-540 -960)`}><V x={x} t={t} T={T} d={d} habla={habla} P={P} /><Cinta y={205} max={74} txt={i ? x.cinta : ""} t={T - x.cintaT} /><Marca y={1640} txt={x.sello} t={t - Math.min(1.2, d * 0.45)} c={de(["#E8323A", "#1FA34A", "#1F4E9C"], x.semilla)} /></g>{T < 2.3 && <Letras P={P} k={T > 2.05 ? Math.max(0.01, 1 - (T - 2.05) / 0.25) : 1 + 0.06 * Math.max(0, 1 - T / 0.25)} />}<rect width={1080} height={1920} fill="#FFFFFF" opacity={flash} /></>}
       </svg>
-      {explica}
-
-      {/* sonido */}
-      <Audio src={staticFile("sfx/musica.wav")} loop volume={0.06} />
-      {props.audios.map((a, i) => <Sequence key={`v${i}`} from={Math.round(a.s * FPS_C)} layout="none"><Audio src={staticFile(a.src)} volume={1} /></Sequence>)}
-      {T.preguntas.map((p, i) => (
-        <React.Fragment key={`s${i}`}>
-          <Sequence from={Math.round(p.s * FPS_C)} layout="none"><Audio src={staticFile("sfx/whoosh.wav")} volume={0.5} /></Sequence>
-          {[0, 1, 2].map((j) => <Sequence key={j} from={Math.round((p.voz.s + 0.35 + j * 0.28) * FPS_C)} layout="none"><Audio src={staticFile("sfx/pop.wav")} volume={0.35} /></Sequence>)}
-          {[0, 1, 2].map((j) => <Sequence key={`t${j}`} from={Math.round((p.cuenta.s + (j * (p.cuenta.e - p.cuenta.s)) / 3) * FPS_C)} layout="none"><Audio src={staticFile("sfx/tic.wav")} volume={0.7} /></Sequence>)}
-          <Sequence from={Math.round(p.revela.s * FPS_C)} layout="none"><Audio src={staticFile("sfx/ding.wav")} volume={0.7} /></Sequence>
-          {[1, 2, 3].map((j) => <Sequence key={`c${j}`} from={Math.round((p.s + (j * (p.e - p.s)) / 4) * FPS_C)} layout="none"><Audio src={staticFile("sfx/click.wav")} volume={0.18} /></Sequence>)}
-        </React.Fragment>
-      ))}
-      {SFX_TOMAS.map((x, i) => {
-        const p = T.preguntas[x.q]; if (!p) return null;
-        const d = (p.e - p.s) / 4, at = p.s + x.toma * d + x.t;
-        return <Sequence key={`x${i}`} from={Math.max(0, Math.round(at * FPS_C))} layout="none"><Audio src={staticFile(`sfx/${x.s}.wav`)} volume={0.6 * (x.v ?? 1)} /></Sequence>;
-      })}
-      <Sequence from={Math.round(T.cierre.s * FPS_C)} layout="none"><Audio src={staticFile("sfx/logro.wav")} volume={0.6} /></Sequence>
-    </AbsoluteFill>
+      {T >= 2.3 && <div style={{ position: "absolute", top: 70, left: 0, right: 0, textAlign: "center" }}><span style={{ fontFamily: FONT, fontWeight: 900, fontSize: 34, color: "#FFFFFF", background: "rgba(0,0,0,0.55)", padding: "8px 22px", borderRadius: 30, letterSpacing: 3 }}>MUNDO CURIOSO</span></div>}
+      {<Subtitulos T={T} B={B} />}
+      {P.musica && <Audio src={staticFile(P.musica)} loop volume={0.08} />}
+      {P.audios.map((a, j) => <Sequence key={`v${j}`} from={Math.round(a.s * FPS)} layout="none"><Audio src={staticFile(a.src)} /></Sequence>)}
+      {X.map((y, j) => { const s = y.vista === "corte" ? "wah" : y.sello ? "sello" : "", c = y.cinta ? "ding" : ""; return <React.Fragment key={j}><Sequence from={Math.round(y.ini * FPS)} layout="none"><Audio src={staticFile(j ? "sfx/whoosh.wav" : "sfx/golpe.wav")} volume={0.35} /></Sequence>{s && <Sequence from={Math.round((y.ini + (s === "sello" ? Math.min(1.2, ((X[j + 1]?.ini ?? P.total) - y.ini) * 0.45) : 0.1)) * FPS)} layout="none"><Audio src={staticFile(`sfx/${s}.wav`)} volume={0.4} /></Sequence>}{c && <Sequence from={Math.round(y.cintaT * FPS)} layout="none"><Audio src={staticFile(`sfx/${c}.wav`)} volume={0.35} /></Sequence>}</React.Fragment>; })}
+    </AbsoluteFill></Piezas.Provider>
   );
 };
