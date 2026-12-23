@@ -1,0 +1,173 @@
+{
+ "tema": "Preguntas trampa",
+ "gancho": {
+  "txt": "A ver si le sabes a Preguntas trampa. ¡Empezamos!",
+  "clave": "Preguntas trampa"
+ },
+ "cierre": {
+  "txt": "Etiqueta a quien quieras retar",
+  "clave": "retar"
+ },
+ "preguntas": [
+  {
+   "p": "¿De qué color es el caballo blanco de Napoleón?",
+   "clave": "caballo blanco",
+   "opciones": [
+    "Negro",
+    "Blanco",
+    "Café"
+   ],
+   "ok": 1,
+   "explica": "La pregunta ya lo dice: blanco.",
+   "tomas": [],
+   "piezas": [
+    "caballo",
+    "sombrero-de-copa"
+   ],
+   "ver": {
+    "txt": "Blanco"
+   }
+  },
+  {
+   "p": "Te dan 3 pastillas, una cada media hora. ¿En cuánto te las acabas?",
+   "clave": "cada media hora",
+   "opciones": [
+    "Una hora",
+    "Hora y media",
+    "Tres horas"
+   ],
+   "ok": 0,
+   "explica": "La primera la tomas de una vez.",
+   "tomas": [],
+   "piezas": [
+    "pildora",
+    "reloj"
+   ],
+   "ver": {
+    "txt": "Una hora"
+   }
+  },
+  {
+   "p": "Un pato va delante de dos patos, otro va detrás de dos y otro va en medio. ¿Cuántos patos son?",
+   "clave": "Cuántos patos",
+   "opciones": [
+    "Tres",
+    "Cinco",
+    "Siete"
+   ],
+   "ok": 0,
+   "explica": "Con tres patos en fila se cumple todo.",
+   "tomas": [],
+   "piezas": [
+    "pato",
+    "ola-de-mar"
+   ],
+   "ver": {
+    "txt": "Tres",
+    "cifra": "3"
+   }
+  },
+  {
+   "p": "¿Qué hay una vez en un minuto y dos en un momento?",
+   "clave": "en un momento",
+   "opciones": [
+    "La letra M",
+    "Un segundo",
+    "Una hora"
+   ],
+   "ok": 0,
+   "explica": "Minuto tiene una M y momento tiene dos.",
+   "tomas": [],
+   "piezas": [
+    "cronometro",
+    "reloj-de-arena-con-tiempo"
+   ],
+   "ver": {
+    "txt": "La letra M"
+   }
+  },
+  {
+   "p": "Una casa de un solo piso es toda rosa. ¿De qué color son las escaleras?",
+   "clave": "un solo piso",
+   "opciones": [
+    "Rosas",
+    "Blancas",
+    "No hay"
+   ],
+   "ok": 2,
+   "explica": "Es de un solo piso: no tiene escaleras.",
+   "tomas": [],
+   "piezas": [
+    "casa",
+    "paleta-de-pintor"
+   ],
+   "ver": {
+    "txt": "No hay"
+   }
+  },
+  {
+   "p": "Si 5 máquinas hacen 5 piezas en 5 minutos, ¿cuánto tardan 100 máquinas en hacer 100?",
+   "clave": "cuánto tardan",
+   "opciones": [
+    "5 minutos",
+    "100 minutos",
+    "20 minutos"
+   ],
+   "ok": 0,
+   "explica": "Cada máquina hace una pieza en cinco minutos.",
+   "tomas": [],
+   "piezas": [
+    "engranaje",
+    "fabrica",
+    "reloj"
+   ],
+   "ver": {
+    "txt": "5 minutos",
+    "cifra": "5 minutos"
+   }
+  },
+  {
+   "p": "Si a la cola del gato le dices pata, ¿cuántas patas tiene?",
+   "clave": "cuántas patas",
+   "opciones": [
+    "Cuatro",
+    "Cinco",
+    "Seis"
+   ],
+   "ok": 0,
+   "explica": "Decirle pata no la vuelve pata.",
+   "tomas": [],
+   "piezas": [
+    "gato-negro",
+    "ovillo"
+   ],
+   "ver": {
+    "txt": "Cuatro",
+    "cifra": "4"
+   }
+  },
+  {
+   "p": "¿Cuántas sombras proyecta una persona bajo la luz del sol?",
+   "clave": "bajo la luz",
+   "opciones": [
+    "Dos sombras",
+    "Una sola sombra",
+    "Ninguna"
+   ],
+   "ok": 1,
+   "explica": "Independientemente del sol, un cuerpo solo genera una sombra.",
+   "tomas": [],
+   "piezas": [
+    "sol",
+    "pieza-de-puzle",
+    "bombilla"
+   ],
+   "por": "Gemini",
+   "ab": 1,
+   "ver": {
+    "txt": "Una sola sombra"
+   }
+  }
+ ],
+ "deBanco": true
+}
