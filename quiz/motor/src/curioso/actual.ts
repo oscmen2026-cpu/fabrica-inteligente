@@ -1,2 +1,2 @@
-// LO ESCRIBE EL PANEL en cada episodio (rama ep-<id>): aquí, sin episodio, tomas genéricas.
-export const TOMAS = [];
+// LO ESCRIBE EL PANEL: tomas del episodio cultura-general-my1kvsyw.
+export * from "./episodios/cultura-general-my1kvsyw/tomas";
