@@ -1,54 +1,72 @@
-name: Hacer video de Mundo Curioso
-run-name: "Mundo Curioso"
+name: NODRIZA en la nube
+run-name: "NODRIZA: ${{ inputs.nicho }}"
 # La fábrica pone la máquina; el programa y los videos viven en el repositorio privado. No publica nada.
 on:
   workflow_dispatch:
     inputs:
+      nicho:
+        description: "Nicho"
+        type: choice
+        options: [mundo, peliculas]
+        default: mundo
       cual:
-        description: "Título de la historia (déjalo vacío y hago la siguiente)"
+        description: "Cuál quieres (vacío: escoge sola)"
         required: false
         type: string
 permissions:
   contents: read
 concurrency:
-  group: nodriza-mundo
+  group: nodriza-nube
 jobs:
   video:
     name: Video
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 150
+    env:
+      NICHO: ${{ inputs.nicho }}
+      CUAL: ${{ inputs.cual }}
     steps:
       - name: Revisar que esté el permiso
         env:
           PERMISO: ${{ secrets.NODRIZA_TOKEN }}
         run: |
           if [ -z "$PERMISO" ]; then echo "::error::Falta el secreto NODRIZA_TOKEN"; exit 1; fi
-      - uses: actions/checkout@v4
+      - name: Traer el programa
+        uses: actions/checkout@v4
         with:
           repository: oscmen2026-cpu/nodriza-copia
           token: ${{ secrets.NODRIZA_TOKEN }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Escribir y dibujar
-        id: hace
+      - name: Escribir la historia
         env:
-          CUAL: ${{ inputs.cual }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+        run: node nube/hacer.mjs escribe
+      - name: Dibujar el video
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg
+          pip install -q --break-system-packages edge-tts
+          node nube/hacer.mjs dibuja
+      - name: Guardar el video
+        env:
+          GH_TOKEN: ${{ secrets.NODRIZA_TOKEN }}
+        run: |
+          for d in $(ls -d out/entrega/*/ | sort -V); do
+            gh release create "$NICHO-$GITHUB_RUN_NUMBER-$(basename "$d")" "$d"*.mp4 -R oscmen2026-cpu/nodriza-copia --title "$(cat "${d}titulo.txt")" --notes-file "${d}texto.md"
+          done
+      - name: Apuntar cómo quedó
+        if: always()
+        env:
+          SALIO: ${{ job.status }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg
-          pip install -q --break-system-packages edge-tts
-          node nube/hacer.mjs
-      - name: Dejar el video en el repositorio privado
-        env:
-          GH_TOKEN: ${{ secrets.NODRIZA_TOKEN }}
-          TITULO: ${{ steps.hace.outputs.titulo }}
-          ARCHIVO: ${{ steps.hace.outputs.archivo }}
-        run: gh release create "video-${{ github.run_number }}" "out/$ARCHIVO" -R oscmen2026-cpu/nodriza-copia --title "$TITULO" --notes-file out/texto.md
-      - name: Apuntar que ya se hizo
-        run: |
+          [ "$SALIO" = success ] || git checkout -q -- "nube/hechos-$NICHO.json"
+          node nube/hacer.mjs estado
           git config user.name "nodriza"; git config user.email "oscmen2026-cpu@users.noreply.github.com"
-          git add nube/hechos.json pov/NODRIZA/mundo/historias.json
-          git commit -qm "Video hecho" && git pull -q --rebase && git push -q
+          git add nube pov/NODRIZA/mundo/historias.json pov/NODRIZA/peliculas/historias.json
+          git commit -qm "Quedó: $NICHO ($SALIO)" && git pull -q --rebase && git push -q
