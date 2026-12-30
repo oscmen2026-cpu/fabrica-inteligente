@@ -1,0 +1,548 @@
+{
+ "gancho": "",
+ "cierre": "¿Cuántas acertaste? Comenta tu número.",
+ "aviso": "LA ÚLTIMA CASI NADIE LA ACIERTA",
+ "voz": {
+  "voz": "es-MX-JorgeNeural",
+  "rate": "+18%"
+ },
+ "preguntas": [
+  {
+   "voz": "¿De qué color es la piel del oso polar?",
+   "preg": "¿DE QUÉ COLOR ES|LA PIEL DEL OSO POLAR?",
+   "op": [
+    "BLANCA",
+    "ROSA",
+    "NEGRA"
+   ],
+   "ok": 2,
+   "resp": "Negra. Lo blanco es el pelo.",
+   "ex": "DEBAJO DEL PELO ES NEGRA",
+   "esc": "libre",
+   "fondo": "nieve",
+   "cosas": [
+    {
+     "d": "n0-op-blanca",
+     "fijo": 1,
+     "x": 180,
+     "y": 1000,
+     "t": 265,
+     "y2": 400,
+     "a": 0,
+     "b": 0.12,
+     "mov": "flota",
+     "ver": "antes"
+    },
+    {
+     "d": "etiqueta",
+     "x": 180,
+     "y": 600,
+     "t": 56,
+     "ver": "antes",
+     "txt": "BLANCA"
+    },
+    {
+     "d": "n0-op-rosa",
+     "fijo": 1,
+     "x": 500,
+     "y": 1000,
+     "t": 265,
+     "y2": 400,
+     "a": 0.05,
+     "b": 0.16999999999999998,
+     "mov": "flota",
+     "ver": "antes"
+    },
+    {
+     "d": "etiqueta",
+     "x": 500,
+     "y": 600,
+     "t": 56,
+     "ver": "antes",
+     "txt": "ROSA"
+    },
+    {
+     "d": "n0-op-negra",
+     "fijo": 1,
+     "x": 820,
+     "y": 1000,
+     "t": 265,
+     "y2": 400,
+     "a": 0.1,
+     "b": 0.22,
+     "rx": 500,
+     "ry": 390,
+     "rt": 430,
+     "mov": "flota",
+     "rmov": "late"
+    },
+    {
+     "d": "etiqueta",
+     "x": 820,
+     "y": 600,
+     "t": 56,
+     "rx": 500,
+     "ry": 700,
+     "rt": 84,
+     "rcol": "21c45a",
+     "txt": "NEGRA"
+    },
+    {
+     "d": "texto",
+     "x": 500,
+     "y": 130,
+     "t": 170,
+     "mov": "late",
+     "ver": "antes",
+     "col": "ffd93b",
+     "txt": "?"
+    },
+    {
+     "d": "lupa-orientada-hacia-la-izquierda",
+     "fijo": 1,
+     "x": -160,
+     "y": 430,
+     "t": 210,
+     "x2": 1180,
+     "a": 0.4,
+     "b": 1,
+     "ver": "antes"
+    },
+    {
+     "d": "palomita",
+     "x": 700,
+     "y": 200,
+     "t": 150,
+     "ver": "despues"
+    },
+    {
+     "d": "oso-polar",
+     "x": 150,
+     "y": 420,
+     "t": 210,
+     "mov": "brinca",
+     "ver": "despues"
+    },
+    {
+     "d": "copo-de-nieve",
+     "x": 850,
+     "y": 420,
+     "t": 210,
+     "mov": "gira",
+     "ver": "despues"
+    }
+   ],
+   "nota": 9,
+   "autor": "Gemini",
+   "idea": "Adivina el color real de la piel de un oso polar, descubriendo que su pelaje es solo un camuflaje."
+  },
+  {
+   "voz": "¿Cuántos cortes haces para partir un tronco en diez pedazos?",
+   "preg": "¿CUÁNTOS CORTES PARA|PARTIR UN TRONCO EN 10?",
+   "op": [
+    "10",
+    "9",
+    "11"
+   ],
+   "ok": 1,
+   "resp": "Nueve. El último corte saca dos pedazos.",
+   "ex": "EL ÚLTIMO CORTE SACA 2",
+   "esc": "libre",
+   "fondo": "tierra",
+   "cosas": [
+    {
+     "d": "madera",
+     "x": 500,
+     "y": 500,
+     "t": 350,
+     "mov": "quieto",
+     "ver": "antes"
+    },
+    {
+     "d": "hacha",
+     "x": 750,
+     "y": 300,
+     "t": 200,
+     "x2": 500,
+     "y2": 500,
+     "a": 0,
+     "b": 0.8,
+     "mov": "brinca",
+     "ver": "antes"
+    },
+    {
+     "d": "texto",
+     "x": 500,
+     "y": 150,
+     "t": 200,
+     "mov": "late",
+     "ver": "antes",
+     "col": "ffffff",
+     "txt": "?"
+    },
+    {
+     "d": "madera",
+     "x": 100,
+     "y": 500,
+     "t": 120,
+     "n": 1,
+     "n2": 10,
+     "mov": "corre",
+     "ver": "despues"
+    },
+    {
+     "d": "etiqueta",
+     "x": 500,
+     "y": 120,
+     "t": 90,
+     "ver": "despues",
+     "col": "e63946",
+     "txt": "9 CORTES"
+    },
+    {
+     "d": "etiqueta",
+     "x": 500,
+     "y": 720,
+     "t": 60,
+     "ver": "despues",
+     "col": "000000",
+     "txt": "EL ULTIMO CORTE SACA DOS"
+    }
+   ],
+   "nota": 10,
+   "autor": "Gemini",
+   "idea": "Un leñador corta un tronco en pedazos; al final, se muestran las 9 marcas de corte que separan los 10 trozos."
+  },
+  {
+   "voz": "¿Cuál es el planeta más caliente?",
+   "preg": "¿CUÁL ES EL PLANETA|MÁS CALIENTE?",
+   "op": [
+    "MERCURIO",
+    "MARTE",
+    "VENUS"
+   ],
+   "ok": 2,
+   "resp": "Venus. Sus nubes atrapan el calor.",
+   "ex": "SUS NUBES ATRAPAN EL CALOR",
+   "esc": "libre",
+   "fondo": "espacio",
+   "cosas": [
+    {
+     "d": "n2-op-mercurio",
+     "fijo": 1,
+     "x": 180,
+     "y": 1000,
+     "t": 265,
+     "y2": 400,
+     "a": 0,
+     "b": 0.12,
+     "mov": "flota",
+     "ver": "antes"
+    },
+    {
+     "d": "etiqueta",
+     "x": 180,
+     "y": 600,
+     "t": 53.003533568904594,
+     "ver": "antes",
+     "txt": "MERCURIO"
+    },
+    {
+     "d": "n2-op-marte",
+     "fijo": 1,
+     "x": 500,
+     "y": 1000,
+     "t": 265,
+     "y2": 400,
+     "a": 0.05,
+     "b": 0.16999999999999998,
+     "mov": "flota",
+     "ver": "antes"
+    },
+    {
+     "d": "etiqueta",
+     "x": 500,
+     "y": 600,
+     "t": 56,
+     "ver": "antes",
+     "txt": "MARTE"
+    },
+    {
+     "d": "n2-op-venus",
+     "fijo": 1,
+     "x": 820,
+     "y": 1000,
+     "t": 265,
+     "y2": 400,
+     "a": 0.1,
+     "b": 0.22,
+     "rx": 500,
+     "ry": 390,
+     "rt": 430,
+     "mov": "flota",
+     "rmov": "late"
+    },
+    {
+     "d": "etiqueta",
+     "x": 820,
+     "y": 600,
+     "t": 56,
+     "rx": 500,
+     "ry": 700,
+     "rt": 84,
+     "rcol": "21c45a",
+     "txt": "VENUS"
+    },
+    {
+     "d": "texto",
+     "x": 500,
+     "y": 130,
+     "t": 170,
+     "mov": "late",
+     "ver": "antes",
+     "col": "ffd93b",
+     "txt": "?"
+    },
+    {
+     "d": "lupa-orientada-hacia-la-izquierda",
+     "fijo": 1,
+     "x": -160,
+     "y": 430,
+     "t": 210,
+     "x2": 1180,
+     "a": 0.4,
+     "b": 1,
+     "ver": "antes"
+    },
+    {
+     "d": "palomita",
+     "x": 700,
+     "y": 200,
+     "t": 150,
+     "ver": "despues"
+    },
+    {
+     "d": "nube",
+     "x": 150,
+     "y": 420,
+     "t": 210,
+     "mov": "flota",
+     "ver": "despues"
+    },
+    {
+     "d": "termometro",
+     "x": 850,
+     "y": 420,
+     "t": 210,
+     "mov": "late",
+     "ver": "despues"
+    }
+   ],
+   "nota": 9,
+   "autor": "Gemini",
+   "idea": "Tres planetas del sistema solar flotando en el espacio, al revelar el correcto, aparecen nubes densas y un termómetro indicando calor extremo."
+  },
+  {
+   "voz": "¿Cuál de estas frutas es una baya?",
+   "preg": "¿CUÁL DE ESTAS FRUTAS|ES UNA BAYA?",
+   "op": [
+    "PLÁTANO",
+    "FRESA",
+    "FRAMBUESA"
+   ],
+   "ok": 0,
+   "resp": "El plátano. La fresa no lo es.",
+   "ex": "LA FRESA NO ES UNA BAYA",
+   "esc": "libre",
+   "fondo": "mesa",
+   "cosas": [
+    {
+     "d": "platano",
+     "fijo": 1,
+     "x": 180,
+     "y": -200,
+     "t": 265,
+     "y2": 400,
+     "a": 0,
+     "b": 0.12,
+     "rx": 500,
+     "ry": 390,
+     "rt": 430,
+     "mov": "flota",
+     "rmov": "late"
+    },
+    {
+     "d": "etiqueta",
+     "x": 180,
+     "y": 600,
+     "t": 56,
+     "rx": 500,
+     "ry": 700,
+     "rt": 84,
+     "rcol": "21c45a",
+     "txt": "PLÁTANO"
+    },
+    {
+     "d": "fresa",
+     "fijo": 1,
+     "x": 500,
+     "y": -200,
+     "t": 265,
+     "y2": 400,
+     "a": 0.05,
+     "b": 0.16999999999999998,
+     "mov": "flota",
+     "ver": "antes"
+    },
+    {
+     "d": "etiqueta",
+     "x": 500,
+     "y": 600,
+     "t": 56,
+     "ver": "antes",
+     "txt": "FRESA"
+    },
+    {
+     "d": "n3-op-frambuesa",
+     "fijo": 1,
+     "x": 820,
+     "y": -200,
+     "t": 265,
+     "y2": 400,
+     "a": 0.1,
+     "b": 0.22,
+     "mov": "flota",
+     "ver": "antes"
+    },
+    {
+     "d": "etiqueta",
+     "x": 820,
+     "y": 600,
+     "t": 47.77070063694267,
+     "ver": "antes",
+     "txt": "FRAMBUESA"
+    },
+    {
+     "d": "texto",
+     "x": 500,
+     "y": 130,
+     "t": 170,
+     "mov": "late",
+     "ver": "antes",
+     "col": "ffd93b",
+     "txt": "?"
+    },
+    {
+     "d": "lupa-orientada-hacia-la-izquierda",
+     "fijo": 1,
+     "x": -160,
+     "y": 430,
+     "t": 210,
+     "x2": 1180,
+     "a": 0.4,
+     "b": 1,
+     "ver": "antes"
+    },
+    {
+     "d": "palomita",
+     "x": 700,
+     "y": 200,
+     "t": 150,
+     "ver": "despues"
+    },
+    {
+     "d": "hojas-caidas",
+     "x": 150,
+     "y": 420,
+     "t": 210,
+     "mov": "mece",
+     "ver": "despues"
+    },
+    {
+     "d": "bicho",
+     "x": 850,
+     "y": 420,
+     "t": 210,
+     "mov": "corre",
+     "ver": "despues"
+    }
+   ],
+   "nota": 9,
+   "autor": "Gemini",
+   "idea": "El usuario debe identificar botánicamente al plátano como la única baya del grupo."
+  },
+  {
+   "voz": "Un caracol sube tres metros de día y resbala dos de noche. ¿En cuántos días sale de un pozo de diez metros?",
+   "preg": "SUBE 3 M DE DÍA, RESBALA|2 DE NOCHE. ¿CUÁNTOS DÍAS|PARA SALIR DE 10 M?",
+   "op": [
+    "8",
+    "10",
+    "7"
+   ],
+   "ok": 0,
+   "resp": "Ocho. El último día ya no resbala.",
+   "ex": "EL DÍA 8 YA NO RESBALA",
+   "esc": "libre",
+   "fondo": "tierra",
+   "cosas": [
+    {
+     "d": "caja",
+     "x": 500,
+     "y": 450,
+     "t": 700,
+     "w": 300,
+     "col": "4a3528"
+    },
+    {
+     "d": "caracol",
+     "x": 500,
+     "y": 550,
+     "t": 120,
+     "y2": 150,
+     "a": 0,
+     "b": 0.8,
+     "mov": "brinca"
+    },
+    {
+     "d": "texto",
+     "x": 200,
+     "y": 400,
+     "t": 180,
+     "ver": "antes",
+     "col": "ffffff",
+     "txt": "?"
+    },
+    {
+     "d": "etiqueta",
+     "x": 200,
+     "y": 400,
+     "t": 100,
+     "ver": "despues",
+     "col": "ffeb3b",
+     "txt": "8 DÍAS"
+    },
+    {
+     "d": "texto",
+     "x": 500,
+     "y": 750,
+     "t": 50,
+     "ver": "despues",
+     "col": "ffffff",
+     "txt": "EL ÚLTIMO DÍA YA NO RESBALA"
+    },
+    {
+     "d": "flecha",
+     "x": 650,
+     "y": 300,
+     "t": 200,
+     "g": 90,
+     "ver": "despues",
+     "col": "ff5722"
+    }
+   ],
+   "nota": 9,
+   "autor": "Gemini",
+   "idea": "Un caracol sube y baja en un pozo; al llegar al día 8, sale del pozo y se queda afuera."
+  }
+ ]
+}
