@@ -45,6 +45,13 @@ jobs:
         env:
           MODO: revisar
         run: node scripts/fabricar-quiz.mjs
+      # las voces se graban una sola vez y todas las máquinas usan las mismas (los nichos que no lo ocupan no dejan nada)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: base
+          path: quiz/out/base.tgz
+          if-no-files-found: ignore
+          retention-days: 1
   # 2. cada parte se renderiza en su propia máquina, todas al mismo tiempo (más una que hace solo el audio)
   partes:
     name: Parte ${{ matrix.parte }}
@@ -70,6 +77,13 @@ jobs:
       - name: Instalar paquetes
         if: steps.paquetes.outputs.cache-hit != 'true'
         run: npm ci --no-fund --no-audit
+      - name: Traer voces
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          pattern: base
+          path: quiz/out
+          merge-multiple: true
       - name: Renderizar parte
         env:
           MODO: parte
