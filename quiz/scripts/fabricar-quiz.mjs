@@ -1,67 +1,28 @@
-// Fábrica en GitHub del quiz de KUK ART (composición «Curioso»). EPISODIO = <id> (rama ep-<id>).
-// La rama trae quiz/curioso/<id>.json (las props del video), las voces en quiz/motor/public/curioso/<id>/
-// y las tomas en quiz/motor/src/curioso/episodios/<id>/tomas.tsx (actual.ts ya apunta ahí).
-//   MODO=revisar → revisa el código y decide en cuántas máquinas se reparte (hasta 12, ~7 s de video cada una)
-//   MODO=parte   → PARTE=audio solo el sonido; PARTE=0..N-1 su tramo de imagen
-//   MODO=unir    → junta todo y deja out/video.mp4 y out/foto.jpg
+// Corre DENTRO de GitHub (toma el lugar de scripts/fabricar-quiz.mjs solo en la rama del video): dibuja con motor/comic.py, pone el sonido y lo junta.
 import fs from "node:fs";
 import path from "node:path";
-import { spawnSync } from "node:child_process";
-import { fileURLToPath } from "node:url";
-
-const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const OUT = path.join(RAIZ, "out");
-const MODO = process.env.MODO || "revisar";
-const MAQUINAS = 12, SEG_POR_MAQUINA = 7;
-const ep = String(process.env.EPISODIO || "").trim();
-if (!/^[a-z0-9-]{3,80}$/.test(ep)) throw new Error(`Episodio inválido: «${ep}»`);
-const inputProps = JSON.parse(fs.readFileSync(path.join(RAIZ, "curioso", `${ep}.json`), "utf8"));
-fs.mkdirSync(OUT, { recursive: true });
-
-const correr = (cmd, args) => {
-  console.log(`> ${cmd} ${args.join(" ")}`);
-  return spawnSync(cmd, args, { cwd: RAIZ, stdio: "inherit" }).status ?? 1;
+import os from "node:os";
+import { spawn, spawnSync } from "node:child_process";
+const MODO = process.env.MODO || "todo", C = path.resolve(process.env.PORQUE || "nod/porque"), S = path.resolve("out"), G = !!process.env.GITHUB_ACTIONS;
+const corre = (c, a, op = {}) => { const r = spawnSync(c, a, { stdio: "inherit", cwd: C, ...op }); if (r.status !== 0) { console.error(`falló: ${c} ${a.join(" ").slice(0, 160)}`); process.exit(1); } };
+const instala = (dibuja) => { if (!G) return; const hay = (x) => spawnSync("sh", ["-c", x]).status === 0, apt = (l) => { for (let i = 0; i < 4; i++) if (spawnSync("sudo", ["sh", "-c", `timeout 100 apt-get update -qq; timeout 150 apt-get install -y -qq --no-install-recommends ${l}`], { stdio: "inherit" }).status === 0) return true; return false; };
+  // los servidores de Ubuntu a veces tardan 10 minutos: ffmpeg se baja de pip y solo se pide a Ubuntu lo que de verdad falte
+  if (!hay("command -v ffmpeg")) { if (!hay("pip install -q --break-system-packages imageio-ffmpeg && sudo ln -sf $(python3 -c 'import imageio_ffmpeg as i;print(i.get_ffmpeg_exe())') /usr/local/bin/ffmpeg && ffmpeg -version")) apt("ffmpeg"); }
+  if (dibuja && !hay("ldconfig -p | grep -q libcairo.so.2 && command -v fc-cache")) apt("libcairo2 fontconfig");
+  if (dibuja) { corre("pip", ["install", "-q", "--break-system-packages", "cairocffi", "cairosvg", "numpy", "scipy", "soundfile", "opencv-python-headless"]); const f = path.join(process.env.HOME, ".fonts"); fs.mkdirSync(f, { recursive: true }); fs.copyFileSync(path.join(C, "Archivo.ttf"), path.join(f, "Archivo.ttf")); corre("fc-cache", ["-f"]); } };
+// ---------- reparto en varias máquinas (Oscar, 30/12/2026): cada máquina dibuja ~15 s de video (hasta 6) y otra hace solo el sonido ----------
+const PARTE = process.env.PARTE || "1", PARTES = Math.max(1, +process.env.PARTES || 1), HILOS = 4;
+const reparte = (seg) => { const m = Math.min(6, Math.max(1, Math.ceil(seg / 15))); console.log(`${seg.toFixed(1)} s de video en ${m} máquinas`); fs.appendFileSync(process.env.GITHUB_OUTPUT || "/dev/stdout", `partes=${JSON.stringify([...Array.from({ length: m }, (_, i) => String(i + 1)), "audio"])}\nn=${m}\n`); };
+/** pedazos que le tocan a esta máquina: [número de pedazo, de cuántos] */
+const mios = () => Array.from({ length: HILOS }, (_, i) => [(+PARTE - 1) * HILOS + i + 1, PARTES * HILOS]);
+const dibuja = (l) => Promise.all(l.map(([k, de]) => new Promise((ok) => spawn("python3", ["comic.py", String(k - 1), String(de)], { cwd: C, stdio: "inherit" }).on("exit", (c) => { if (c) { console.error("falló un pedazo"); process.exit(1); } fs.copyFileSync(path.join(C, `part${k - 1}.mp4`), path.join(S, `parte-${k}.mp4`)); ok(); }))));
+const suena = () => { corre("python3", ["sonido.py", "mezcla"]); corre("ffmpeg", ["-y", "-loglevel", "error", "-i", "mix.wav", "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "44100", "-c:a", "aac", "-b:a", "192k", "-f", "adts", path.join(S, "audio.aac")]); };
+const segundos = () => { const b = fs.readFileSync(path.join(C, "voz.wav")); return b.length / b.readUInt32LE(28); };
+const todo = async () => {
+  instala(true); corre("python3", ["sonido.py", "prepara"]); const n = Math.max(2, os.cpus().length); await dibuja(Array.from({ length: n }, (_, i) => [i + 1, n])); suena(); return n;
 };
-const progreso = (nombre) => { let ult = -1; return ({ progress }) => { const p = Math.floor(progress * 100); if (p >= ult + 10) { ult = p; console.log(`${nombre} ${p}%`); } }; };
+const junta = (n) => { fs.writeFileSync(path.join(S, "lista.txt"), Array.from({ length: n }, (_, i) => `file 'parte-${i + 1}.mp4'`).join("\n")); corre("ffmpeg", ["-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", path.join(S, "lista.txt"), "-i", path.join(S, "audio.aac"), "-map", "0:v", "-map", "1:a", "-c", "copy", "-movflags", "+faststart", path.join(S, "video.mp4")], { cwd: S }); corre("ffmpeg", ["-y", "-loglevel", "error", "-ss", "0.7", "-i", path.join(S, "video.mp4"), "-frames:v", "1", path.join(S, "foto.jpg")], { cwd: S }); };
+fs.mkdirSync(S, { recursive: true });
+if (MODO === "revisar") reparte(segundos()); else if (MODO === "parte") { instala(true); corre("python3", ["sonido.py", "prepara"]); if (PARTE === "audio") suena(); else await dibuja(mios()); } else if (MODO === "unir") { if (G) { spawnSync("sudo", ["apt-get", "update", "-qq"], { stdio: "inherit" }); spawnSync("sudo", ["apt-get", "install", "-y", "-qq", "--no-install-recommends", "ffmpeg"], { stdio: "inherit" }); } junta(fs.readdirSync(S).filter((f) => /^parte-\d+\.mp4$/.test(f)).length); } else junta(await todo());
 
-async function preparar() {
-  const { empaquetar } = await import("../motor/render.mjs");
-  const { selectComposition } = await import("@remotion/renderer");
-  const serveUrl = await empaquetar();
-  const comp = await selectComposition({ serveUrl, id: "Curioso", inputProps, timeoutInMilliseconds: 240000 });
-  return { serveUrl, comp };
-}
-
-if (MODO === "revisar") {
-  if (correr("npx", ["tsc", "-p", "motor/tsconfig.json"]) !== 0) throw new Error("El código tiene errores");
-  const { comp } = await preparar();
-  const seg = comp.durationInFrames / comp.fps;
-  const n = Math.min(MAQUINAS, Math.max(1, Math.ceil(seg / SEG_POR_MAQUINA)));
-  console.log(`Video de ${seg.toFixed(0)} s → ${n} máquinas de imagen + 1 de sonido`);
-  if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `partes=${JSON.stringify(["audio", ...Array.from({ length: n }, (_, i) => String(i))])}\nn=${n}\n`);
-} else if (MODO === "parte") {
-  const { renderMedia } = await import("@remotion/renderer");
-  const { serveUrl, comp } = await preparar();
-  const parte = String(process.env.PARTE);
-  if (parte === "audio") {
-    await renderMedia({ composition: comp, serveUrl, codec: "aac", inputProps, outputLocation: path.join(OUT, "audio.aac"), timeoutInMilliseconds: 240000, onProgress: progreso("Sonido") });
-  } else {
-    const n = Number(process.env.PARTES) || 1, i = Number(parte);
-    const tam = Math.ceil(comp.durationInFrames / n);
-    const a = i * tam, b = Math.min(comp.durationInFrames - 1, (i + 1) * tam - 1);
-    if (a <= b) {
-      console.log(`Parte ${i + 1} de ${n}: fotogramas ${a}–${b}`);
-      await renderMedia({ composition: comp, serveUrl, codec: "h264", muted: true, frameRange: [a, b], concurrency: null, inputProps, timeoutInMilliseconds: 240000,
-        outputLocation: path.join(OUT, `parte-${String(i).padStart(2, "0")}.mp4`), onProgress: progreso(`Parte ${i + 1}`) });
-    }
-  }
-} else if (MODO === "unir") {
-  const partes = fs.readdirSync(OUT).filter((f) => /^parte-\d+\.mp4$/.test(f)).sort();
-  if (!partes.length || !fs.existsSync(path.join(OUT, "audio.aac"))) throw new Error("Faltan partes del video o el sonido");
-  fs.writeFileSync(path.join(OUT, "lista.txt"), partes.map((f) => `file '${f}'`).join("\n") + "\n");
-  const args = ["-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", path.join(OUT, "lista.txt"), "-i", path.join(OUT, "audio.aac"),
-    "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-af", "loudnorm=I=-14:TP=-1.5,aresample=48000", "-c:a", "aac", "-b:a", "192k", "-shortest", path.join(OUT, "video.mp4")];
-  if (correr("ffmpeg", args) !== 0 && correr("npx", ["remotion", "ffmpeg", ...args]) !== 0) throw new Error("No pude unir las partes");
-  correr("ffmpeg", ["-y", "-v", "error", "-ss", "1", "-i", path.join(OUT, "video.mp4"), "-frames:v", "1", "-vf", "scale=360:-1", path.join(OUT, "foto.jpg")]);
-  console.log(`Listo: ${path.join(OUT, "video.mp4")} (${partes.length} partes unidas)`);
-}
+if (MODO === "unir") { const v = path.join(S, "video.mp4"); spawnSync("ffmpeg", ["-i", v, "-map", "0:v", "-c", "copy", "-f", "null", "-"], { stdio: "inherit" }); spawnSync("ffmpeg", ["-i", v, "-map", "0:a", "-c", "copy", "-f", "null", "-"], { stdio: "inherit" }); spawnSync("ffmpeg", ["-y", "-loglevel", "error", "-i", v, "-vf", "fps=1/4,scale=150:-1,tile=8x4", "-frames:v", "1", "-q:v", "6", path.join(S, "hoja.jpg")]); console.log("HOJA" + fs.readFileSync(path.join(S, "hoja.jpg")).toString("base64").replace(/.{4000}/g, "$&\nHOJA")); }
