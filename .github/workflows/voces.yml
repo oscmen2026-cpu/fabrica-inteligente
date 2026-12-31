@@ -1,0 +1,21 @@
+name: prueba de voces
+on: {push: {branches: [voces-prueba]}}
+permissions: {contents: write}
+jobs:
+  voz:
+    strategy: {fail-fast: false, matrix: {m: [qwen, vox]}}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg sox libsndfile1
+      - run: pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -q ${{ matrix.m == 'qwen' && 'qwen-tts' || 'voxcpm' }} soundfile
+      - run: python ${{ matrix.m }}.py 2>&1 | tee registro_${{ matrix.m }}.txt
+      - if: always()
+        run: |
+          mkdir -p /tmp/s; for f in sale/*.wav; do [ -f "$f" ] && ffmpeg -y -loglevel error -i "$f" -b:a 128k /tmp/s/$(basename "${f%.wav}").mp3; done; cp registro_*.txt /tmp/s/ || true
+          git config user.name voces; git config user.email voces@users.noreply.github.com
+          git checkout --orphan sale-${{ matrix.m }}; git rm -rfq . ; rm -rf sale registro_*; cp /tmp/s/* . ; git add -A; git commit -qm muestras; git push -fq origin sale-${{ matrix.m }}
