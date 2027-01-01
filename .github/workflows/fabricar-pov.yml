@@ -115,11 +115,16 @@ jobs:
           MODO: unir
           FOTO: "0"
         run: node scripts/fabricar.mjs
+      - name: Portada
+        continue-on-error: true
+        timeout-minutes: 5
+        run: node motor/portada.mjs out/portada.jpg
       - uses: actions/upload-artifact@v4
         with:
           name: video
           path: |
             pov/out/video.mp4
             pov/out/foto.jpg
+            pov/out/portada.jpg
           if-no-files-found: warn
           retention-days: 7
