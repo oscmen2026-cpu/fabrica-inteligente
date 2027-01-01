@@ -11,8 +11,8 @@ jobs:
       - uses: actions/download-artifact@v4
         with: {name: video, path: /tmp/v, run-id: '${{ env.CORRIDA }}', github-token: '${{ github.token }}'}
       - run: |
-          sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg
-          mkdir -p /tmp/s; ls -la /tmp/v; ffprobe -v error -show_format -show_streams /tmp/v/video.mp4 > /tmp/s/datos.txt
+          pip install -q imageio-ffmpeg; mkdir -p ~/b; ln -sf "$(python3 -c 'import imageio_ffmpeg as f;print(f.get_ffmpeg_exe())')" ~/b/ffmpeg; export PATH=~/b:$PATH
+          mkdir -p /tmp/s; ls -la /tmp/v; (ls -l /tmp/v; ffmpeg -i /tmp/v/video.mp4 2>&1 || true) > /tmp/s/datos.txt
           ffmpeg -y -loglevel error -i /tmp/v/video.mp4 -vf scale=854:480 -c:v libx264 -preset veryfast -crf 27 -c:a aac -b:a 96k -movflags +faststart /tmp/s/ligero.mp4
           git config user.name copia; git config user.email copia@users.noreply.github.com
           git checkout --orphan sale-video; git rm -rfq . ; cp /tmp/s/* .; git add -A; git commit -qm copia; git push -fq origin sale-video
