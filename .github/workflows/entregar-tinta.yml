@@ -1,0 +1,24 @@
+# Pasa el video terminado al repositorio privado, en pedazos, para dejarlo en la laptop de Oscar.
+name: Entregar video Cartoon Tinta
+on:
+  push:
+    paths: [tinta/ENTREGA]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  entregar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - id: r
+        run: echo "id=$(tr -cd '0-9' < tinta/ENTREGA)" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        with: { name: video, path: v, run-id: "${{ steps.r.outputs.id }}", github-token: "${{ github.token }}" }
+      - env: { T: "${{ secrets.NODRIZA_TOKEN }}" }
+        run: |
+          mkdir s && cd s && split -b 90M ../v/final.mp4 p. && sha256sum ../v/final.mp4 | cut -d' ' -f1 > suma
+          git init -q -b sale-tinta && git config user.name Fabrica && git config user.email fabrica@users.noreply.github.com
+          git add . && git commit -qm "Video ${{ steps.r.outputs.id }}"
+          git push -q -f "https://x-access-token:$T@github.com/oscmen2026-cpu/nodriza-copia.git" sale-tinta
