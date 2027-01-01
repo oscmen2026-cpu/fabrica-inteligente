@@ -19,7 +19,7 @@ const FONDOS = { azul: ["#3F7FB0", "#16395C", "#050C16"], rojo: ["#D32A2A", "#7D
 
 export const LienzoPortada: React.FC<{ p: PortadaPOV }> = ({ p }) => {
   const [espera] = useState(() => delayRender("letra de la portada"));
-  useEffect(() => { new FontFace("PortadaPOV", `url(${ANTON})`).load().then((l) => { document.fonts.add(l); }).catch(() => {}).finally(() => continueRender(espera)); }, [espera]);
+  useEffect(() => { new FontFace("PortadaPOV", `url(${ANTON})`).load().then((l) => { (document.fonts as unknown as { add: (f: FontFace) => void }).add(l); }).catch(() => {}).finally(() => continueRender(espera)); }, [espera]);
   const c = FONDOS[p.fondo || "azul"], t = p.texto.toLocaleUpperCase("es").trim(), ancho = Math.min(1340, Math.max(620, t.length * 104)), tam = t.length > 13 ? 215 : 235;
   return (
     <svg viewBox="0 0 1920 1080" width={1920} height={1080} style={{ background: c[2] }}>
