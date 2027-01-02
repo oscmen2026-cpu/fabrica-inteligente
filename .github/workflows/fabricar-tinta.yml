@@ -1,14 +1,15 @@
 # Cartoon Tinta (Oscar, 31/12/2026): el mismo video que arma la laptop, hecho por varias computadoras.
 # El programa vive en el repositorio privado (rama cartoon-tinta) y no se modifica; aquí solo se reparte el trabajo.
 name: Fabricar video Cartoon Tinta
-run-name: "TINTA ${{ inputs.id }}"
+run-name: "TINTA ${{ inputs.episodio }}"
 on:
   workflow_dispatch:
     inputs:
-      id:
-        description: "Id del video"
+      episodio:
+        description: "Id del video (el nicho lo sube en la rama ep-<id>)"
         required: true
   push:
+    branches: [main]
     paths: [tinta/PEDIDO]
 permissions:
   contents: read
@@ -16,6 +17,7 @@ env:
   NODE_OPTIONS: --max-old-space-size=6144
 jobs:
   plan:
+    name: Revisar código
     runs-on: ubuntu-latest
     timeout-minutes: 20
     outputs: { id: "${{ steps.p.outputs.id }}", partes: "${{ steps.p.outputs.partes }}" }
@@ -34,9 +36,10 @@ jobs:
         run: npm ci --no-fund --no-audit && npx remotion browser ensure
       - id: p
         working-directory: motor
-        env: { PEDIDO: "${{ inputs.id }}" }
+        env: { PEDIDO: "${{ inputs.episodio }}" }
         run: node ../fab/tinta/hacer.mjs plan
   parte:
+    name: Parte ${{ strategy.job-index }}
     needs: plan
     runs-on: ubuntu-latest
     timeout-minutes: 150
@@ -62,6 +65,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with: { name: "parte-${{ strategy.job-index }}", path: motor/out/*, retention-days: 2 }
   unir:
+    name: Unir video
     needs: [plan, parte]
     runs-on: ubuntu-latest
     timeout-minutes: 40
@@ -79,4 +83,4 @@ jobs:
         env: { ID: "${{ needs.plan.outputs.id }}" }
         run: node ../fab/tinta/hacer.mjs unir
       - uses: actions/upload-artifact@v4
-        with: { name: video, path: motor/out/final.mp4, retention-days: 7, compression-level: 0 }
+        with: { name: video, path: motor/out/video.mp4, retention-days: 7, compression-level: 0 }
