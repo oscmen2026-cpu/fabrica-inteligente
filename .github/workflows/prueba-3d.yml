@@ -1,0 +1,19 @@
+name: Prueba 3D
+on:
+  push: { paths: ["prueba3d/**", ".github/workflows/prueba-3d.yml"] }
+permissions: { contents: read }
+jobs:
+  prueba:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          nproc; free -g | head -2; mkdir -p out3d
+          sudo snap install blender --classic || (sudo apt-get update -q && sudo apt-get install -y -q blender)
+          sudo apt-get install -y -q xvfb libegl1 libgl1-mesa-dri > /dev/null
+          blender --version | head -1
+          xvfb-run -a blender -b --python-exit-code 1 --python prueba3d/escena.py -- "$PWD/out3d" 2>&1 | grep -E "MEDIDA|Error|error|Traceback|line" 
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: prueba3d, path: out3d }
