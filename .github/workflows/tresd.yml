@@ -1,0 +1,51 @@
+# Enredos 3D (Oscar, 02/01/2027): dibuja el video con Blender repartido en varias computadoras.
+name: Fabricar video 3D
+run-name: "3D ${{ inputs.episodio }}"
+on:
+  workflow_dispatch:
+    inputs:
+      episodio: { description: "Id del video (el nicho lo sube en la rama ep-<id>)", required: true }
+permissions: { contents: read }
+env: { ID: "${{ inputs.episodio }}" }
+jobs:
+  plan:
+    name: Revisar código
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs: { partes: "${{ steps.p.outputs.partes }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: python3 tresd/hacer.py plan
+  parte:
+    name: Parte ${{ strategy.job-index }}
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy: { fail-fast: false, matrix: { parte: "${{ fromJson(needs.plan.outputs.partes) }}" } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo snap install blender --classic
+          sudo apt-get update -qq; sudo apt-get install -y -qq xvfb libegl1 libgl1-mesa-dri > /dev/null
+      - env: { PARTE: "${{ matrix.parte }}" }
+        run: python3 tresd/hacer.py parte
+      - uses: actions/upload-artifact@v4
+        with: { name: "parte-${{ strategy.job-index }}", path: out, retention-days: 2, compression-level: 0 }
+  unir:
+    name: Unir video
+    needs: [plan, parte]
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { repository: oscmen2026-cpu/nodriza-copia, ref: cartoon-tinta, token: "${{ secrets.NODRIZA_TOKEN }}", path: priv, persist-credentials: false, sparse-checkout: public/estilos/cartoon-tinta }
+      - uses: actions/download-artifact@v4
+        with: { pattern: parte-*, merge-multiple: true, path: out }
+      - run: sudo apt-get update -qq && sudo timeout 400 apt-get install -y -qq --no-install-recommends ffmpeg python3-numpy
+      - env: { SONIDOS: priv/public/estilos/cartoon-tinta }
+        run: python3 tresd/hacer.py unir
+      - run: mkdir -p final && cp out/video.mp4 final/ && cp out/hoja.jpg out/log.txt final/ 2>/dev/null || true
+      - uses: actions/upload-artifact@v4
+        with: { name: video, path: final, retention-days: 7, compression-level: 0 }
