@@ -32,6 +32,9 @@ else:
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "out/h%03d.png", "-vf", f"tile={col}x{math.ceil(n / col)}:padding=6", "-frames:v", "1", "-q:v", "3", "out/hoja.jpg"], check=True)
             for i, f in enumerate(F): shutil.copy(f, f"out/g{i:03d}.jpg")
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", "1", "-i", "out/g%03d.jpg", "-pix_fmt", "yuv420p", "-r", "12", "out/video.mp4"], check=True)
+            import base64
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "out/hoja.jpg", "-vf", "scale=1000:-2", "-q:v", "6", "out/mini.jpg"], check=True); b = base64.b64encode(open("out/mini.jpg", "rb").read()).decode()
+            for i in range(0, len(b), 4000): print("B64", b[i:i + 4000])
         else: open("out/video.mp4", "wb").write(b"0" * 2000)
         sys.exit(0)
     import numpy as np
