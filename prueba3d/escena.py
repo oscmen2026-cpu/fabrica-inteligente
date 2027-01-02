@@ -41,11 +41,10 @@ def prueba(nombre, n=4):
     for f in range(1, n + 1):
         S.frame_set(f * 3); S.render.filepath = f"//out3d/{nombre}-{f}.jpg" if bpy.data.filepath else f"{sys.argv[-1]}/{nombre}-{f}.jpg"; a = time.time(); bpy.ops.render.render(write_still=True); t.append(round(time.time() - a, 2))
     res[nombre] = t; print("MEDIDA", nombre, t, flush=True)
-S.render.engine = "CYCLES"; S.cycles.device = "CPU"; S.cycles.samples = 16; S.cycles.use_denoising = True; S.cycles.max_bounces = 3; prueba("cycles16")
-S.cycles.samples = 6; prueba("cycles6")
-for e in ("BLENDER_EEVEE_NEXT", "BLENDER_EEVEE"):
-    try: S.render.engine = e; break
-    except Exception: pass
-try: S.eevee.taa_render_samples = 16; prueba("eevee16")
-except Exception as x: print("MEDIDA eevee no se pudo", x)
+S.render.engine = "CYCLES"; S.cycles.device = "CPU"; S.cycles.use_denoising = True; S.cycles.max_bounces = 2; S.cycles.samples = 8; S.render.resolution_percentage = 67; prueba("cycles720")
+S.cycles.samples = 4; S.cycles.use_adaptive_sampling = True; S.cycles.adaptive_threshold = 0.1; prueba("rapido720")
+S.render.engine = "BLENDER_WORKBENCH"; S.render.resolution_percentage = 100; S.display.shading.light = "STUDIO"; S.display.shading.color_type = "MATERIAL"; S.display.shading.show_shadows = True; S.display.shading.show_cavity = True; S.display.render_aa = "8"
+for m in bpy.data.materials:
+    b = next((n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED"), None); m.diffuse_color = b.inputs["Base Color"].default_value if b else (0, 0, 0, 1)
+S.display.shading.show_backface_culling = True; prueba("workbench1080")
 json.dump(res, open(f"{sys.argv[-1]}/medidas.json", "w"))

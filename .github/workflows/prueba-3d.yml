@@ -14,6 +14,7 @@ jobs:
           sudo apt-get install -y -q xvfb libegl1 libgl1-mesa-dri > /dev/null
           blender --version | head -1
           xvfb-run -a blender -b --python-exit-code 1 --python prueba3d/escena.py -- "$PWD/out3d" 2>&1 | grep -E "MEDIDA|Error|error|Traceback|line" 
+          for x in cycles720 rapido720 workbench1080; do echo "IMG $x"; python3 -c "import base64,sys;d=base64.b64encode(open('out3d/$x-3.jpg','rb').read()).decode();[print('B64 $x',d[i:i+4000]) for i in range(0,len(d),4000)]"; done
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: prueba3d, path: out3d }
