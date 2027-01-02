@@ -31,6 +31,7 @@ else:
             for i, f in enumerate(F): subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f, "-vf", f"scale={w}:-2,drawtext=text='{int(os.path.basename(f)[:5])}':x=10:y=10:fontsize=30:fontcolor=white:box=1:boxcolor=black@0.7:boxborderw=6", f"out/h{i:03d}.png"], check=True)
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "out/h%03d.png", "-vf", f"tile={col}x{math.ceil(n / col)}:padding=6", "-frames:v", "1", "-q:v", "3", "out/hoja.jpg"], check=True)
             for i, f in enumerate(F): shutil.copy(f, f"out/g{i:03d}.jpg")
+            if M.get("portada"): shutil.copy(F[-1], "out/portada.jpg")
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", "1", "-i", "out/g%03d.jpg", "-pix_fmt", "yuv420p", "-r", "12", "out/video.mp4"], check=True)
             import base64
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "out/hoja.jpg", "-vf", "scale=1000:-2", "-q:v", "6", "out/mini.jpg"], check=True); b = base64.b64encode(open("out/mini.jpg", "rb").read()).decode()

@@ -46,6 +46,6 @@ jobs:
       - run: sudo apt-get update -qq && sudo timeout 400 apt-get install -y -qq --no-install-recommends ffmpeg python3-numpy
       - env: { SONIDOS: priv/public/estilos/cartoon-tinta }
         run: python3 tresd/hacer.py unir
-      - run: mkdir -p final && cp out/video.mp4 final/ && cp out/hoja.jpg out/log.txt final/ 2>/dev/null || true
+      - run: mkdir -p final && cp out/video.mp4 final/ ; cp out/hoja.jpg out/portada.jpg out/log.txt final/ 2>/dev/null || true
       - uses: actions/upload-artifact@v4
         with: { name: video, path: final, retention-days: 7, compression-level: 0 }
