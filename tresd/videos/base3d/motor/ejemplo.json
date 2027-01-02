@@ -1,0 +1,5 @@
+{"personajes":{"tu":{"piel":"#3cc8b4","ropa":"#ffb51f","pantalon":"#3a3f6a","cejas":"#14524a"},"jefe":{"piel":"#f29a7a","ropa":"#f4f4f4","pantalon":"#2b2f4a","cejas":"#2a1a10","extras":["bigote"],"talla":1.25}},
+"planos":[{"t":0,"lugar":"cuarto","actores":[{"q":"tu","x":-1.6,"cara":"feliz","pose":"parado","mira":"jefe"},{"q":"jefe","x":1.6,"cara":"susto","pose":"susto","mira":"tu"}],"objetos":[{"k":"pizza","en":"tu"}],"camara":{"tipo":"general"}},
+{"t":2,"lugar":"cuarto","actores":[{"q":"jefe","x":0,"cara":"susto","pose":"susto","habla":true}],"camara":{"tipo":"primer","a":"jefe","empuja":0.15}},
+{"t":4,"lugar":"calle","actores":[{"q":"tu","x":-3,"hasta":2,"cara":"feliz","pose":"celebra"}],"objetos":[{"k":"taza","x":2,"z":3,"hasta":[-1,0,3.5],"gira":2}],"camara":{"tipo":"general"}},
+{"t":6,"lugar":"calle","actores":[{"q":"tu","x":0,"cara":"enojo","pose":"señala","habla":true}],"camara":{"tipo":"medio","a":"tu"}}]}
